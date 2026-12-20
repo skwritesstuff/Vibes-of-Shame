@@ -6,11 +6,15 @@ Open [index.html](./index.html) locally, or use the current deployment URL in th
 
 ## Origin and personal decision
 
-I built this while exploring graduate programs and decided not to pursue a program, instead focusing on employment at a leading AI solutions vendor for velocity, compounding enterprise/systems leverage, and frontier access.
+My background is **enterprise SaaS sales and business development**: Business Development Director at Skyline Communications; Director of Sales at Bitcentral; Enterprise Account Executive at Vimeo; and Global Account Executive at Bitmovin. **Skyline is the most significant connection to enterprise AI**: business-development work around DataMiner, operational context, and automation. The earlier roles establish the broader enterprise-sales track record across media, broadcast, streaming, and sports. At Skyline, I built a repeatable monitoring and orchestration use case for ST 2110-enabled arenas and stadiums.
+
+The commercial story includes winning, expanding, winning back, and retaining Now That’s TV across Vimeo and Bitcentral. Through **Pronounced GIF, my independent app studio**, I also directed AI coding agents to build and ship six iOS apps across seven languages. The next step is helping the buyers I know put AI to work. I built this while exploring graduate programs and decided not to pursue a program, instead focusing on **enterprise sales at a leading AI solutions vendor**. My leverage combines that Skyline context with closing complex enterprise deals, supported by continued technical self-study. Role history is also listed on [my professional site](https://seamus.online/).
+
+The decision reflects learning velocity, compounding commercial experience, and proximity to frontier AI. I would revisit it if program-specific evidence shows that a credential is needed for the work I want, or if real role and cost evidence changes the trade-off. Review again in 12–18 months, or sooner if that evidence appears.
 
 — Seamus Kelleher
 
-That personal decision is distinct from the live evaluator result. The builder preset favors industry; different priorities can favor Research PhD. Neither the scores nor the cost scenarios establish admission chances, job eligibility, or guaranteed outcomes.
+That personal decision is distinct from the live evaluator result. The page starts with **equal weights**, not the builder’s Industry preset. The matrix expresses preference fit under hand-authored assumptions; it is not independent evidence for a career decision.
 
 ## Program Evaluator: how scoring works
 
@@ -31,13 +35,20 @@ The following path scores are explicit, hand-authored assumptions, not measured 
 | Employer-supported learning | 80 | 90 | 80 | 75 | 45 |
 | Industry research role | 65 | 65 | 95 | 95 | 75 |
 
+- **Equal weights (initial state and reset):** `50 / 50 / 50 / 50 / 50`. Research PhD leads at **80.0/100**. Equal weighting does not make the underlying matrix objective.
 - **Load builder's priorities (Industry):** `80 / 90 / 75 / 85 / 15`, in table-column order. AI solutions vendor leads at approximately **90.65/100**.
 - **Test PhD-leaning priorities:** `20 / 10 / 60 / 70 / 100`. Research PhD leads at approximately **90.58/100**.
 - Raising Research Depth alone to 100 from the builder preset makes Research PhD lead at approximately **80.35/100**, using the same formula. There is no winner override.
-- Moving any slider refreshes the hero verdict, #1 badge, ranked overview, card ordering, and all six fit pills. The collapsible matrix shows current raw/normalized weights and a worked example.
+- Moving any slider refreshes the hero verdict, #1 badge, ranked overview, card ordering, all six fit pills, and the decision brief’s live summary. The hero, brief, and exports use the same ranking-summary function. Written decisions and manually selected paths stay separate. The collapsible matrix shows current raw/normalized weights, a worked example, and the result under all three presets.
 - A zero weight excludes a criterion. All-zero weights produce **no ranking**, avoiding division by zero. Exact ties are labeled and shown in matrix order. Rankings use full precision; pills show one decimal. Path filters do not change the scoring pool.
 
 The matrix reflects a choice of model: research depth is strongest for the PhD path, delivery and enterprise leverage for vendor work, structured applied practice for applied study, autonomy and speed for self-study, work-study continuity for employer-supported learning, and technical work within an employer agenda for industry research. Inspect and question those assumptions.
+
+## Employer exploration
+
+An exploratory shortlist, shown alphabetically with no preference ranking: [Anthropic](https://www.anthropic.com/careers), [Microsoft](https://careers.microsoft.com/), [NVIDIA](https://www.nvidia.com/en-us/about-nvidia/careers/), [OpenAI](https://openai.com/careers/), and [SpaceX/xAI — SpaceX Super Intelligence](https://spacexsi.com/careers). These are official careers links, not a claim that a particular suitable role is currently available. The role focus is enterprise sales, strategic accounts, and media partnerships. Company selection remains editable in the outreach tool.
+
+The next-step checklist calls for analyzing 20 postings, speaking with 3 practitioners, and running the cost scenarios with actual inputs before drawing a role-specific conclusion.
 
 ## Real Tuition & Foregone-Comp Math
 
@@ -70,6 +81,8 @@ The builder's industry rationale and Enterprise AI Solutions Value Proposition r
 
 Open [index.html](./index.html) in a modern browser; no build step is required. GitHub Pages serves `main` at `/`. Tailwind CSS, Chart.js, Lucide, and Google Fonts load from external services. University source links are external; site-local paths stay relative.
 
-Decision and outreach drafts use `[Your Name]` placeholders. Notes stay in the current page session and reset on refresh or closure. Downloads include current edits, weighted results, matrix assumptions, and cost inputs with sources. The About modal is a local scratchpad. No outreach, application, or note is submitted or emailed.
+Reusable decision and outreach templates retain neutral `[Your Name]` placeholders. **Load builder’s sales example** creates a separate outreach draft for Seamus using the stated enterprise sales and business-development background, with Skyline’s AI relevance explicit and an optional company or program name. It includes no invented contact details, customer-success history, technical-account-management history, or solutions-architect credentials. No company is selected by default. Edits and builder examples are retained when switching conversation types.
+
+Notes stay in the current page session and reset on refresh or closure. Downloads include current edits, the live ranking summary, matrix assumptions, and cost inputs with sources. The About modal is a local scratchpad. No outreach, application, or note is submitted or emailed.
 
 The six-step navigation wraps on small screens, and toast messages dismiss after 2.2 seconds.
