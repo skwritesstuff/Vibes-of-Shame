@@ -50,9 +50,9 @@ test.afterEach(async ({ page }, info) => {
 });
 
 test('local assets, fonts, charts, title, DOM references and social preview load', async ({ page }) => {
-  await expect(page).toHaveTitle('AI Path | School or Work');
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'AI Path | School or Work');
-  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'AI Path | School or Work');
+  await expect(page).toHaveTitle('AI Path | School or Work?');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'AI Path | School or Work?');
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'AI Path | School or Work?');
   await expect(page.locator('#background-details')).not.toHaveAttribute('open');
   expect(await page.evaluate(() => [Chart.version, !!radarAuditChart, !!paretoChart, typeof lucide.createIcons])).toEqual(['4.4.1', true, true, 'function']);
   await page.evaluate(() => document.fonts.ready);

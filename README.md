@@ -1,6 +1,6 @@
-# AI Path | School or Work
+# AI Path | School or Work?
 
-**Pursue an elite postgraduate program focused on AI? Hit the job market? Gain some clarity with this tool.**
+**Interactive Grad School vs. Industry Decision Tool**
 
 A self-study prototype built while comparing postgraduate programs with an industry career. Five priority sliders and a reviewed employment-history assessment rank six paths, alongside a sourced tuition and foregone-compensation calculator. The synthetic technical demo is separate.
 
@@ -148,7 +148,7 @@ Industry exploration and the Enterprise AI Solutions Value Proposition remain in
 
 ## Local drafts and operation
 
-Use the hosted app in a modern browser; visitors need no installation or login. Its title is **AI Path | School or Work**. Runtime JavaScript, compiled CSS, fonts, images, and the PDF.js worker are served locally with the site. University source links remain external; application asset paths stay relative, including when hosted under a renamed project path.
+Use the hosted app in a modern browser; visitors need no installation or login. Its title is **AI Path | School or Work?**. Runtime JavaScript, compiled CSS, fonts, images, and the PDF.js worker are served locally with the site. University source links remain external; application asset paths stay relative, including when hosted under a renamed project path.
 
 Tailwind 3.4.17 runs only during development and CI. Chart.js 4.4.1, Lucide 0.469.0, PDF.js 6.5.438, and the two fonts are vendored with their licenses. Versions and package integrity are locked; the check script verifies vendor files against the installed packages. See [dependency provenance and update instructions](./assets/vendor/README.md).
 
