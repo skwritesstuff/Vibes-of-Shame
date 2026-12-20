@@ -26,6 +26,7 @@
   <meta name="twitter:image" content="https://skwritesstuff.github.io/school-or-work/assets/og-preview.png">
   <meta name="twitter:image:alt" content="School or Work — Grad School vs. Industry Evaluator. 2026 Tuition &amp; Opportunity-Cost Math. 100% Browser-Only · No Login.">
   <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/toolkit.css">
 </head>
 <body class="bg-[#06080F] text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-cyan-500/30">
   <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none max-w-[90vw]"></div>
@@ -43,6 +44,14 @@
       </div>
     </div>
   </header>
+  <nav class="ai-toolkit-nav" aria-label="AI Path Toolkit">
+    <a class="ai-toolkit-brand" href="https://seamus.online/#ai-path" target="_blank" rel="noopener noreferrer">AI Path Toolkit<span>Free · Browser-only</span></a>
+    <div class="ai-toolkit-tabs">
+      <span class="ai-toolkit-tab" aria-current="page"><small>Decide</small><strong>School or Work</strong></span>
+      <a class="ai-toolkit-tab" href="https://skwritesstuff.github.io/ai-grad-planner/" target="_blank" rel="noopener noreferrer"><small>Plan</small><strong>AI Grad Planner</strong></a>
+      <a class="ai-toolkit-tab" href="https://skwritesstuff.github.io/token-pruning-sandbox/" target="_blank" rel="noopener noreferrer"><small>Explore</small><strong>Token Pruning Sandbox</strong></a>
+    </div>
+  </nav>
   <noscript><p class="max-w-7xl mx-auto p-6 text-amber-200">The evaluation context is readable below. Enable JavaScript to compare paths and costs, edit drafts, and use the evaluator sections.</p></noscript>
   <main id="view-warroom" class="flex-1 max-w-7xl mx-auto w-full px-4 lg:px-8 py-6 space-y-8">
     <section class="relative overflow-hidden rounded-2xl border border-cyan-500/30 bg-gradient-to-r from-slate-900 via-[#0B1528] to-slate-900 p-6 sm:p-8">
@@ -273,12 +282,28 @@ This public self-study tool lets you evaluate your own options using priorities,
     <div class="glass-card max-w-xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5"><div class="flex justify-between gap-3"><h2 id="guide-title" class="font-bold">Use the evaluator for your own decision</h2><button id="btn-close-guide-modal" aria-label="Close guide" class="px-2 text-slate-400">✕</button></div><ol class="list-decimal pl-5 space-y-3 text-sm text-slate-300"><li>Start with the priority sliders or compare the Industry and Postgraduate presets. Optionally expand the background panel to import history, review the evidence, and apply an experience assessment.</li><li>Compare the paths, review real program or role requirements, and record your own conclusion in the decision brief.</li><li>Use the footer links to explore the standalone token-pruning sandbox or plan graduate applications in AI Grad Admissions Planner.</li><li>Download your current notes before refreshing. Drafts and scratchpad notes stay only in this open page.</li></ol><button id="btn-guide-got-it" class="px-4 py-2 rounded-lg text-xs bg-cyan-600">Start evaluating</button></div>
   </div>
   <footer class="border-t border-slate-800 py-6 px-4 text-center text-xs text-slate-400">
+    <section class="ai-toolkit-related" aria-labelledby="ai-toolkit-related-title">
+      <div class="ai-toolkit-related-head"><div><h2 id="ai-toolkit-related-title" class="ai-toolkit-heading">Explore the AI Path Toolkit</h2><p class="ai-toolkit-intro">Three free, browser-only tools. Choose what helps next.</p></div><a class="ai-toolkit-hub" href="https://seamus.online/#ai-path" target="_blank" rel="noopener noreferrer">Toolkit overview ↗</a></div>
+      <div class="ai-toolkit-cards">
+        <a class="ai-toolkit-card" href="https://skwritesstuff.github.io/ai-grad-planner/" target="_blank" rel="noopener noreferrer" aria-label="Decided on grad school? Open the free AI Grad Admissions Planner →">
+          <span class="ai-toolkit-phase">Plan</span>
+          <h3 class="ai-toolkit-card-title">AI Grad Planner</h3>
+          <p class="ai-toolkit-card-copy">Research programs and faculty, draft your statement, and organize application next steps.</p>
+          <span class="ai-toolkit-card-cta">Decided on grad school? Open the free AI Grad Admissions Planner →</span>
+        </a>
+        <a class="ai-toolkit-card" href="https://skwritesstuff.github.io/token-pruning-sandbox/" target="_blank" rel="noopener noreferrer" aria-label="Standalone Token Pruning Sandbox →">
+          <span class="ai-toolkit-phase">Explore</span>
+          <h3 class="ai-toolkit-card-title">Token Pruning Sandbox</h3>
+          <p class="ai-toolkit-card-copy">Explore synthetic token, precision and memory trade-offs. A teaching model, not measured benchmarks.</p>
+          <span class="ai-toolkit-card-cta">Standalone Token Pruning Sandbox →</span>
+        </a>
+      </div>
+    </section>
+
     <p>AI Path | School or Work? · Your experience. Your priorities. Your next step.</p>
     <p class="mt-2">A browser-only self-study tool. Your background and notes stay in this page session.</p>
     <div class="mt-4 flex flex-wrap justify-center gap-4">
       <a data-source-link href="https://github.com/skwritesstuff/school-or-work" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline underline-offset-4 hover:text-white">View Source on GitHub ↗</a>
-      <a href="https://skwritesstuff.github.io/token-pruning-sandbox/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline underline-offset-4 hover:text-white">Standalone Token Pruning Sandbox →</a>
-      <a href="https://skwritesstuff.github.io/ai-grad-planner/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline underline-offset-4 hover:text-white">Decided on grad school? Open the free AI Grad Admissions Planner →</a>
     </div>
   </footer>
   <script src="./assets/source-links.js" defer></script>
