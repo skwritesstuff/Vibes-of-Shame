@@ -66,8 +66,8 @@ test('local assets, fonts, charts, title, DOM references and social preview load
   expect(await page.evaluate(() => { const ids = [...document.querySelectorAll('[id]')].map(el => el.id); return ids.length - new Set(ids).size; })).toBe(0);
   await expect(page.locator('main')).toHaveCount(1);
   for (const [name, url] of [
-    ['Standalone Token Pruning Sandbox ↗', 'https://skwritesstuff.github.io/token-pruning-sandbox/'],
-    ['Decided on grad school? AI Grad Admissions Planner ↗', 'https://skwritesstuff.github.io/ai-grad-planner/']
+    ['Standalone Token Pruning Sandbox →', 'https://skwritesstuff.github.io/token-pruning-sandbox/'],
+    ['Decided on grad school? Open the free AI Grad Admissions Planner →', 'https://skwritesstuff.github.io/ai-grad-planner/']
   ]) {
     const link = page.locator('footer').getByRole('link', { name, exact: true });
     await expect(link).toHaveAttribute('href', url);
