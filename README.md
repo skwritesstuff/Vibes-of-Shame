@@ -2,7 +2,7 @@
 
 ## Part of AI Path Toolkit
 
-Three free, browser-only tools for career decisions, graduate applications and AI experimentation. [Explore the toolkit on Seamus.online](https://seamus.online/#ai-path).
+Three free, browser-only tools for career decisions, graduate applications and AI experimentation. [Explore all three repositories on GitHub](https://github.com/topics/ai-path-toolkit).
 
 | Purpose | Tool | What it helps with |
 | --- | --- | --- |
