@@ -1,6 +1,8 @@
-AI Grad Program vs. Industry Path Evaluator
+# School or Work
 
-A self-study prototype built while comparing graduate programs with an industry career. Five priority sliders now calculate and re-rank six paths, alongside a sourced tuition and foregone-compensation calculator. The synthetic technical demo is separate.
+**Your experience. Your priorities. Your next step.**
+
+A self-study prototype built while comparing graduate programs with an industry career. Five priority sliders and a reviewed employment-history assessment rank six paths, alongside a sourced tuition and foregone-compensation calculator. The synthetic technical demo is separate.
 
 Open [index.html](./index.html) locally (PDF import requires HTTP hosting), or use the current deployment URL in the repository's **Settings → Pages**. Site assets and internal links are relative; neither this document nor the app hardcodes the repository name or a Pages project URL.
 
@@ -22,16 +24,42 @@ Step 1 includes an optional **Your background** panel: name, role direction, Lin
 
 Files are read in the browser, with no upload, account connection, model call, or persistent storage. The PDF parser and worker are vendored locally as [PDF.js 6.5.438](./assets/vendor/pdfjs/README.md). A LinkedIn URL is a reference only and is never fetched. Background fields reset on refresh; clearing them leaves existing drafts untouched.
 
-**Use my background in the brief** fills the work-experience section, with confirmation before replacing prior writing. Full exports also include the current background fields. **Draft from my background** uses the visitor’s own name, chosen role direction, and selected accomplishment. It does not infer credentials or employment claims. Changing profile fields or company selection does not silently rewrite existing drafts. The builder’s sales example remains a separate, optional action. Path rankings continue to use the five priority sliders.
+**Use my background in the brief** fills the work-experience section, with confirmation before replacing prior writing. Full exports also include the current background fields. **Draft from my background** uses the visitor’s own name, chosen role direction, and selected accomplishment. It does not infer credentials or employment claims. Changing profile fields or company selection does not silently rewrite existing drafts. The builder’s sales example remains a separate, optional action. Use **Assess my experience** to connect history to the ranking, as described below.
 
 PDF import works on the hosted site or a local HTTP server. If you open the HTML file directly, paste history or import a text file instead. To serve locally, run `python3 -m http.server 8000` in the repository and open `http://localhost:8000/`.
+
+## How employment history affects the evaluation
+
+**Assess my experience** scans the employment-history text locally for six areas: commercial/customer work, technical delivery, applied AI, research, quantitative foundations, and independent learning/projects. Each suggestion shows up to three exact matching passages and the matching rule. Common negative and aspirational sentences are skipped. This is a deterministic text-matching rubric, not an LLM or a semantic résumé review; it can miss context or misread a passage. Company names, identity, age, and dates are not scored.
+
+A match proposes **70 (relevant experience)**. Visitors review every suggestion, correct the rating, and can add supporting notes. The available ratings are unknown, a confirmed gap (0), limited exposure (40), relevant experience (70), and sustained ownership with outcomes (100). **Apply reviewed assessment** connects these ratings to the live ranking. Unmatched areas remain unknown; unknown uses a neutral 50 and is excluded from reported known coverage. Missing text is not treated as proof of a skill gap.
+
+Each experience-alignment row below totals 100. These are explicit assumptions, not measured job requirements. The vendor row represents commercial/customer-facing work, not every role at an AI company.
+
+| Path | Commercial | Technical delivery | Applied AI | Research | Quantitative | Self-study |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Research PhD | 0 | 10 | 15 | 35 | 30 | 10 |
+| Applied AI graduate program | 5 | 15 | 20 | 10 | 25 | 25 |
+| AI solutions vendor | 45 | 20 | 15 | 0 | 5 | 15 |
+| Self-directed study | 5 | 10 | 15 | 10 | 15 | 45 |
+| Employer-supported learning | 20 | 25 | 15 | 5 | 10 | 25 |
+| Industry research role | 0 | 20 | 20 | 35 | 20 | 5 |
+
+```text
+experience_alignment = sum(reviewed_rating[i] × experience_path_weight[i]) / 100
+final_fit = (1 − influence) × priority_fit + influence × experience_alignment
+```
+
+Experience influence defaults to 30% and is adjustable from 0–50%. Without an applied assessment, influence is zero. The before/after table shows priority fit, experience alignment, known coverage, final fit, and the change for all six paths. Path-specific notes identify supporting areas and concrete evidence to verify or develop. This assesses alignment with existing experience; it does not measure ability to learn, admission odds, or hiring probability.
+
+Editing history invalidates the assessment and restores priorities-only ranking. Editing ratings or evidence notes requires applying them again. Clearing background removes the assessment. **Use priorities only** retains the review but removes its influence. All-zero priorities still produce no ranking. Exports include applied ratings, source passages, notes, influence, path weights, coverage, and component scores. No assessment data leaves the browser.
 
 ## Program Evaluator: how scoring works
 
 Each slider is an importance weight from 0 to 100. For each path:
 
 ```text
-fit = sum(priority_weight[i] × path_score[i]) / sum(priority_weight[i])
+priority_fit = sum(priority_weight[i] × path_score[i]) / sum(priority_weight[i])
 ```
 
 The following path scores are explicit, hand-authored assumptions, not measured program or employer statistics. Higher means a closer assumed match to that criterion.
@@ -45,11 +73,13 @@ The following path scores are explicit, hand-authored assumptions, not measured 
 | Employer-supported learning | 80 | 90 | 80 | 75 | 45 |
 | Industry research role | 65 | 65 | 95 | 95 | 75 |
 
+The following results apply before an experience assessment is applied (or with its influence set to 0%):
+
 - **Equal weights (initial state and reset):** `50 / 50 / 50 / 50 / 50`. Research PhD leads at **80.0/100**. Equal weighting does not make the underlying matrix objective.
 - **Load builder's priorities (Industry):** `80 / 90 / 75 / 85 / 15`, in table-column order. AI solutions vendor leads at approximately **90.65/100**.
 - **Test PhD-leaning priorities:** `20 / 10 / 60 / 70 / 100`. Research PhD leads at approximately **90.58/100**.
 - Raising Research Depth alone to 100 from the builder preset makes Research PhD lead at approximately **80.35/100**, using the same formula. There is no winner override.
-- Moving any slider refreshes the hero verdict, #1 badge, ranked overview, card ordering, all six fit pills, and the decision brief’s live summary. The hero, brief, and exports use the same ranking-summary function. Written decisions and manually selected paths stay separate. The collapsible matrix shows current raw/normalized weights, a worked example, and the result under all three presets.
+- Moving any slider refreshes the hero verdict, #1 badge, ranked overview, card ordering, all six fit pills, and the decision brief’s live summary. The hero, brief, and exports use the same ranking-summary function, including any applied experience assessment. Written decisions and manually selected paths stay separate. The collapsible matrix shows current raw/normalized weights, a worked example, and the result under all three presets.
 - A zero weight excludes a criterion. All-zero weights produce **no ranking**, avoiding division by zero. Exact ties are labeled and shown in matrix order. Rankings use full precision; pills show one decimal. Path filters do not change the scoring pool.
 
 The matrix reflects a choice of model: research depth is strongest for the PhD path, delivery and enterprise leverage for vendor work, structured applied practice for applied study, autonomy and speed for self-study, work-study continuity for employer-supported learning, and technical work within an employer agenda for industry research. Inspect and question those assumptions.
@@ -85,7 +115,7 @@ All scenarios hold compensation, tuition, and stipends constant. They exclude li
 
 ## Technical Demo (Separate)
 
-The token-pruning simulator is an **Illustrative Conceptual Model (Synthetic Trade-offs)**. Its latency, PSNR, memory, throughput, and charts use invented browser formulas. No model inference, dataset evaluation, hardware measurement, or API call runs. These controls have no effect on career scores or program costs.
+The token-pruning simulator is an **Illustrative Conceptual Model (Synthetic Trade-offs)**. Its latency, PSNR, memory, throughput, and charts use invented browser formulas. No model inference, dataset evaluation, hardware measurement, or API call runs in the technical demo. These controls have no effect on career scores or program costs.
 
 The builder's industry rationale and Enterprise AI Solutions Value Proposition remain in the evaluator. The separate demo contains only its technical context and self-study concept notes.
 
@@ -98,3 +128,7 @@ Reusable decision and outreach templates retain neutral `[Your Name]` placeholde
 Background fields and notes stay in the current page session and reset on refresh or closure. Downloads include the current background, edits, live ranking summary, matrix assumptions, and cost inputs with sources. The About modal is a local scratchpad. No outreach, application, or note is submitted or emailed.
 
 The six-step navigation wraps on small screens, and toast messages dismiss after 2.2 seconds.
+
+## Verification
+
+Run the local assessment checks with `node --test tests/experience.test.cjs`. The browser flow also supports paste/import, evidence review, applied ranking, and export without a build step.

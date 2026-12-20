@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SYNAPSE AI | AI Grad Program vs. Industry Path Evaluator</title>
-  <meta name="description" content="A self-study evaluator with transparent weighted path rankings, sourced tuition scenarios, and a separate synthetic technical demo.">
+  <title>School or Work | Evaluate your next step</title>
+  <meta name="description" content="Compare school and work using your priorities, reviewed employment history, and sourced tuition scenarios. A browser-only self-study tool.">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- Chart.js CDN -->
@@ -52,7 +52,7 @@
     .source-link { color: #67e8f9; text-decoration: underline; text-underline-offset: 3px; }
     .cost-select { display: block; width: 100%; min-width: 0; margin-top: 0.5rem; padding: 0.65rem; border-radius: 0.5rem; border: 1px solid #475569; background: #020617; color: #e2e8f0; font-size: 0.75rem; }
     .cost-select[aria-invalid="true"] { border-color: #fbbf24; }
-    #conceptual-model { scroll-margin-top: 12rem; }
+    #conceptual-model, #experience-title { scroll-margin-top: 12rem; }
     @media print {
       header, footer, button, #toast-container { display: none !important; }
       .glass-card { break-inside: avoid; }
@@ -95,8 +95,8 @@
   <header class="sticky top-0 z-40 bg-[#06080F]/95 backdrop-blur-md border-b border-slate-800 px-4 lg:px-8 py-4">
     <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
       <div>
-        <div class="flex items-center gap-3"><span class="font-extrabold text-lg tracking-tight text-cyan-300">SYNAPSE AI</span><span class="text-[10px] uppercase tracking-widest border border-cyan-800 rounded-full px-2 py-1 text-cyan-300">Self-study prototype</span></div>
-        <p class="text-xs text-slate-400 mt-1">AI Grad Program vs. Industry Path Evaluator</p>
+        <div class="flex items-center gap-3"><span class="font-extrabold text-lg tracking-tight text-cyan-300">School or Work</span><span class="text-[10px] uppercase tracking-widest border border-cyan-800 rounded-full px-2 py-1 text-cyan-300">Self-study prototype</span></div>
+        <p class="text-xs text-slate-400 mt-1">Your experience. Your priorities. Your next step.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <div class="bg-slate-900 p-1 rounded-xl border border-slate-800 flex flex-wrap gap-1" aria-label="Views">
@@ -112,8 +112,8 @@
   <main id="view-warroom" class="flex-1 max-w-7xl mx-auto w-full px-4 lg:px-8 py-6 space-y-8">
     <section class="relative overflow-hidden rounded-2xl border border-cyan-500/30 bg-gradient-to-r from-slate-900 via-[#0B1528] to-slate-900 p-6 sm:p-8">
       <p class="text-xs font-semibold uppercase tracking-widest text-cyan-300">Program Evaluator · Self-study prototype</p>
-      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-3 max-w-4xl">AI Grad Program vs. Industry Path Evaluator</h1>
-      <p class="text-sm text-slate-300 leading-relaxed mt-4 max-w-4xl">Built while evaluating graduate programs versus industry. Start with equal weights, compare the presets, then enter your own priorities. Scores use a hand-authored illustrative matrix; they express preference fit, not admission or hiring probabilities.</p>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-3 max-w-4xl">School or Work</h1>
+      <p class="text-sm text-slate-300 leading-relaxed mt-4 max-w-4xl">Built while evaluating graduate programs versus industry. Start with equal weights, compare the presets, then enter your own priorities. Review an assessment of your experience to see how it changes the comparison. Both rubrics are inspectable assumptions, not admission or hiring probabilities.</p>
       <div class="mt-5 p-4 rounded-xl bg-cyan-950/40 border border-cyan-800/60" aria-live="polite" aria-atomic="true">
         <span id="hero-rank-badge" class="inline-block text-xs font-bold px-2 py-1 rounded bg-cyan-900 text-cyan-200">Calculating fit…</span>
         <h2 id="hero-verdict-title" class="text-lg font-bold text-cyan-300 mt-2">Set your priorities to rank six paths</h2>
@@ -135,13 +135,25 @@
     </nav>
     <section id="tab-readiness" class="warroom-tab-content space-y-6">
       <section id="user-background" class="glass-card rounded-2xl p-6 space-y-5" aria-labelledby="background-title">
-        <div><h2 id="background-title" class="text-lg font-bold">Your background</h2><p class="text-sm text-slate-300 mt-2">Add your employment history for the decision brief and outreach drafts. Your priorities still determine the path scores.</p><p class="text-xs text-slate-400 mt-2">Paste text or import a LinkedIn profile PDF. Everything stays in this page session; no profile lookup or upload takes place.</p></div>
+        <div><h2 id="background-title" class="text-lg font-bold">Your background</h2><p class="text-sm text-slate-300 mt-2">Assess how your employment history supports each path. Review the evidence below, then combine it with your priorities to rank your options.</p><p class="text-xs text-slate-400 mt-2">Paste text or import a LinkedIn profile PDF. Everything stays in this page session; no profile lookup or upload takes place.</p></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="profile-name" class="text-xs font-semibold">Your name</label><input id="profile-name" autocomplete="off" maxlength="160" class="cost-select" placeholder="Your name"></div><div><label for="profile-focus" class="text-xs font-semibold">Role or direction you want to explore</label><input id="profile-focus" autocomplete="off" maxlength="240" class="cost-select" placeholder="For example, enterprise sales or applied research"></div></div>
         <div><label for="profile-linkedin" class="text-xs font-semibold">LinkedIn profile URL (optional reference)</label><input id="profile-linkedin" type="url" autocomplete="off" maxlength="500" class="cost-select" placeholder="https://www.linkedin.com/in/your-profile"><p class="text-xs text-slate-400 mt-2">A reference for your notes. This page does not fetch LinkedIn profiles.</p></div>
         <div><label for="profile-import" class="text-xs font-semibold">Import a profile PDF or text file</label><input id="profile-import" type="file" accept=".pdf,.txt,application/pdf,text/plain" aria-describedby="profile-import-help profile-import-status" class="block w-full min-w-0 mt-2 text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-800 file:px-3 file:py-2 file:text-slate-100"><p id="profile-import-help" class="text-xs text-slate-400 mt-2">Use LinkedIn’s Save to PDF export, or a .txt file. Up to 5 MB and 25 PDF pages. Review the extracted text below; scanned PDFs need pasted text.</p><p id="profile-import-status" role="status" class="text-xs text-cyan-300 mt-2"></p></div>
         <div><label for="profile-history" class="text-xs font-semibold">Employment history</label><textarea id="profile-history" rows="6" maxlength="20000" class="cost-select leading-relaxed" placeholder="Paste roles, employers, dates, responsibilities, and outcomes. Edit imported text here before using it."></textarea></div>
         <div><label for="profile-highlight" class="text-xs font-semibold">One relevant accomplishment for outreach</label><textarea id="profile-highlight" rows="3" maxlength="1500" class="cost-select leading-relaxed" placeholder="Choose one concrete example from your history. This is the wording the outreach draft will use."></textarea></div>
-        <div class="flex flex-wrap gap-3 items-center"><button id="btn-profile-brief" class="px-4 py-2 rounded-lg text-xs bg-cyan-700 hover:bg-cyan-600">Use my background in the brief</button><button id="btn-clear-profile" class="px-4 py-2 rounded-lg text-xs bg-slate-800 hover:bg-slate-700">Clear background fields</button><p class="text-xs text-slate-400">Refreshing clears this session. Download your brief to keep it.</p></div>
+        <div class="flex flex-wrap gap-3 items-center"><button id="btn-assess-history" class="px-4 py-2 rounded-lg text-xs bg-cyan-600 hover:bg-cyan-500">Assess my experience</button><button id="btn-profile-brief" class="px-4 py-2 rounded-lg text-xs bg-cyan-700 hover:bg-cyan-600">Use my background in the brief</button><button id="btn-clear-profile" class="px-4 py-2 rounded-lg text-xs bg-slate-800 hover:bg-slate-700">Clear background fields</button><p class="text-xs text-slate-400">Refreshing clears this session. Download your brief to keep it.</p></div>
+      </section>
+      <section id="experience-assessment" class="glass-card rounded-2xl p-6 space-y-5" aria-labelledby="experience-title">
+        <h2 id="experience-title" class="text-lg font-bold">What your experience supports</h2>
+        <p id="experience-status" role="status" class="text-sm text-cyan-200">Paste or import your history, then select Assess my experience. Priorities alone determine the ranking until you apply a reviewed assessment.</p>
+        <div id="experience-review" class="hidden space-y-5">
+          <p class="text-xs text-slate-300">Local rules find relevant passages and suggest ratings. Review each finding: a matched phrase does not establish proficiency or ownership. Names, employer prestige, age, and career dates are not scored. Unmentioned experience stays unknown.</p>
+          <div id="experience-findings" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          <div class="rounded-xl bg-slate-900 p-4 space-y-3"><div class="flex justify-between gap-3"><label for="experience-influence" class="text-sm font-semibold">Experience influence on the final fit</label><output id="experience-influence-value" for="experience-influence" class="text-cyan-300 text-sm">30%</output></div><input id="experience-influence" type="range" min="0" max="50" step="5" value="30" class="w-full accent-cyan-400"><p class="text-xs text-slate-400">Default: 70% priority fit + 30% experience alignment. Set to 0% to compare priorities alone. Unknown ratings use a neutral 50, not zero; coverage shows how much of each path is supported by a rating.</p></div>
+          <div class="flex flex-wrap gap-3"><button id="btn-apply-assessment" class="px-4 py-2 rounded-lg text-xs bg-cyan-700 hover:bg-cyan-600">Apply reviewed assessment</button><button id="btn-remove-assessment" class="px-4 py-2 rounded-lg text-xs bg-slate-800">Use priorities only</button></div>
+          <details class="rounded-lg border border-slate-700 p-4 space-y-3"><summary class="cursor-pointer text-sm text-cyan-300">Inspect the experience rubric and path weights</summary><p class="text-xs text-slate-400">Ratings: confirmed gap 0, limited exposure 40, relevant experience 70, sustained ownership with outcomes 100. Unknown = neutral 50. Each row totals 100%; alignment = Σ(rating × path weight) / 100. These are inspectable self-study assumptions, not hiring or admission criteria. The vendor row models a commercial/customer-facing role; check your target job’s actual requirements.</p><div class="overflow-x-auto"><table class="w-full min-w-[720px] text-xs text-left"><thead id="experience-matrix-head"></thead><tbody id="experience-matrix-body"></tbody></table></div></details>
+        </div>
+        <div id="experience-results" class="hidden space-y-4"><h3 class="font-semibold">How your background changes the comparison</h3><div class="overflow-x-auto"><table class="w-full min-w-[640px] text-xs text-left"><thead><tr><th class="p-3">Path</th><th class="p-3">Priority fit</th><th class="p-3">Experience</th><th class="p-3">Known coverage</th><th class="p-3">Final fit</th><th class="p-3">Change</th></tr></thead><tbody id="experience-comparison"></tbody></table></div><div id="experience-next-steps" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div></div>
       </section>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-6">
@@ -168,7 +180,7 @@
       </div>
       <details id="scoring-matrix" class="glass-card rounded-2xl p-5 space-y-4">
         <summary class="cursor-pointer font-bold text-cyan-300">Inspect the scoring matrix, weights &amp; formula</summary>
-        <p class="text-sm text-slate-300">Fit = Σ(priority weight × path score) ÷ Σ(priority weights). All path scores are hand-authored assumptions on a 0–100 scale, where higher means a closer match to that criterion. They are not university or employer statistics. The same formula applies to every path, including the builder's preferred path.</p>
+        <p class="text-sm text-slate-300">Priority fit = Σ(priority weight × path score) ÷ Σ(priority weights). An applied experience assessment blends this with experience alignment at your selected influence. All path scores are hand-authored assumptions on a 0–100 scale, where higher means a closer match to that criterion. They are not university or employer statistics. The same formula applies to every path, including the builder's preferred path.</p>
         <p id="weight-total" class="text-xs font-mono text-cyan-300"></p>
         <div class="overflow-x-auto rounded-lg border border-slate-700"><table class="w-full min-w-[680px] text-xs text-left"><caption class="text-left p-3 text-slate-400">Fixed path scores; column headings show your current weight and normalized share.</caption><thead id="matrix-head" class="bg-slate-900"></thead><tbody id="matrix-body"></tbody></table></div>
         <p id="score-worked-example" class="text-xs font-mono text-slate-300 break-words"></p>
@@ -178,7 +190,7 @@
       </details>
     </section>
     <section id="tab-schools" class="warroom-tab-content hidden space-y-6">
-      <div><h2 class="text-xl font-bold">Compare paths, then verify the details</h2><p class="text-sm text-slate-400 mt-2">All six cards re-rank as priorities change. Filters only change visibility; ranks always compare all six paths. Selecting a card marks a path for review without changing its score. Named-program cost scenarios appear below.</p></div>
+      <div><h2 class="text-xl font-bold">Compare paths, then verify the details</h2><p class="text-sm text-slate-400 mt-2">All six cards re-rank as priorities or an applied experience assessment change. Filters only change visibility; ranks always compare all six paths. Selecting a card marks a path for review without changing its score. Named-program cost scenarios appear below.</p></div>
       <div class="flex gap-2 flex-wrap"><button data-filter="all" class="school-filter-btn px-3 py-1.5 rounded-lg text-xs bg-cyan-950 text-cyan-300 border border-cyan-800">All</button><button data-filter="usa" class="school-filter-btn px-3 py-1.5 rounded-lg text-xs bg-slate-900 text-slate-400 border border-slate-800">Formal study</button><button data-filter="intl" class="school-filter-btn px-3 py-1.5 rounded-lg text-xs bg-slate-900 text-slate-400 border border-slate-800">Industry &amp; independent</button></div>
       <div id="schools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 <article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="researchProgram" data-geo="usa"><div class="path-fit-pill inline-block px-2 py-1 rounded-full text-xs font-bold bg-cyan-950 text-cyan-300 border border-cyan-800" data-fit-path="researchProgram">Calculating fit…</div><h3 class="font-bold text-white">Research PhD</h3><p class="text-xs text-slate-300">Explore sustained investigation with academic supervision.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">What research question needs this environment?</p></div><p class="text-xs text-slate-400">Verify supervision, funding, duration, and the work graduates actually pursue.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="researchProgram">Review this path →</button></article>
@@ -235,7 +247,7 @@
         </div>
         <p class="text-xs text-slate-400">I would revisit this decision if program-specific evidence shows that a credential is needed for the work I want, or if real role and cost evidence changes the trade-off. Review again in 12–18 months, or sooner if that evidence appears.</p>
       </div>
-      <section class="glass-card rounded-2xl p-6 space-y-4" aria-labelledby="experience-title"><h3 id="experience-title" class="text-lg font-bold">What I bring to enterprise AI sales</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><article class="rounded-xl p-4 bg-slate-900 border border-slate-800"><h4 class="font-bold text-cyan-300">Skyline: operations and the buyer</h4><p class="text-sm text-slate-300 mt-2">As Business Development Director, I worked with North American sports and media accounts around DataMiner and built a repeatable monitoring and orchestration use case for ST 2110-enabled arenas and stadiums. This is the most significant AI-related experience in my sales career.</p></article><article class="rounded-xl p-4 bg-slate-900 border border-slate-800"><h4 class="font-bold text-cyan-300">Win, expand, and retain</h4><p class="text-sm text-slate-300 mt-2">I won Now That’s TV at Vimeo, expanded the account, won it again at Bitcentral, and retained it when a competitor threatened to take the business. That is the enterprise account experience I want to bring to AI sales.</p></article><article class="rounded-xl p-4 bg-slate-900 border border-slate-800"><h4 class="font-bold text-cyan-300">Build with AI</h4><p class="text-sm text-slate-300 mt-2">Through Pronounced GIF, my independent app studio, I directed AI coding agents to build and ship six iOS apps across seven languages. I use these tools myself as well as exploring how to sell them.</p></article></div><p class="text-xs"><a href="https://seamus.online/" target="_blank" rel="noopener noreferrer" class="source-link">Professional background ↗</a> · <a href="https://gifnotgif.com/" target="_blank" rel="noopener noreferrer" class="source-link">Pronounced GIF app studio ↗</a></p></section>
+      <section class="glass-card rounded-2xl p-6 space-y-4" aria-labelledby="builder-experience-title"><h3 id="builder-experience-title" class="text-lg font-bold">What I bring to enterprise AI sales</h3><div class="grid grid-cols-1 md:grid-cols-3 gap-4"><article class="rounded-xl p-4 bg-slate-900 border border-slate-800"><h4 class="font-bold text-cyan-300">Skyline: operations and the buyer</h4><p class="text-sm text-slate-300 mt-2">As Business Development Director, I worked with North American sports and media accounts around DataMiner and built a repeatable monitoring and orchestration use case for ST 2110-enabled arenas and stadiums. This is the most significant AI-related experience in my sales career.</p></article><article class="rounded-xl p-4 bg-slate-900 border border-slate-800"><h4 class="font-bold text-cyan-300">Win, expand, and retain</h4><p class="text-sm text-slate-300 mt-2">I won Now That’s TV at Vimeo, expanded the account, won it again at Bitcentral, and retained it when a competitor threatened to take the business. That is the enterprise account experience I want to bring to AI sales.</p></article><article class="rounded-xl p-4 bg-slate-900 border border-slate-800"><h4 class="font-bold text-cyan-300">Build with AI</h4><p class="text-sm text-slate-300 mt-2">Through Pronounced GIF, my independent app studio, I directed AI coding agents to build and ship six iOS apps across seven languages. I use these tools myself as well as exploring how to sell them.</p></article></div><p class="text-xs"><a href="https://seamus.online/" target="_blank" rel="noopener noreferrer" class="source-link">Professional background ↗</a> · <a href="https://gifnotgif.com/" target="_blank" rel="noopener noreferrer" class="source-link">Pronounced GIF app studio ↗</a></p></section>
       <section class="glass-card rounded-2xl p-6 space-y-4" aria-labelledby="targets-title">
         <h3 id="targets-title" class="text-lg font-bold">Explore AI employers</h3>
         <p class="text-sm text-slate-300">Consider enterprise sales, strategic-account, and partnership roles at leading AI solutions vendors. Use the optional company selector to explore current roles and requirements.</p>
@@ -255,7 +267,7 @@
     </section>
     </section>
     <section id="tab-sop" class="warroom-tab-content hidden space-y-6">
-      <div class="rounded-xl border border-cyan-800 bg-cyan-950/30 p-5" aria-live="polite"><h2 class="text-sm font-bold text-cyan-300">Current matrix result</h2><p id="brief-live-verdict" class="mt-2 text-sm"></p><p class="text-xs text-slate-400 mt-2">This result updates with the sliders and is included in every full export, alongside your current background fields. Your written decision below stays editable and can differ.</p></div>
+      <div class="rounded-xl border border-cyan-800 bg-cyan-950/30 p-5" aria-live="polite"><h2 class="text-sm font-bold text-cyan-300">Current evaluation result</h2><p id="brief-live-verdict" class="mt-2 text-sm"></p><p class="text-xs text-slate-400 mt-2">This result updates with the sliders and reviewed experience and is included in every full export, alongside your current background fields. Your written decision below stays editable and can differ.</p></div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-8 glass-card rounded-2xl p-6 space-y-5">
           <div class="flex flex-wrap justify-between gap-3"><div><h2 class="text-xl font-bold">Decision brief studio</h2><p class="text-xs text-slate-400 mt-1">Editable prompts for your own evaluation. Replace bracketed placeholders with facts you can support.</p></div><div class="flex gap-2"><button id="btn-load-sop-template" class="text-xs px-3 py-2 rounded-lg bg-slate-800">Reset this section</button><button id="btn-copy-sop" class="text-xs px-3 py-2 rounded-lg bg-cyan-600">Copy section</button></div></div>
@@ -334,9 +346,11 @@
     <div class="glass-card max-w-md w-full rounded-2xl p-6 space-y-4"><div class="flex justify-between gap-3"><h2 id="export-title" class="font-bold">Export your evaluation</h2><button id="btn-close-export-modal" aria-label="Close export" class="px-2 text-slate-400">✕</button></div><p class="text-xs text-slate-400">Save the current drafts to your device. Exports retain the prototype and synthetic-model context.</p><button id="btn-dl-sop-md" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Current decision brief (.md)</button><button id="btn-dl-dossier-summary" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Current evaluation summary (.txt)</button><button id="btn-print-dossier" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Print Technical Demo (Separate) / save PDF</button></div>
   </div>
   <div id="modal-guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="glass-card max-w-xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5"><div class="flex justify-between gap-3"><h2 id="guide-title" class="font-bold">Use the evaluator for your own decision</h2><button id="btn-close-guide-modal" aria-label="Close guide" class="px-2 text-slate-400">✕</button></div><ol class="list-decimal pl-5 space-y-3 text-sm text-slate-300"><li>Add your background by pasting text or importing a profile PDF. Then compare equal weights, Industry, and PhD presets before setting your priorities.</li><li>Use the industry rationale as an example conclusion. Replace placeholders in the brief and outreach draft with your own evidence and reasoning.</li><li>Use Technical Demo (Separate) to explore the model controls and assumptions.</li><li>Download your current notes before refreshing. Drafts and scratchpad notes stay only in this open page.</li></ol><button id="btn-guide-got-it" class="px-4 py-2 rounded-lg text-xs bg-cyan-600">Start evaluating</button></div>
+    <div class="glass-card max-w-xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5"><div class="flex justify-between gap-3"><h2 id="guide-title" class="font-bold">Use the evaluator for your own decision</h2><button id="btn-close-guide-modal" aria-label="Close guide" class="px-2 text-slate-400">✕</button></div><ol class="list-decimal pl-5 space-y-3 text-sm text-slate-300"><li>Paste or import your history, assess it, and review the evidence before applying it. Then compare equal weights, Industry, and PhD presets before setting your priorities.</li><li>Use the industry rationale as an example conclusion. Replace placeholders in the brief and outreach draft with your own evidence and reasoning.</li><li>Use Technical Demo (Separate) to explore the model controls and assumptions.</li><li>Download your current notes before refreshing. Drafts and scratchpad notes stay only in this open page.</li></ol><button id="btn-guide-got-it" class="px-4 py-2 rounded-lg text-xs bg-cyan-600">Start evaluating</button></div>
   </div>
-  <footer class="border-t border-slate-800 py-6 px-4 text-center text-xs text-slate-400"><p>SYNAPSE AI · AI Grad Program vs. Industry Path Evaluator</p><p class="mt-2">A self-study prototype built by Seamus Kelleher while exploring graduate programs. Current direction: enterprise sales at a leading AI solutions vendor.</p></footer>
+  <footer class="border-t border-slate-800 py-6 px-4 text-center text-xs text-slate-400"><p>School or Work · Your experience. Your priorities. Your next step.</p><p class="mt-2">A self-study prototype built by Seamus Kelleher while exploring graduate programs. Current direction: enterprise sales at a leading AI solutions vendor.</p></footer>
+  <script src="./assets/experience.js"></script>
+  <script src="./assets/experience-ui.js"></script>
   <script>
     // All drafts and notes live only in this page session. No messages or model requests are sent.
     const byId = id => document.getElementById(id);
@@ -423,6 +437,7 @@
       byId('btn-clear-profile').addEventListener('click', () => {
         profileFields.forEach(key => { byId('profile-' + key).value = ''; });
         input.value = '';
+        invalidateExperience('Background cleared. Ranking uses priorities alone.');
         status.textContent = 'Background fields cleared. Existing drafts are unchanged.';
       });
     }
@@ -571,25 +586,28 @@
       const total = weights.reduce((sum, weight) => sum + weight, 0);
       return Object.entries(pathScoreMatrix).map(([key, scores], order) => {
         const numerator = scores.reduce((sum, score, index) => sum + score * weights[index], 0);
-        return { key, order, scores, numerator, total, fit: total === 0 ? null : numerator / total };
-      }).sort((a, b) => b.numerator - a.numerator || a.order - b.order);
+        const priorityFit = total === 0 ? null : numerator / total;
+        const experience = appliedExperience ? ExperienceAssessment.alignment(key, appliedExperience) : null;
+        const blend = experienceBlend();
+        return { key, order, scores, numerator, total, priorityFit, experience, fit: total === 0 ? null : (1 - blend) * priorityFit + blend * (experience?.score ?? 0) };
+      }).sort((a, b) => (b.fit ?? 0) - (a.fit ?? 0) || a.order - b.order);
     }
 
     function rankingSummary(ranked) {
       if (!ranked[0].total) return 'Set at least one priority to calculate fit';
-      const leaders = ranked.filter(path => path.numerator === ranked[0].numerator);
+      const leaders = ranked.filter(path => Math.abs(path.fit - ranked[0].fit) < 1e-10);
       return `${leaders.length > 1 ? 'Tied lead' : 'Current best fit'}: ${leaders.map(path => schoolTargetData[path.key].name).join(' / ')}`;
     }
 
     function updatePathRanking(weights) {
       const ranked = rankPaths(weights);
       const total = ranked[0].total;
-      const leaders = total ? ranked.filter(path => path.numerator === ranked[0].numerator) : [];
+      const leaders = total ? ranked.filter(path => Math.abs(path.fit - ranked[0].fit) < 1e-10) : [];
       const grid = byId('schools-grid');
       const list = byId('path-ranking');
       list.replaceChildren();
       ranked.forEach((path, index) => {
-        const tied = total && ranked.some(other => other.key !== path.key && other.numerator === path.numerator);
+        const tied = total && ranked.some(other => other.key !== path.key && Math.abs(other.fit - path.fit) < 1e-10);
         const label = total ? `#${index + 1} · ${path.fit.toFixed(1)}/100 fit${tied ? ' · tied' : ''}` : 'Not ranked · set a priority';
         const card = document.querySelector(`[data-school-id="${path.key}"]`);
         card.querySelector('.path-fit-pill').textContent = label;
@@ -602,7 +620,7 @@
         value.textContent = total ? path.fit.toFixed(1) + (tied ? ' (tie)' : '') : '—';
         item.append(name, value); list.appendChild(item);
       });
-      byId('hero-rank-badge').textContent = total ? (leaders.length > 1 ? 'Joint #1 · matrix fit' : '#1 · matrix fit') : 'No ranking';
+      byId('hero-rank-badge').textContent = total ? (leaders.length > 1 ? 'Joint #1 · current fit' : '#1 · current fit') : 'No ranking';
       byId('hero-verdict-title').textContent = rankingSummary(ranked);
       byId('brief-live-verdict').textContent = rankingSummary(ranked) + (total ? ` · ${ranked[0].fit.toFixed(1)} / 100` : '');
       const scenario = Object.entries(priorityPresets).find(([, values]) => values.every((value, index) => value === weights[index]))?.[0];
@@ -615,10 +633,10 @@
         item.textContent = `${key === 'equal' ? 'Equal weights' : key === 'industry' ? 'Builder’s Industry preset' : 'PhD-leaning preset'}: ${schoolTargetData[results[0].key].name} · ${results[0].fit.toFixed(1)}/100`;
         comparison.appendChild(item);
       });
-      byId('hero-verdict-text').textContent = total ? `${ranked[0].fit.toFixed(1)} / 100 weighted fit with your current priorities. All six paths use the same formula; moving a slider can change the verdict.${leaders.length > 1 ? ' Equal scores are shown in matrix order, not broken by a hidden preference.' : ''}` : 'Every weight is zero, so the denominator is zero. No path wins until you give at least one criterion some weight.';
+      byId('hero-verdict-text').textContent = total ? `${ranked[0].fit.toFixed(1)} / 100 fit. ${appliedExperience ? `${(100 - experienceBlend() * 100).toFixed(0)}% priorities (${ranked[0].priorityFit.toFixed(1)}) + ${(experienceBlend() * 100).toFixed(0)}% reviewed experience (${ranked[0].experience.score.toFixed(1)}); ${ranked[0].experience.coverage}% of this path’s experience rubric has a known rating.` : 'Ranking uses priorities alone. Assess and review your history to include experience.'}${leaders.length > 1 ? ' Equal scores are shown in matrix order.' : ''}` : 'Every weight is zero, so the denominator is zero. No path wins until you give at least one criterion some weight.';
       byId('stat-composite-score').textContent = total ? ranked[0].fit.toFixed(1) : '—';
       byId('adcom-tier-badge').textContent = total ? (leaders.length > 1 ? 'Tied #1 fit' : '#1 fit · ' + schoolTargetData[ranked[0].key].short) : 'No active weights';
-      byId('audit-feedback-text').textContent = total ? `The largest priority weight is ${Math.max(...weights)}. Each criterion contributes weight × path score; the total is divided by ${total}. Inspect the matrix below to see why ${schoolTargetData[ranked[0].key].name} leads${leaders.length > 1 ? ' jointly' : ''}.` : 'All priorities are excluded. Set a weight or load a preset to restore the ranking.';
+      byId('audit-feedback-text').textContent = total ? `The largest priority weight is ${Math.max(...weights)}. Each criterion contributes weight × path score; the total is divided by ${total}. ${appliedExperience ? `Reviewed experience contributes ${(experienceBlend() * 100).toFixed(0)}% of the final fit. ` : ""}Inspect the matrices to see why ${schoolTargetData[ranked[0].key].name} leads${leaders.length > 1 ? ' jointly' : ''}.` : 'All priorities are excluded. Set a weight or load a preset to restore the ranking.';
       byId('weight-total').textContent = `Σ weights = ${total}. Normalized weights: ${weights.map(value => total ? (value / total * 100).toFixed(1) + '%' : '—').join(' / ')}.`;
       const head = byId('matrix-head'); head.replaceChildren();
       const header = document.createElement('tr');
@@ -633,7 +651,8 @@
         scores.forEach(score => { const cell = document.createElement('td'); cell.className = 'p-3 font-mono text-cyan-200'; cell.textContent = score; row.appendChild(cell); });
         body.appendChild(row);
       });
-      byId('score-worked-example').textContent = total ? `${schoolTargetData[ranked[0].key].name}: (${weights.map((weight, index) => `${weight}×${ranked[0].scores[index]}`).join(' + ')}) ÷ ${total} = ${ranked[0].fit.toFixed(2)}.` : 'Worked example unavailable while Σ weights = 0.';
+      byId('score-worked-example').textContent = total ? `${schoolTargetData[ranked[0].key].name}: (${weights.map((weight, index) => `${weight}×${ranked[0].scores[index]}`).join(' + ')}) ÷ ${total} = ${ranked[0].priorityFit.toFixed(2)} priority fit.${appliedExperience ? ` Final = ${(1 - experienceBlend()).toFixed(2)}×${ranked[0].priorityFit.toFixed(2)} + ${experienceBlend().toFixed(2)}×${ranked[0].experience.score.toFixed(2)} = ${ranked[0].fit.toFixed(2)}.` : ''}` : 'Worked example unavailable while Σ weights = 0.';
+      renderExperienceResults(ranked);
     }
 
     function loadPriorityPreset(key) {
@@ -824,6 +843,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       initEmployerOptions();
       initProfileImport();
+      initExperienceAssessment();
       updateIcons();
       initRadarChart();
       initParetoChart();
@@ -1076,7 +1096,7 @@
         saveCurrentSection();
         const priorities = getPriorities().map((value, index) => '- ' + priorityLabels[index] + ': ' + value + ' / 100 (self-rated priority)').join('\n');
         const ranked = rankPaths(getPriorities());
-        const rankingText = ranked[0].total ? ranked.map((path, index) => `${index + 1}. ${schoolTargetData[path.key].name}: ${path.fit.toFixed(2)} / 100`).join('\n') : 'No ranking: all priority weights are zero.';
+        const rankingText = ranked[0].total ? ranked.map((path, index) => `${index + 1}. ${schoolTargetData[path.key].name}: ${path.fit.toFixed(2)} / 100 (priority fit ${path.priorityFit.toFixed(2)}${path.experience ? `; experience ${path.experience.score.toFixed(2)}; known coverage ${path.experience.coverage}%` : ''})`).join('\n') : 'No ranking: all priority weights are zero.';
         const matrixText = Object.entries(pathScoreMatrix).map(([key, scores]) => schoolTargetData[key].name + ': ' + scores.join(' / ')).join('\n');
         const costs = currentCosts();
         const costText = [
@@ -1092,9 +1112,9 @@
           'Published 2025–2027 rates; checked December 20, 2026. Gross undiscounted scenarios, not lifetime earnings. No living costs, taxes, raises, financing, benefits, study-time cost, reimbursement, or post-degree earnings. Full-time Stanford excludes non-tuition fees; MIT funding/annualization is assumed, with a provisional departmental upper stipend. See sources and on-page assumptions.'
         ].join('\n');
         const sources = [...document.querySelectorAll('#cost-calculator a[href]')].map(link => '- ' + link.textContent.replace(' ↗', '') + ': ' + link.getAttribute('href')).join('\n');
-        const snapshot = '## Live weighted evaluation\n\n' + rankingSummary(ranked) + (ranked[0].total ? ' · ' + ranked[0].fit.toFixed(1) + ' / 100' : '') + '\n\nFormula: sum(weight × path score) / sum(weights). Hand-authored assumptions; no forced winner. Exact ties use matrix display order.\n\n' + rankingText + '\n\nMatrix (velocity / leverage / applied AI / frontier access / research depth):\n' + matrixText + '\n\n## Tuition and foregone compensation scenario\n\n' + costText + '\n\nSources:\n' + sources;
+        const snapshot = '## Live weighted evaluation\n\n' + rankingSummary(ranked) + (ranked[0].total ? ' · ' + ranked[0].fit.toFixed(1) + ' / 100' : '') + '\n\nPriority formula: sum(weight × path score) / sum(weights). When applied, final fit = (1 − experience influence) × priority fit + experience influence × experience alignment. Hand-authored assumptions; no forced winner. Exact ties use matrix display order.\n\n' + rankingText + '\n\nMatrix (velocity / leverage / applied AI / frontier access / research depth):\n' + matrixText + '\n\n## Tuition and foregone compensation scenario\n\n' + costText + '\n\nSources:\n' + sources;
         const sections = Object.entries(sectionTitles).map(([key, title]) => '## ' + title + '\n\n' + decisionDrafts[key]).join('\n\n');
-        return '# AI Grad Program vs. Industry Path Evaluator\n\n' + prototypeContext + '\n\n## Context\n\n' + modelContext + '\n\n' + profileForExport() + '\n\n## Current reflection\n\nPath selected for manual review (independent of rank): ' + schoolTargetData[activeSchoolKey].name + '\nValue proposition focus: ' + (selectedValueFocus || '[not selected]') + '\n\n' + priorities + '\n\n' + snapshot + '\n\n' + sections + '\n\n## Local scratchpad\n\n' + (byId('modal-note-input').value || '[No note entered]') + '\n';
+        return '# School or Work\n\n' + prototypeContext + '\n\n## Context\n\n' + modelContext + '\n\n' + profileForExport() + '\n\n' + experienceForExport() + '\n\n## Current reflection\n\nPath selected for manual review (independent of rank): ' + schoolTargetData[activeSchoolKey].name + '\nValue proposition focus: ' + (selectedValueFocus || '[not selected]') + '\n\n' + priorities + '\n\n' + snapshot + '\n\n' + sections + '\n\n## Local scratchpad\n\n' + (byId('modal-note-input').value || '[No note entered]') + '\n';
       }
       function exportBrief() { downloadText(buildDecisionBrief(), 'AI_Path_Decision_Brief.md', 'text/markdown'); }
       byId('btn-export-sop-markdown').addEventListener('click', exportBrief);
