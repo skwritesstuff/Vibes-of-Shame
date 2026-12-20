@@ -1,6 +1,6 @@
 # AI Career Path | School or Work
 
-**Should you pursue an elite postgraduate program with an AI focus? Hit the job market? **
+**Pursue an elite postgraduate program with an AI focus? Hit the job market? Gain some clarity with this tool.**
 
 A self-study prototype built while comparing graduate programs with an industry career. Five priority sliders and a reviewed employment-history assessment rank six paths, alongside a sourced tuition and foregone-compensation calculator. The synthetic technical demo is separate.
 
