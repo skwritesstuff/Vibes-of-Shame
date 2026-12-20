@@ -71,8 +71,10 @@ When switched to Dossier Mode (or shared with professors and admissions committe
 
 ## 3. How to Deploy & Leverage This Tool
 
+Live app: [https://skwritesstuff.github.io/Vibes-of-Shame/](https://skwritesstuff.github.io/Vibes-of-Shame/)
+
 1. **Local Exploration & Strategy Tuning**:
-   - Open `ai_admissions_engine.html` in any modern web browser.
+   - Open `index.html` in any modern web browser.
    - Adjust the Readiness Sliders in the War Room to identify any remaining profile gaps.
    - Select your target institution (e.g., MIT CSAIL or Stanford) to customize your SOP prompts and cold outreach text.
 
