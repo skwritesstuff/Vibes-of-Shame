@@ -29,8 +29,8 @@ const ExperienceAssessment = (() => {
   ];
   // Each row totals 100. Alignment with existing experience is distinct from desire to learn.
   const weights = {
-    researchProgram: [0, 10, 15, 35, 30, 10],
-    appliedProgram: [5, 15, 20, 10, 25, 25],
+    researchProgram: [0, 15, 15, 20, 30, 20],
+    appliedProgram: [5, 20, 20, 5, 25, 25],
     aiVendor: [45, 20, 15, 0, 5, 15],
     independentStudy: [5, 10, 15, 10, 15, 45],
     workAndLearning: [20, 25, 15, 5, 10, 25],

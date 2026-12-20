@@ -2,13 +2,13 @@
 
 **Pursue an elite postgraduate program focused on AI? Hit the job market? Gain some clarity with this tool.**
 
-A self-study prototype built while comparing graduate programs with an industry career. Five priority sliders and a reviewed employment-history assessment rank six paths, alongside a sourced tuition and foregone-compensation calculator. The synthetic technical demo is separate.
+A self-study prototype built while comparing postgraduate programs with an industry career. Five priority sliders and a reviewed employment-history assessment rank six paths, alongside a sourced tuition and foregone-compensation calculator. The synthetic technical demo is separate.
 
-Open [index.html](./index.html) locally (PDF import requires HTTP hosting), or use the current deployment URL in the repository's **Settings → Pages**. Site assets and internal links are relative; neither this document nor the app hardcodes the repository name or a Pages project URL.
+Open [index.html](./index.html) locally (PDF import requires HTTP hosting), or use the current deployment URL in the repository's **Settings → Pages**. Runtime assets and internal links stay relative. OpenGraph and Twitter metadata use the canonical absolute Pages URL required by social crawlers; update those metadata URLs if the repository is renamed.
 
 ## Origin
 
-Built while weighing graduate study against industry; it helped me decide to pursue employment. — Seamus Kelleher
+Built while weighing postgraduate study against industry; it helped me decide to pursue employment. — Seamus Kelleher
 
 The public tool supports each visitor’s own decision. It starts with equal priorities and no personal background or employer selected. Its scoring rubrics are inspectable assumptions, not independent evidence of hiring or admission prospects.
 
@@ -32,8 +32,8 @@ Each experience-alignment row below totals 100. These are explicit assumptions, 
 
 | Path | Commercial | Technical delivery | Applied AI | Research | Quantitative | Self-study |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Research PhD | 0 | 10 | 15 | 35 | 30 | 10 |
-| Applied AI graduate program | 5 | 15 | 20 | 10 | 25 | 25 |
+| Research-oriented master’s | 0 | 15 | 15 | 20 | 30 | 20 |
+| Applied/professional master’s | 5 | 20 | 20 | 5 | 25 | 25 |
 | AI solutions vendor | 45 | 20 | 15 | 0 | 5 | 15 |
 | Self-directed study | 5 | 10 | 15 | 10 | 15 | 45 |
 | Employer-supported learning | 20 | 25 | 15 | 5 | 10 | 25 |
@@ -60,8 +60,8 @@ The following path scores are explicit, hand-authored assumptions, not measured 
 
 | Path | Learning velocity | Enterprise/systems leverage | Applied AI depth | Frontier access | Research depth |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Research PhD | 65 | 55 | 90 | 90 | 100 |
-| Applied AI graduate program | 70 | 50 | 85 | 65 | 60 |
+| Research-oriented master’s | 75 | 65 | 90 | 80 | 90 |
+| Applied/professional master’s | 85 | 75 | 95 | 75 | 55 |
 | AI solutions vendor | 95 | 95 | 90 | 95 | 20 |
 | Self-directed study | 95 | 60 | 75 | 65 | 50 |
 | Employer-supported learning | 80 | 90 | 80 | 75 | 45 |
@@ -69,20 +69,28 @@ The following path scores are explicit, hand-authored assumptions, not measured 
 
 The following results apply before an experience assessment is applied (or with its influence set to 0%):
 
-- **Equal weights (initial state and reset):** `50 / 50 / 50 / 50 / 50`. Research PhD leads at **80.0/100**. Equal weighting does not make the underlying matrix objective.
+- **Equal weights (initial state and reset):** `50 / 50 / 50 / 50 / 50`. Research-oriented master’s leads at **80.0/100**. Equal weighting does not make the underlying matrix objective.
 - **Try industry priorities:** `80 / 90 / 75 / 85 / 15`, in table-column order. AI solutions vendor leads at approximately **90.65/100**.
-- **Try research priorities:** `20 / 10 / 60 / 70 / 100`. Research PhD leads at approximately **90.58/100**.
-- Raising Research Depth alone to 100 from the industry preset makes Research PhD lead at approximately **80.35/100**, using the same formula. There is no winner override.
+- **Try postgraduate priorities:** `20 / 10 / 60 / 70 / 100`. Research-oriented master’s leads at approximately **85.19/100**.
+- Raising Research Depth alone to 100 from the industry preset makes Research-oriented master’s lead at approximately **80.00/100**, using the same formula. There is no winner override.
 - Moving any slider refreshes the hero verdict, #1 badge, ranked overview, card ordering, all six fit pills, and the decision brief’s live summary. The hero, brief, and exports use the same ranking-summary function, including any applied experience assessment. Written decisions and manually selected paths stay separate. The collapsible matrix shows current raw/normalized weights, a worked example, and the result under all three presets.
 - A zero weight excludes a criterion. All-zero weights produce **no ranking**, avoiding division by zero. Exact ties are labeled and shown in matrix order. Rankings use full precision; pills show one decimal. Path filters do not change the scoring pool.
 
-The matrix reflects a choice of model: research depth is strongest for the PhD path, delivery and enterprise leverage for vendor work, structured applied practice for applied study, autonomy and speed for self-study, work-study continuity for employer-supported learning, and technical work within an employer agenda for industry research. Inspect and question those assumptions.
+The matrix reflects a choice of model: research depth is strongest for the research-oriented master’s path, delivery and enterprise leverage for vendor work, structured applied practice for applied study, autonomy and speed for self-study, work-study continuity for employer-supported learning, and technical work within an employer agenda for industry research. Inspect and question those assumptions.
 
 ## Share numeric settings
 
 **Copy shareable link (weights only)** copies a URL fragment with exactly seven numeric controls: the five priority sliders, experience influence, and the industry-compensation assumption. The fragment keys are `velocity`, `leverage`, `applied`, `frontier`, `research`, `experience`, and `comp`. Links use the current site URL, so repository renames do not require code changes. Existing query parameters and unrelated hash data are stripped from copied links.
 
-No profile fields, PDF text, assessed ratings or evidence, outreach, or notes are serialized. Experience influence is restored, but an experience assessment must be supplied and reviewed separately; the recipient may get a different ranking. Shared values restore on page load and hash navigation. Valid numbers are clamped to each slider’s min/max and rounded to its step (priorities: 0–100/1; experience: 0–50/5; compensation: 80,000–350,000/5,000). Missing, duplicated, nonnumeric, nonfinite, and unrecognized values are ignored; oversized fragments are ignored. Sharing on a directly opened local HTML file is disabled to avoid copying a device-specific file path.
+No age or planning horizon, profile fields, PDF text, assessed ratings or evidence, outreach, or notes are serialized. Experience influence is restored, but an experience assessment must be supplied and reviewed separately; the recipient may get a different ranking. Shared values restore on page load and hash navigation. Valid numbers are clamped to each slider’s min/max and rounded to its step (priorities: 0–100/1; experience: 0–50/5; compensation: 80,000–350,000/5,000). Missing, duplicated, nonnumeric, nonfinite, and unrecognized values are ignored; oversized fragments are ignored. Sharing on a directly opened local HTML file is disabled to avoid copying a device-specific file path.
+
+## Social previews and result summaries
+
+The static [preview card](./assets/og-preview.png) is a 1200×630 PNG with dark slate/cyan styling and the requested browser-only/no-login badge. OpenGraph and Twitter Card metadata reference its canonical public URL. The [asset notes](./assets/og-preview-notes.md) record the image-generation prompt.
+
+**Copy result summary** copies three lines: the top two **priority-only** paths and scores; full-time Stanford, Stanford HCP, and OMSCS cost scenarios at the current compensation slider; and a numeric-settings link. It uses the published default tuition assumptions (Stanford 2025–26, six standard quarters; HCP estimate; OMSCS Fall 2026 resident rate at six credits per term). It does not claim that those defaults represent every program offer. Other cost-form selections are not encoded in the link, so the summary explicitly labels its costs as defaults.
+
+The summary never reads profile fields, imported PDF text, personal notes, age, or private experience assessments. Excluding private assessment scores makes its ranking reproducible from the shared weights. The on-page reviewed-experience result can differ. All-zero priorities produce an unranked summary, and tied leaders are labeled. If clipboard access fails, a read-only copy field shows only this numeric summary.
 
 ## Employer exploration
 
@@ -94,11 +102,10 @@ The next-step checklist calls for analyzing 20 postings, speaking with 3 practit
 
 ## Real Tuition & Foregone-Comp Math
 
-Tab 2 compares three named programs with an **Industry Annual Comp** slider from **$80,000 to $350,000** (default $180,000 is a scenario, not a claimed salary). Cost inputs do not secretly modify the five-axis fit scores.
+Tab 2 compares master’s-level postgraduate options at Stanford and Georgia Tech (Stanford full-time or HCP, and OMSCS) with an **Industry Annual Comp** slider from **$80,000 to $350,000** (default $180,000 is a scenario, not a claimed salary). Cost inputs do not secretly modify the five-axis fit scores.
 
 | Program | Published inputs and scenario | Calculation |
 | --- | --- | --- |
-| MIT EECS PhD | Full tuition covered under a funded assistantship; five years of uninterrupted funding assumed. Stipend envelope $51,226–$56,340/year. | `5 × (annual comp − annual stipend)`; at $180k comp, **$618,300–$643,870**. |
 | Stanford MS CS, full-time | 2025–26: $22,562/quarter at 11–18 units or $14,660 at 8–10. 2026–27: $23,239 or $15,100 respectively. Select 3–6 billed quarters; assume two years away from work. | `quarters × quarterly tuition + 2 × annual comp`; default six quarters at $22,562 and $180k comp gives **$495,372**, before non-tuition fees. |
 | Stanford MS CS, part-time HCP | Stanford Online's current estimate is approximately $75,000 including fees; $1,622/unit and 45 units. Assumes continued employment at unchanged pay. | Approximately **$75,000**, with $0 assumed foregone comp. |
 | Georgia Tech OMSCS | Fall 2026: $227/credit Georgia resident, $236 U.S. nonresident, $248 out of country; 30 credits. Fees: $212/term below 4 credits, $531 at 4+ credits. | `30 × credit rate + terms × fee`; default 6 credits/term, five terms at the resident rate gives **$9,465**, with $0 assumed foregone comp. |
@@ -107,11 +114,27 @@ The Stanford degree requires 45 units. Six quarters at 11–18 units is an adjus
 
 Sources, checked December 20, 2026:
 
-- MIT: [EECS funding conditions](https://www.eecs.mit.edu/academics/graduate-programs/funding/), [AY2025–26 doctoral RA baseline of $51,226](https://gue.mit.edu/news/faq-ay2026-stipend-levels-additional-support-for-graduate-students/), and [EECS TA listing of $4,695/month](https://www.eecs.mit.edu/academics/graduate-programs/funding/ta-appointments/). The latter annualizes to $56,340; its AY2026–27 page flags rates as not finalized. The [November 2026 central base rates](https://oge.mit.edu/graduate-admissions/costs-funding/stipend-rates/) differ: doctoral RA $53,018.91 and doctoral TA $54,264.02. The displayed envelope is a sourced scenario, not a guaranteed package.
 - Stanford: [2025–26 engineering tuition](https://studentservices.stanford.edu/tuition-rates/2025-2026-graduate-and-professional-tuition-rates), [2026–27 engineering tuition](https://studentservices.stanford.edu/tuition-rates/2026-2027-graduate-and-professional-tuition-rates), [HCP tuition and fees](https://online.stanford.edu/masters-degrees/tuition-fees), and [CS HCP / degree details](https://www.cs.stanford.edu/masters-honors-cooperative-program).
 - Georgia Tech: [Fall 2026 tuition and mandatory fees](https://bursar.gatech.edu/Fall_2026) and [30-credit degree requirement](https://omscs.gatech.edu/degree-requirements). Published residency waivers may apply to students who matriculated before Fall 2025.
 
-All scenarios hold compensation, tuition, and stipends constant. They exclude living costs, taxes, financing, raises, benefits, study-time cost, reimbursement, other aid, and post-degree earnings. The totals span different durations; they are gross, undiscounted opportunity-cost scenarios, not lifetime-return forecasts.
+All scenarios hold compensation and tuition constant. They exclude living costs, taxes, financing, raises, benefits, study-time cost, reimbursement, other aid, and post-degree earnings. The totals span different durations; they are gross, undiscounted opportunity-cost scenarios, not lifetime-return forecasts.
+
+## Age and time horizon (optional)
+
+Tab 2 includes **Optional: Factor in age and your planning horizon**. Enter current age and an age to plan through; both start blank, and no retirement age is assumed. Age affects only completion-age and cost-recovery arithmetic. It never changes preference fit, experience alignment, admission prospects, or employability.
+
+For the selected Stanford scenario, study duration is the existing two-year full-time assumption or an editable HCP scenario of 3, 4, or 5 years. Stanford describes [typical HCP completion in 3–5 years](https://www.cs.stanford.edu/masters-honors-cooperative-program). OMSCS duration is billed terms from the selected pace divided by 2 or 3 study terms per year. These timing scenarios assume study starts now; verify course availability and your actual schedule.
+
+```text
+horizon = chosen endpoint age − current age
+completion age = current age + study years
+years after study = max(0, horizon − study years)
+required annual earnings uplift = modeled study investment / years after study
+```
+
+The uplift is the additional gross earnings over continued work at unchanged compensation needed to recover tuition/fees and foregone compensation within the selected horizon. It is a break-even target, not a forecast of a credential premium. With no post-study years in the horizon, the tool reports that no recovery period remains rather than dividing by zero. It assumes no extra earnings during study and excludes taxes, financing, raises, benefits, and discounting.
+
+Only whole ages from 0–120 are accepted, with an endpoint later than current age; incomplete or invalid inputs suppress the results. **Clear time horizon** removes these inputs. Age and horizon remain in the page session and are included in locally downloaded briefs when valid; they are excluded from weights-only links. Background, scoring, PDF validation, and numeric-link validation remain independent.
 
 ## Technical Demo (Separate)
 

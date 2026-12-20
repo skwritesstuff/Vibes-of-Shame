@@ -7,7 +7,7 @@ const share = vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../assets
 const plain = value => JSON.parse(JSON.stringify(value));
 
 test('share links include only the seven numeric controls', () => {
-  const values = { 'slider-thesis': 80, 'slider-systems': 90, 'slider-multimodal': 75, 'slider-faculty': 85, 'slider-leadership': 15, 'experience-influence': 35, 'industry-comp': 205000, 'profile-name': 'PRIVATE NAME', 'profile-history': 'PRIVATE PDF', notes: 'PRIVATE NOTE' };
+  const values = { 'slider-thesis': 80, 'slider-systems': 90, 'slider-multimodal': 75, 'slider-faculty': 85, 'slider-leadership': 15, 'experience-influence': 35, 'industry-comp': 205000, 'profile-name': 'PRIVATE NAME', 'profile-history': 'PRIVATE PDF', 'planning-age': 60, 'planning-end-age': 65, notes: 'PRIVATE NOTE' };
   const url = share.url('https://user:secret@example.test/renamed-project/index.html?email=PRIVATE#notes=PRIVATE', values);
   assert.equal(url.origin, 'https://example.test');
   assert.equal(url.pathname, '/renamed-project/index.html');

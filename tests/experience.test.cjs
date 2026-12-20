@@ -51,7 +51,7 @@ test('confirmed commercial ownership has different effects across paths', () => 
 
 test('a confirmed gap differs from unknown without exceeding score bounds', () => {
   const ratings = model.analyze(''); ratings[3].value = 0;
-  assert.equal(model.alignment('researchProgram', ratings).score, 32.5);
+  assert.equal(model.alignment('researchProgram', ratings).score, 40);
   for (const key of Object.keys(model.weights)) {
     assert.equal(model.weights[key].reduce((sum, weight) => sum + weight, 0), 100);
     assert.equal(model.alignment(key, ratings.map(item => ({ ...item, value: 100 }))).score, 100);
