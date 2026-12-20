@@ -8,7 +8,7 @@ Open [index.html](./index.html) locally (PDF import requires HTTP hosting), or u
 
 ## Origin
 
-Built while weighing postgraduate study against industry; it helped me decide to pursue employment. — Seamus Kelleher
+Built while weighing postgraduate study against industry; it helped me decide to continue employment. — Seamus Kelleher
 
 The public tool supports each visitor’s own decision. It starts with equal priorities and no personal background or employer selected. Its scoring rubrics are inspectable assumptions, not independent evidence of hiring or admission prospects.
 
