@@ -26,6 +26,7 @@ for (const file of ['index.html', ...files('assets').filter(file => /\.(?:js|mjs
   assert.ok(!fs.readFileSync(file, 'utf8').includes('inner' + 'HTML'), `HTML parsing sink in ${file}`);
 }
 for (const match of html.matchAll(/<(script|img|link)\b[^>]*\b(?:src|href)="([^"]+)"/gi)) {
+  if (match[1] === 'link' && /\brel="canonical"/.test(match[0])) continue;
   assert.match(match[2], /^(?:\.\/)?assets\//, `Nonlocal runtime asset: ${match[2]}`);
   assert.ok(fs.existsSync(match[2]), `Missing asset: ${match[2]}`);
 }
@@ -39,5 +40,8 @@ for (const [source, destination] of vendors) assert.deepEqual(fs.readFileSync(pa
 const app = fs.readFileSync('assets/app.js', 'utf8');
 for (const guard of ['file.size > 5 * 1024 * 1024', 'pdf.numPages > 25', 'result.text.length > 20000', 'isEvalSupported: false', 'enableXfa: false']) assert.ok(app.includes(guard), `Missing PDF/input guard: ${guard}`);
 assert.deepEqual(fs.readFileSync('dist/index.html'), fs.readFileSync('index.html'));
-assert.deepEqual(fs.readdirSync('dist').sort(), ['.nojekyll', 'assets', 'index.html']);
+assert.deepEqual(fs.readdirSync('dist').sort(), ['.nojekyll', 'assets', 'index.html', 'robots.txt', 'sitemap.xml']);
+for (const filename of ['robots.txt', 'sitemap.xml']) assert.deepEqual(fs.readFileSync('dist/' + filename), fs.readFileSync(filename));
+assert.equal((html.match(/rel="canonical"/g) || []).length, 1);
+assert.match(html, /rel="canonical" href="https:\/\/skwritesstuff\.github\.io\/school-or-work\/"/);
 console.log(`Checked ${scripts.length} scripts, strict CSP, local asset paths, unique IDs, vendor bytes, and PDF guards.`);

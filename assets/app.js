@@ -3,7 +3,6 @@ const byId = id => document.getElementById(id);
 const priorityKeys = ['thesis', 'systems', 'multimodal', 'faculty', 'leadership'];
 const priorityLabels = ['Learning velocity', 'Enterprise / systems leverage', 'Applied AI depth', 'Frontier access', 'Research depth'];
 const prototypeContext = 'School or Work is a browser-only self-study tool for comparing postgraduate study and industry paths. Results combine visitor priorities and any reviewed experience assessment. Inspect the assumptions and verify actual role and program requirements.';
-const modelContext = 'Illustrative Conceptual Model (Synthetic Trade-offs). All simulator values come from invented browser formulas. No model inference, dataset evaluation, hardware measurement, or live lab benchmarking occurs.';
 
 const profileFields = ['name', 'focus', 'linkedin', 'history', 'highlight'];
 let pdfModulePromise;
@@ -310,7 +309,6 @@ function loadPriorityPreset(key) {
 let activeSchoolKey = rankPaths(priorityPresets.equal)[0].key;
 let selectedValueFocus = '';
 let radarAuditChart;
-let paretoChart;
 
 function getPriorities() {
   return priorityKeys.map(key => Number(byId('slider-' + key).value));
@@ -412,84 +410,6 @@ function updateCosts() {
   updatePlanningHorizon();
 }
 
-// Invented, deterministic teaching formulas. These are not calibrated to any model or hardware.
-function syntheticMetrics(sparsity, frames, precision) {
-  const multiplier = precision === 'fp16' ? 1 : precision === 'int8' ? 0.52 : 0.28;
-  const latency = Math.max(5.2, 58 * (1 - sparsity / 100 * 0.78) * Math.sqrt(frames / 64) * multiplier * 0.95);
-  const psnr = Math.max(28, 41.5 - sparsity * 0.065 - (precision === 'int8' ? 0.3 : precision === 'fp4' ? 1.8 : 0));
-  const memory = Math.max(0.6, 8.8 * (1 - sparsity / 100 * 0.72) * multiplier * frames / 64);
-  return { latency, psnr, memory, fps: 1000 / latency };
-}
-
-function initParetoChart() {
-  if (!window.Chart) return;
-  paretoChart = new Chart(byId('chart-sim-pareto').getContext('2d'), {
-    type: 'line',
-    data: { labels: [], datasets: [
-      { label: 'Synthetic latency (ms)', data: [], borderColor: '#22d3ee', backgroundColor: 'rgba(6,182,212,0.1)', yAxisID: 'y', tension: 0.2, pointRadius: 3 },
-      { label: 'Synthetic PSNR (dB)', data: [], borderColor: '#a5b4fc', backgroundColor: 'transparent', yAxisID: 'y1', borderDash: [4,4], tension: 0.2, pointRadius: 3 }
-    ] },
-    options: {
-      responsive: true, maintainAspectRatio: false, animation: false,
-      scales: {
-        x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { size: 10 } }, title: { display: true, text: 'Synthetic pruning setting', color: '#94a3b8' } },
-        y: { type: 'linear', position: 'left', grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#22d3ee', font: { size: 10 } }, title: { display: true, text: 'Synthetic latency (ms)', color: '#22d3ee' } },
-        y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#a5b4fc', font: { size: 10 } }, title: { display: true, text: 'Synthetic PSNR (dB)', color: '#a5b4fc' } }
-      },
-      plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 }, boxWidth: 12 } } }
-    }
-  });
-}
-
-function drawAttentionGrid(sparsity) {
-  const canvas = byId('canvas-attention-grid');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-  const cols = 16, rows = 10, cells = [];
-  for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < cols; col++) {
-      const distance = Math.hypot((col - 7.5) / 8, (row - 4.5) / 5);
-      cells.push({ row, col, salience: Math.max(0, 1 - distance * 0.9) + ((col * 3 + row * 7) % 10) * 0.03 });
-    }
-  }
-  // A fixed illustrative pattern, not attention extracted from video or a neural network.
-  cells.sort((a, b) => a.salience - b.salience);
-  const pruneCount = Math.round(cells.length * sparsity / 100);
-  const cellW = canvas.width / cols, cellH = canvas.height / rows;
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  cells.forEach((cell, index) => {
-    ctx.fillStyle = index < pruneCount ? '#080c14' : `rgba(6,182,212,${Math.min(0.95, 0.3 + cell.salience * 0.6)})`;
-    ctx.fillRect(cell.col * cellW, cell.row * cellH, cellW - 1, cellH - 1);
-  });
-  canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', `Synthetic 16 by 10 token grid: ${pruneCount} of 160 illustrative patches pruned. No image is processed.`);
-}
-
-function updateSimulator() {
-  const sparsity = Number(byId('sim-slider-sparsity').value);
-  const frames = Number(byId('sim-slider-window').value);
-  const chosen = document.querySelector('.sim-quant-btn[aria-pressed="true"]') || document.querySelector('.sim-quant-btn.bg-cyan-950');
-  const precision = chosen ? chosen.dataset.quant : 'int8';
-  const result = syntheticMetrics(sparsity, frames, precision);
-  const baseline = syntheticMetrics(0, frames, precision);
-  byId('sim-sparsity-val').textContent = sparsity + '% synthetic pruning';
-  byId('sim-window-val').textContent = frames + ' hypothetical frames';
-  byId('metric-latency').textContent = result.latency.toFixed(1) + ' ms';
-  byId('metric-throughput').textContent = result.fps.toFixed(1) + ' FPS';
-  byId('metric-psnr').textContent = result.psnr.toFixed(1) + ' dB';
-  byId('metric-memory').textContent = result.memory.toFixed(1) + ' GB';
-  byId('metric-latency-delta').textContent = (baseline.latency / result.latency).toFixed(1) + '× synthetic ratio';
-  byId('metric-mem-saved').textContent = Math.round((1 - result.memory / baseline.memory) * 100) + '% synthetic reduction';
-  drawAttentionGrid(sparsity);
-  if (paretoChart) {
-    const samples = [...new Set([0, 20, 40, 60, 65, 75, 85, sparsity])].sort((a, b) => a - b);
-    paretoChart.data.labels = samples.map(value => value + '%');
-    paretoChart.data.datasets[0].data = samples.map(value => Number(syntheticMetrics(value, frames, precision).latency.toFixed(1)));
-    paretoChart.data.datasets[1].data = samples.map(value => Number(syntheticMetrics(value, frames, precision).psnr.toFixed(1)));
-    paretoChart.update();
-  }
-}
-
 function setActiveSchool(key, announce = true) {
   if (!schoolTargetData[key]) return;
   activeSchoolKey = key;
@@ -541,31 +461,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initPlanningHorizon();
   updateIcons();
   initRadarChart();
-  initParetoChart();
   updateAuditScores();
   updateCosts();
   ['industry-comp', 'stanford-mode', 'stanford-year', 'stanford-band', 'stanford-quarters', 'omscs-residency', 'omscs-pace'].forEach(id => byId(id).addEventListener('input', updateCosts));
   setActiveSchool(activeSchoolKey, false);
-  document.querySelectorAll('.sim-quant-btn').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.quant === 'int8')));
-  updateSimulator();
-  if (!window.Chart) showToast('Charts could not load. The draft tools, controls, and synthetic metric cards still work.', 'warning');
-
-  function switchMode(mode, scroll = true) {
-    const evaluator = mode === 'warroom';
-    byId('view-warroom').classList.toggle('hidden', !evaluator);
-    byId('view-dossier').classList.toggle('hidden', evaluator);
-    byId('btn-mode-dossier').classList.toggle('hidden', !evaluator);
-    byId('btn-mode-warroom').classList.toggle('hidden', evaluator);
-    if (!evaluator) {
-      if (paretoChart) paretoChart.resize();
-      updateSimulator();
-    } else if (radarAuditChart) radarAuditChart.resize();
-    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-  byId('btn-mode-warroom').addEventListener('click', () => switchMode('warroom'));
-  byId('btn-mode-dossier').addEventListener('click', () => switchMode('dossier'));
-  byId('btn-switch-back-warroom').addEventListener('click', () => switchMode('warroom'));
-  switchMode('warroom', false);
+  if (!window.Chart) showToast('The priority chart could not load. Rankings, cost math, and draft tools still work.', 'warning');
 
   document.querySelectorAll('.warroom-tab-btn').forEach(button => {
     button.addEventListener('click', () => {
@@ -742,17 +642,6 @@ document.addEventListener('DOMContentLoaded', () => {
   showOutreach();
   byId('btn-copy-email').addEventListener('click', () => copyText('Subject: ' + byId('email-subject-line').textContent + '\n\n' + emailEditor.value, 'Outreach draft copied. Nothing was sent.'));
 
-  byId('sim-slider-sparsity').addEventListener('input', updateSimulator);
-  byId('sim-slider-window').addEventListener('input', updateSimulator);
-  document.querySelectorAll('.sim-quant-btn').forEach(button => button.addEventListener('click', () => {
-    document.querySelectorAll('.sim-quant-btn').forEach(other => {
-      const active = other === button;
-      other.className = 'sim-quant-btn py-1.5 rounded-lg text-xs font-mono font-semibold border ' + (active ? 'bg-cyan-950 text-cyan-300 border-cyan-800' : 'bg-slate-800 text-slate-400 hover:text-white border-slate-700');
-      other.setAttribute('aria-pressed', String(active));
-    });
-    updateSimulator();
-  }));
-
   const milestones = [...document.querySelectorAll('#milestones-checklist input[type="checkbox"]')];
   function updateRoadmapProgress() {
     const completed = milestones.filter(box => box.checked).length;
@@ -823,17 +712,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const sources = [...document.querySelectorAll('#cost-calculator a[href]')].map(link => '- ' + link.textContent.replace(' ↗', '') + ': ' + link.getAttribute('href')).join('\n');
     const snapshot = '## Live weighted evaluation\n\n' + rankingSummary(ranked) + (ranked[0].total ? ' · ' + ranked[0].fit.toFixed(1) + ' / 100' : '') + '\n\nPriority formula: sum(weight × path score) / sum(weights). When applied, final fit = (1 − experience influence) × priority fit + experience influence × experience alignment. Hand-authored assumptions; no forced winner. Exact ties use matrix display order.\n\n' + rankingText + '\n\nMatrix (velocity / leverage / applied AI / frontier access / research depth):\n' + matrixText + '\n\n## Tuition and foregone compensation scenario\n\n' + costText + '\n\nSources:\n' + sources;
     const sections = Object.entries(sectionTitles).map(([key, title]) => '## ' + title + '\n\n' + decisionDrafts[key]).join('\n\n');
-    return '# School or Work\n\n' + prototypeContext + '\n\n## Context\n\n' + modelContext + '\n\n' + profileForExport() + '\n\n' + planningHorizonForExport() + '\n\n' + experienceForExport() + '\n\n## Current reflection\n\nPath selected for manual review (independent of rank): ' + schoolTargetData[activeSchoolKey].name + '\nValue proposition focus: ' + (selectedValueFocus || '[not selected]') + '\n\n' + priorities + '\n\n' + snapshot + '\n\n' + sections + '\n\n## Local scratchpad\n\n' + (byId('modal-note-input').value || '[No note entered]') + '\n';
+    return '# School or Work\n\n' + prototypeContext + '\n\n' + profileForExport() + '\n\n' + planningHorizonForExport() + '\n\n' + experienceForExport() + '\n\n## Current reflection\n\nPath selected for manual review (independent of rank): ' + schoolTargetData[activeSchoolKey].name + '\nValue proposition focus: ' + (selectedValueFocus || '[not selected]') + '\n\n' + priorities + '\n\n' + snapshot + '\n\n' + sections + '\n\n## Local scratchpad\n\n' + (byId('modal-note-input').value || '[No note entered]') + '\n';
   }
   function exportBrief() { downloadText(buildDecisionBrief(), 'AI_Path_Decision_Brief.md', 'text/markdown'); }
   byId('btn-export-sop-markdown').addEventListener('click', exportBrief);
   byId('btn-dl-sop-md').addEventListener('click', exportBrief);
-  byId('btn-dl-dossier-summary').addEventListener('click', () => {
+  byId('btn-dl-evaluation-summary').addEventListener('click', () => {
     const checklist = milestones.map(box => (box.checked ? '[x] ' : '[ ] ') + document.querySelector('label[for="' + box.id + '"]').textContent.trim()).join('\n');
     downloadText(buildDecisionBrief() + '\n## Next-action checklist\n\n' + checklist + '\n\n## Current outreach draft (not sent)\n\n' + emailEditor.value + '\n', 'AI_Path_Evaluation_Notes.txt', 'text/plain');
-  });
-  byId('btn-print-dossier').addEventListener('click', () => {
-    closeModal(); switchMode('dossier', false);
-    setTimeout(() => window.print(), 300);
   });
 });

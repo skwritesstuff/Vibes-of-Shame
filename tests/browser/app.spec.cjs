@@ -54,7 +54,7 @@ test('local assets, fonts, charts, title, DOM references and social preview load
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'AI Path | School or Work?');
   await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', 'AI Path | School or Work?');
   await expect(page.locator('#background-details')).not.toHaveAttribute('open');
-  expect(await page.evaluate(() => [Chart.version, !!radarAuditChart, !!paretoChart, typeof lucide.createIcons])).toEqual(['4.4.1', true, true, 'function']);
+  expect(await page.evaluate(() => [Chart.version, !!radarAuditChart, typeof lucide.createIcons])).toEqual(['4.4.1', true, 'function']);
   await page.evaluate(() => document.fonts.ready);
   expect(await page.evaluate(() => [...document.fonts].filter(font => font.status === 'loaded').length)).toBeGreaterThan(0);
   expect(await page.evaluate(() => new Promise(resolve => {
@@ -64,9 +64,19 @@ test('local assets, fonts, charts, title, DOM references and social preview load
   const ids = [...source.matchAll(/byId\('([^']+)'\)/g)].map(match => match[1]);
   expect(await page.evaluate(ids => ids.filter(id => !document.getElementById(id)), ids)).toEqual([]);
   expect(await page.evaluate(() => { const ids = [...document.querySelectorAll('[id]')].map(el => el.id); return ids.length - new Set(ids).size; })).toBe(0);
-  await page.locator('#btn-mode-dossier').click(); await expect(page.locator('#view-dossier')).toBeVisible();
-  await page.locator('#sim-slider-sparsity').fill('60');
-  await page.locator('#btn-switch-back-warroom').click(); await expect(page.locator('#view-warroom')).toBeVisible();
+  await expect(page.locator('main')).toHaveCount(1);
+  for (const [name, url] of [
+    ['Standalone Token Pruning Sandbox ↗', 'https://skwritesstuff.github.io/token-pruning-sandbox/'],
+    ['Decided on grad school? AI Grad Admissions Planner ↗', 'https://skwritesstuff.github.io/ai-grad-planner/']
+  ]) {
+    const link = page.locator('footer').getByRole('link', { name, exact: true });
+    await expect(link).toHaveAttribute('href', url);
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+  await page.locator('#btn-schedule-briefing').click(); await expect(page.locator('#modal-schedule')).toBeVisible();
+  await page.locator('#modal-note-input').fill('Private scratchpad note.'); await page.locator('#btn-modal-send').click();
+  await expect(page.locator('#modal-note-input')).toHaveValue('Private scratchpad note.');
   await page.locator('#btn-open-guide').click(); await expect(page.locator('#modal-guide')).toBeVisible(); await page.keyboard.press('Escape'); await expect(page.locator('#modal-guide')).toBeHidden();
 });
 

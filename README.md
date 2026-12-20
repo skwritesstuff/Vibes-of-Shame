@@ -2,7 +2,7 @@
 
 **Interactive Grad School vs. Industry Decision Tool**
 
-A self-study prototype built while comparing postgraduate programs with an industry career. Five priority sliders and a reviewed employment-history assessment rank six paths, alongside a sourced tuition and foregone-compensation calculator. The synthetic technical demo is separate.
+A self-study prototype built while comparing postgraduate programs with an industry career. Five priority sliders and a reviewed employment-history assessment rank six paths, alongside a sourced tuition and foregone-compensation calculator. Related standalone tools are linked in the footer.
 
 Open [index.html](./index.html) locally (PDF import requires HTTP hosting), or use the current deployment URL in the repository's **Settings → Pages**. Runtime assets and internal links stay relative. OpenGraph and Twitter metadata use the canonical absolute Pages URL required by social crawlers; update those metadata URLs if the repository is renamed.
 
@@ -138,13 +138,14 @@ The uplift is the additional gross earnings over continued work at unchanged com
 
 Only whole ages from 0–120 are accepted, with an endpoint later than current age; incomplete or invalid inputs suppress the results. **Clear time horizon** removes these inputs. Age and horizon remain in the page session and are included in locally downloaded briefs when valid; they are excluded from weights-only links. Background, scoring, PDF validation, and numeric-link validation remain independent.
 
-## Technical Demo (Separate)
+## Related standalone tools
 
-Open the demo with **Open separate synthetic token-pruning demo** in the footer; use **Return to School or Work** to return. It is separate from the header and main evaluator flow.
+The footer opens two separate tools in new tabs:
 
-The token-pruning simulator is an **Illustrative Conceptual Model (Synthetic Trade-offs)**. Its latency, PSNR, memory, throughput, and charts use invented browser formulas. No model inference, dataset evaluation, hardware measurement, or API call runs in the technical demo. These controls have no effect on career scores or program costs.
+- [Standalone Token Pruning Sandbox](https://skwritesstuff.github.io/token-pruning-sandbox/) explores synthetic video-AI latency, memory and quality trade-offs. It is not a live benchmark and has no effect on evaluator scores or costs.
+- [AI Grad Admissions Planner](https://skwritesstuff.github.io/ai-grad-planner/) provides the six-step application workflow once you decide to explore graduate study.
 
-Industry exploration and the Enterprise AI Solutions Value Proposition remain in the evaluator. The separate demo contains only its technical context and self-study concept notes.
+The embedded technical view, mode toggles and technical-demo print action have been removed. **About & notes** in the header still opens the private session scratchpad. Industry exploration and the Enterprise AI Solutions Value Proposition remain in this evaluator.
 
 ## Local drafts and operation
 
@@ -182,3 +183,11 @@ After changing dependency versions, run `npm run vendor`, review the copied asse
 - Direct pushes to `main` remain permitted. Active repository rules block force pushes and deletion, with no bypass actors. HTTPS, secret scanning, and secret push protection are enabled; Issues, Wikis, Projects, and Discussions are disabled. Workflow jobs have read-only permissions except the separate deployment job's Pages/OIDC permissions. GitHub Actions are pinned to full commit IDs.
 
 The browser checks cover local asset requests, CSP enforcement, PDF validation, priority rankings, cost math, age horizon, privacy-safe sharing, local exports, DOM references, and mobile navigation. These checks reduce regressions; they cannot prevent an authorized account from deliberately changing the workflow or code.
+
+## Search indexing setup
+
+The page has a self-referencing canonical URL, plus root-level [`robots.txt`](robots.txt) and [`sitemap.xml`](sitemap.xml) files. Keep these absolute URLs in sync if the repository or hosting address changes.
+
+For Google Search Console, add the URL-prefix property `https://skwritesstuff.github.io/school-or-work/` and submit `https://skwritesstuff.github.io/school-or-work/sitemap.xml`. Ownership verification and sitemap submission are separate from deployment; no Google verification token is bundled. A verified parent property can auto-verify child properties. Otherwise use the HTML tag or file method shown in your Google account, publish the supplied token, and select **Verify**. See [Google’s verification instructions](https://support.google.com/webmasters/answer/9008080).
+
+GitHub project sites live below a path. Google reads robots rules only at `https://skwritesstuff.github.io/robots.txt`, not at this project's `/robots.txt`. The requested project file is supplied for portability, but direct sitemap submission is the reliable setup step for this deployment. See [Google’s robots.txt scope rules](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec). Search indexing is not guaranteed by these files.

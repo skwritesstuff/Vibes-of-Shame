@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://skwritesstuff.github.io/school-or-work/sitemap.xml

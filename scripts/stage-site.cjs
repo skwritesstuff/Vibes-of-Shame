@@ -3,6 +3,7 @@ const fs = require('node:fs');
 fs.rmSync('dist', { recursive: true, force: true });
 fs.mkdirSync('dist');
 fs.copyFileSync('index.html', 'dist/index.html');
+for (const filename of ['robots.txt', 'sitemap.xml']) fs.copyFileSync(filename, 'dist/' + filename);
 fs.cpSync('assets', 'dist/assets', { recursive: true });
 fs.writeFileSync('dist/.nojekyll', '');
-console.log('Staged index.html and assets/ in dist/.');
+console.log('Staged index.html, assets/, robots.txt and sitemap.xml in dist/.');
