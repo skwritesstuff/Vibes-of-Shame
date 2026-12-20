@@ -46,7 +46,9 @@ The matrix reflects a choice of model: research depth is strongest for the PhD p
 
 ## Employer exploration
 
-An exploratory shortlist, shown alphabetically with no preference ranking: [Anthropic](https://www.anthropic.com/careers), [Microsoft](https://careers.microsoft.com/), [NVIDIA](https://www.nvidia.com/en-us/about-nvidia/careers/), [OpenAI](https://openai.com/careers/), and [SpaceX/xAI](https://spacexsi.com/careers). These are official careers links, not a claim that a particular suitable role is currently available. The role focus is enterprise sales, strategic accounts, and media partnerships. Company selection remains editable in the outreach tool.
+The public narrative describes enterprise sales, strategic-account, and media-partnership work at leading AI solutions vendors. An optional dropdown offers **20 company examples**, alphabetically, with nothing preselected. Selecting one reveals its careers link and carries the choice into the outreach tool. These are exploration options, not a declared personal target list or an employer ranking.
+
+The outreach dropdown uses the same 20 options and also accepts a custom company or program. Changing the selection does not overwrite an existing draft; the builder-example button loads a new draft when requested. Clearing the selection makes the next generated draft use generic wording.
 
 The next-step checklist calls for analyzing 20 postings, speaking with 3 practitioners, and running the cost scenarios with actual inputs before drawing a role-specific conclusion.
 
@@ -81,7 +83,7 @@ The builder's industry rationale and Enterprise AI Solutions Value Proposition r
 
 Open [index.html](./index.html) in a modern browser; no build step is required. GitHub Pages serves `main` at `/`. Tailwind CSS, Chart.js, Lucide, and Google Fonts load from external services. University source links are external; site-local paths stay relative.
 
-Reusable decision and outreach templates retain neutral `[Your Name]` placeholders. **Load builder’s sales example** creates a separate outreach draft for Seamus using the stated enterprise sales and business-development background, with Skyline’s AI relevance explicit and an optional company or program name. It includes no invented contact details, customer-success history, technical-account-management history, or solutions-architect credentials. No company is selected by default. Edits and builder examples are retained when switching conversation types.
+Reusable decision and outreach templates retain neutral `[Your Name]` placeholders. **Load builder’s sales example** creates a separate outreach draft for Seamus using the stated enterprise sales and business-development background, with Skyline’s AI relevance explicit and an optional company selection or custom program name. It includes no invented contact details, customer-success history, technical-account-management history, or solutions-architect credentials. No company is selected by default. Edits and builder examples are retained when switching conversation types.
 
 Notes stay in the current page session and reset on refresh or closure. Downloads include current edits, the live ranking summary, matrix assumptions, and cost inputs with sources. The About modal is a local scratchpad. No outreach, application, or note is submitted or emailed.
 
