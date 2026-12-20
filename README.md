@@ -14,7 +14,7 @@ The public tool supports each visitor’s own decision. It starts with equal pri
 
 ## Your employment history
 
-Step 1 includes an optional **Your background** panel: name, role direction, LinkedIn reference URL, employment history, and one accomplishment to use in outreach. Paste your history or import a LinkedIn **Save to PDF** profile export or a `.txt` file. Imports are limited to 5 MB and 25 PDF pages; extracted text is editable before use. When an Experience heading is found, the importer extracts that section through the next recognized profile heading. Otherwise it presents the available text for review. Scanned/image-only PDFs require pasted text; there is no OCR or LinkedIn lookup.
+Step 1 includes an optional **Your background** panel, collapsed by default so the priority sliders and ranking stay prominent. Expand the summary to access: name, role direction, LinkedIn reference URL, employment history, and one accomplishment to use in outreach. Paste your history or import a LinkedIn **Save to PDF** profile export or a `.txt` file. Imports are limited to 5 MB and 25 PDF pages; extracted text is editable before use. When an Experience heading is found, the importer extracts that section through the next recognized profile heading. Otherwise it presents the available text for review. Scanned/image-only PDFs require pasted text; there is no OCR or LinkedIn lookup.
 
 Files are read in the browser, with no upload, account connection, model call, or persistent storage. The PDF parser and worker are vendored locally as [PDF.js 6.5.438](./assets/vendor/pdfjs/README.md). A LinkedIn URL is a reference only and is never fetched. Background fields reset on refresh; clearing them leaves existing drafts untouched.
 
@@ -78,6 +78,12 @@ The following results apply before an experience assessment is applied (or with 
 
 The matrix reflects a choice of model: research depth is strongest for the PhD path, delivery and enterprise leverage for vendor work, structured applied practice for applied study, autonomy and speed for self-study, work-study continuity for employer-supported learning, and technical work within an employer agenda for industry research. Inspect and question those assumptions.
 
+## Share numeric settings
+
+**Copy shareable link (weights only)** copies a URL fragment with exactly seven numeric controls: the five priority sliders, experience influence, and the industry-compensation assumption. The fragment keys are `velocity`, `leverage`, `applied`, `frontier`, `research`, `experience`, and `comp`. Links use the current site URL, so repository renames do not require code changes. Existing query parameters and unrelated hash data are stripped from copied links.
+
+No profile fields, PDF text, assessed ratings or evidence, outreach, or notes are serialized. Experience influence is restored, but an experience assessment must be supplied and reviewed separately; the recipient may get a different ranking. Shared values restore on page load and hash navigation. Valid numbers are clamped to each slider’s min/max and rounded to its step (priorities: 0–100/1; experience: 0–50/5; compensation: 80,000–350,000/5,000). Missing, duplicated, nonnumeric, nonfinite, and unrecognized values are ignored; oversized fragments are ignored. Sharing on a directly opened local HTML file is disabled to avoid copying a device-specific file path.
+
 ## Employer exploration
 
 The employer explorer helps visitors investigate roles and requirements. An optional dropdown offers **20 company examples**, alphabetically, with nothing preselected. Selecting one reveals its careers link and carries the choice into the outreach tool. These are exploration options, not a declared personal target list or an employer ranking.
@@ -109,13 +115,15 @@ All scenarios hold compensation, tuition, and stipends constant. They exclude li
 
 ## Technical Demo (Separate)
 
+Open the demo with **Open separate synthetic token-pruning demo** in the footer; use **Return to School or Work** to return. It is separate from the header and main evaluator flow.
+
 The token-pruning simulator is an **Illustrative Conceptual Model (Synthetic Trade-offs)**. Its latency, PSNR, memory, throughput, and charts use invented browser formulas. No model inference, dataset evaluation, hardware measurement, or API call runs in the technical demo. These controls have no effect on career scores or program costs.
 
 Industry exploration and the Enterprise AI Solutions Value Proposition remain in the evaluator. The separate demo contains only its technical context and self-study concept notes.
 
 ## Local drafts and operation
 
-Open [index.html](./index.html) in a modern browser; no build step is required. GitHub Pages serves `main` at `/`. Tailwind CSS, Chart.js, Lucide, and Google Fonts load from external services. University source links are external; site-local paths stay relative.
+Open [index.html](./index.html) in a modern browser; no build step is required. GitHub Pages serves `main` at `/`. Tailwind CSS, Chart.js, Lucide (pinned to 0.469.0), and Google Fonts load from external services. University source links are external; site-local paths stay relative.
 
 Reusable decision and outreach templates use neutral `[Your Name]` placeholders. **Load enterprise sales example** supplies generic prompts for the visitor’s own background, contribution, and outcome. **Draft from my background** uses only information the visitor enters. An optional company selection or custom program name can personalize either draft. No company is selected by default; edits persist when switching conversation types.
 
@@ -125,4 +133,4 @@ The six-step navigation wraps on small screens, and toast messages dismiss after
 
 ## Verification
 
-Run the local assessment checks with `node --test tests/experience.test.cjs`. The browser flow also supports paste/import, evidence review, applied ranking, and export without a build step.
+Run the local assessment checks with `node --test tests/*.test.cjs`. The browser flow also supports paste/import, evidence review, applied ranking, and export without a build step.
