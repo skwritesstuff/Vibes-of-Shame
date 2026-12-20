@@ -6,17 +6,11 @@ A self-study prototype built while comparing graduate programs with an industry 
 
 Open [index.html](./index.html) locally (PDF import requires HTTP hosting), or use the current deployment URL in the repository's **Settings → Pages**. Site assets and internal links are relative; neither this document nor the app hardcodes the repository name or a Pages project URL.
 
-## Origin and personal decision
+## Origin
 
-My background is **enterprise SaaS sales and business development**: Business Development Director at Skyline Communications; Director of Sales at Bitcentral; Enterprise Account Executive at Vimeo; and Global Account Executive at Bitmovin. **Skyline is the most significant connection to enterprise AI**: business-development work around DataMiner, operational context, and automation. The earlier roles establish the broader enterprise-sales track record across media, broadcast, streaming, and sports. At Skyline, I built a repeatable monitoring and orchestration use case for ST 2110-enabled arenas and stadiums.
+Built while weighing graduate study against industry; it helped me decide to pursue employment. — Seamus Kelleher
 
-The commercial story includes winning, expanding, winning back, and retaining Now That’s TV across Vimeo and Bitcentral. Through **Pronounced GIF, my independent app studio**, I also directed AI coding agents to build and ship six iOS apps across seven languages. The next step is helping the buyers I know put AI to work. I built this while exploring graduate programs and decided not to pursue a program, instead focusing on **enterprise sales at a leading AI solutions vendor**. My leverage combines that Skyline context with closing complex enterprise deals, supported by continued technical self-study. Role history is also listed on [my professional site](https://seamus.online/).
-
-The decision reflects learning velocity, compounding commercial experience, and proximity to frontier AI. I would revisit it if program-specific evidence shows that a credential is needed for the work I want, or if real role and cost evidence changes the trade-off. Review again in 12–18 months, or sooner if that evidence appears.
-
-— Seamus Kelleher
-
-That personal decision is distinct from the live evaluator result. The page starts with **equal weights**, not the builder’s Industry preset. The matrix expresses preference fit under hand-authored assumptions; it is not independent evidence for a career decision.
+The public tool supports each visitor’s own decision. It starts with equal priorities and no personal background or employer selected. Its scoring rubrics are inspectable assumptions, not independent evidence of hiring or admission prospects.
 
 ## Your employment history
 
@@ -24,7 +18,7 @@ Step 1 includes an optional **Your background** panel: name, role direction, Lin
 
 Files are read in the browser, with no upload, account connection, model call, or persistent storage. The PDF parser and worker are vendored locally as [PDF.js 6.5.438](./assets/vendor/pdfjs/README.md). A LinkedIn URL is a reference only and is never fetched. Background fields reset on refresh; clearing them leaves existing drafts untouched.
 
-**Use my background in the brief** fills the work-experience section, with confirmation before replacing prior writing. Full exports also include the current background fields. **Draft from my background** uses the visitor’s own name, chosen role direction, and selected accomplishment. It does not infer credentials or employment claims. Changing profile fields or company selection does not silently rewrite existing drafts. The builder’s sales example remains a separate, optional action. Use **Assess my experience** to connect history to the ranking, as described below.
+**Use my background in the brief** fills the work-experience section, with confirmation before replacing prior writing. Full exports also include the current background fields. **Draft from my background** uses the visitor’s own name, chosen role direction, and selected accomplishment. It does not infer credentials or employment claims. Changing profile fields or company selection does not silently rewrite existing drafts. A generic enterprise-sales example remains a separate, optional action with neutral placeholders. Use **Assess my experience** to connect history to the ranking, as described below.
 
 PDF import works on the hosted site or a local HTTP server. If you open the HTML file directly, paste history or import a text file instead. To serve locally, run `python3 -m http.server 8000` in the repository and open `http://localhost:8000/`.
 
@@ -76,9 +70,9 @@ The following path scores are explicit, hand-authored assumptions, not measured 
 The following results apply before an experience assessment is applied (or with its influence set to 0%):
 
 - **Equal weights (initial state and reset):** `50 / 50 / 50 / 50 / 50`. Research PhD leads at **80.0/100**. Equal weighting does not make the underlying matrix objective.
-- **Load builder's priorities (Industry):** `80 / 90 / 75 / 85 / 15`, in table-column order. AI solutions vendor leads at approximately **90.65/100**.
-- **Test PhD-leaning priorities:** `20 / 10 / 60 / 70 / 100`. Research PhD leads at approximately **90.58/100**.
-- Raising Research Depth alone to 100 from the builder preset makes Research PhD lead at approximately **80.35/100**, using the same formula. There is no winner override.
+- **Try industry priorities:** `80 / 90 / 75 / 85 / 15`, in table-column order. AI solutions vendor leads at approximately **90.65/100**.
+- **Try research priorities:** `20 / 10 / 60 / 70 / 100`. Research PhD leads at approximately **90.58/100**.
+- Raising Research Depth alone to 100 from the industry preset makes Research PhD lead at approximately **80.35/100**, using the same formula. There is no winner override.
 - Moving any slider refreshes the hero verdict, #1 badge, ranked overview, card ordering, all six fit pills, and the decision brief’s live summary. The hero, brief, and exports use the same ranking-summary function, including any applied experience assessment. Written decisions and manually selected paths stay separate. The collapsible matrix shows current raw/normalized weights, a worked example, and the result under all three presets.
 - A zero weight excludes a criterion. All-zero weights produce **no ranking**, avoiding division by zero. Exact ties are labeled and shown in matrix order. Rankings use full precision; pills show one decimal. Path filters do not change the scoring pool.
 
@@ -86,9 +80,9 @@ The matrix reflects a choice of model: research depth is strongest for the PhD p
 
 ## Employer exploration
 
-The public narrative describes enterprise sales, strategic-account, and media-partnership work at leading AI solutions vendors. An optional dropdown offers **20 company examples**, alphabetically, with nothing preselected. Selecting one reveals its careers link and carries the choice into the outreach tool. These are exploration options, not a declared personal target list or an employer ranking.
+The employer explorer helps visitors investigate roles and requirements. An optional dropdown offers **20 company examples**, alphabetically, with nothing preselected. Selecting one reveals its careers link and carries the choice into the outreach tool. These are exploration options, not a declared personal target list or an employer ranking.
 
-The outreach dropdown uses the same 20 options and also accepts a custom company or program. Changing the selection does not overwrite an existing draft; the builder-example button loads a new draft when requested. Clearing the selection makes the next generated draft use generic wording.
+The outreach dropdown uses the same 20 options and also accepts a custom company or program. Changing the selection does not overwrite an existing draft; the example button loads a new draft when requested. Clearing the selection makes the next generated draft use generic wording.
 
 The next-step checklist calls for analyzing 20 postings, speaking with 3 practitioners, and running the cost scenarios with actual inputs before drawing a role-specific conclusion.
 
@@ -117,13 +111,13 @@ All scenarios hold compensation, tuition, and stipends constant. They exclude li
 
 The token-pruning simulator is an **Illustrative Conceptual Model (Synthetic Trade-offs)**. Its latency, PSNR, memory, throughput, and charts use invented browser formulas. No model inference, dataset evaluation, hardware measurement, or API call runs in the technical demo. These controls have no effect on career scores or program costs.
 
-The builder's industry rationale and Enterprise AI Solutions Value Proposition remain in the evaluator. The separate demo contains only its technical context and self-study concept notes.
+Industry exploration and the Enterprise AI Solutions Value Proposition remain in the evaluator. The separate demo contains only its technical context and self-study concept notes.
 
 ## Local drafts and operation
 
 Open [index.html](./index.html) in a modern browser; no build step is required. GitHub Pages serves `main` at `/`. Tailwind CSS, Chart.js, Lucide, and Google Fonts load from external services. University source links are external; site-local paths stay relative.
 
-Reusable decision and outreach templates retain neutral `[Your Name]` placeholders. **Load builder’s sales example** creates a separate outreach draft for Seamus using the stated enterprise sales and business-development background, with Skyline’s AI relevance explicit and an optional company selection or custom program name. It includes no invented contact details, customer-success history, technical-account-management history, or solutions-architect credentials. No company is selected by default. Edits and builder examples are retained when switching conversation types.
+Reusable decision and outreach templates use neutral `[Your Name]` placeholders. **Load enterprise sales example** supplies generic prompts for the visitor’s own background, contribution, and outcome. **Draft from my background** uses only information the visitor enters. An optional company selection or custom program name can personalize either draft. No company is selected by default; edits persist when switching conversation types.
 
 Background fields and notes stay in the current page session and reset on refresh or closure. Downloads include the current background, edits, live ranking summary, matrix assumptions, and cost inputs with sources. The About modal is a local scratchpad. No outreach, application, or note is submitted or emailed.
 
