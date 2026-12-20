@@ -1,40 +1,75 @@
 # SYNAPSE AI — AI Grad Program vs. Industry Path Evaluator
 
-A self-study prototype built while evaluating graduate programs against an industry path. It provides a general framework for reflecting on those options and an illustrative sandbox for exploring technical concepts.
+A self-study prototype built while comparing graduate programs with an industry career. Five priority sliders now calculate and re-rank six paths, alongside a sourced tuition and foregone-compensation calculator. The synthetic technical demo is separate.
 
-**Live app:** [https://skwritesstuff.github.io/ai-expertise/](https://skwritesstuff.github.io/ai-expertise/)
+Open [index.html](./index.html) locally, or use the current deployment URL in the repository's **Settings → Pages**. Site assets and internal links are relative; neither this document nor the app hardcodes the repository name or a Pages project URL.
 
-## Origin and conclusion
+## Origin and personal decision
 
-I built SYNAPSE AI as a self-study prototype while evaluating graduate programs against an industry path. My conclusion was **not to pursue a graduate program** and instead pursue employment at a leading AI solutions vendor.
-
-That decision reflects my priorities: velocity, compounding enterprise and systems leverage, and access to frontier AI work. These are criteria I want to evaluate in a role, not guarantees about any vendor or position.
+I built this while exploring graduate programs and decided not to pursue a program, instead focusing on employment at a leading AI solutions vendor for velocity, compounding enterprise/systems leverage, and frontier access.
 
 — Seamus Kelleher
 
-This is a personal conclusion, not a universal recommendation against graduate study. Visitors can use the tool to examine their own goals and circumstances.
+That personal decision is distinct from the live evaluator result. The builder preset favors industry; different priorities can favor Research PhD. Neither the scores nor the cost scenarios establish admission chances, job eligibility, or guaranteed outcomes.
 
-## Two modes
+## Program Evaluator: how scoring works
 
-- **Program Evaluator:** reflect on program fit, compare graduate study with an industry path, and organize editable notes and drafts. Templates use neutral placeholders such as `[Your Name]`; they are starting points for your own evidence, not claims about the builder's credentials or application plans.
-- **Sandbox & Verdict:** explore the token pruning and latency simulator, read self-study technical concept notes, and consider the Enterprise AI Solutions Value Proposition alongside the builder's employment decision.
+Each slider is an importance weight from 0 to 100. For each path:
 
-Both modes introduce the project as a self-study prototype and state the builder's conclusion upfront. The technical concept notes are learning material, not published preprints or evidence of completed research. The value proposition describes a direction to develop and substantiate, not verified career accomplishments.
+```text
+fit = sum(priority_weight[i] × path_score[i]) / sum(priority_weight[i])
+```
 
-## Illustrative Conceptual Model (Synthetic Trade-offs)
+The following path scores are explicit, hand-authored assumptions, not measured program or employer statistics. Higher means a closer assumed match to that criterion.
 
-The retained token pruning and latency simulator uses browser calculations and synthetic trade-offs. Its latency, throughput, memory, and quality values are illustrative outputs, not live lab benchmarks, measured hardware results, or validated performance predictions.
+| Path | Learning velocity | Enterprise/systems leverage | Applied AI depth | Frontier access | Research depth |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Research PhD | 65 | 55 | 90 | 90 | 100 |
+| Applied AI graduate program | 70 | 50 | 85 | 65 | 60 |
+| AI solutions vendor | 95 | 95 | 90 | 95 | 20 |
+| Self-directed study | 95 | 60 | 75 | 65 | 50 |
+| Employer-supported learning | 80 | 90 | 80 | 75 | 45 |
+| Industry research role | 65 | 65 | 95 | 95 | 75 |
 
-No AI model runs, no dataset is evaluated, and no model API is called. Use the sandbox to explore how the conceptual assumptions relate to one another, not to substantiate a research or product performance claim.
+- **Load builder's priorities (Industry):** `80 / 90 / 75 / 85 / 15`, in table-column order. AI solutions vendor leads at approximately **90.65/100**.
+- **Test PhD-leaning priorities:** `20 / 10 / 60 / 70 / 100`. Research PhD leads at approximately **90.58/100**.
+- Raising Research Depth alone to 100 from the builder preset makes Research PhD lead at approximately **80.35/100**, using the same formula. There is no winner override.
+- Moving any slider refreshes the hero verdict, #1 badge, ranked overview, card ordering, and all six fit pills. The collapsible matrix shows current raw/normalized weights and a worked example.
+- A zero weight excludes a criterion. All-zero weights produce **no ranking**, avoiding division by zero. Exact ties are labeled and shown in matrix order. Rankings use full precision; pills show one decimal. Path filters do not change the scoring pool.
 
-## Run locally
+The matrix reflects a choice of model: research depth is strongest for the PhD path, delivery and enterprise leverage for vendor work, structured applied practice for applied study, autonomy and speed for self-study, work-study continuity for employer-supported learning, and technical work within an employer agenda for industry research. Inspect and question those assumptions.
 
-Open [`index.html`](index.html) in a modern web browser. No installation or build step is required. GitHub Pages serves the site from the repository's `main` branch at `/`.
+## Real Tuition & Foregone-Comp Math
 
-The page loads Tailwind CSS, Chart.js, Lucide icons, and Google Fonts from external services, so internet access is needed for those dependencies. The page's interactive calculations and editing controls run in the browser.
+Tab 2 compares three named programs with an **Industry Annual Comp** slider from **$80,000 to $350,000** (default $180,000 is a scenario, not a claimed salary). Cost inputs do not secretly modify the five-axis fit scores.
 
-## Browser-only scratchpad
+| Program | Published inputs and scenario | Calculation |
+| --- | --- | --- |
+| MIT EECS PhD | Full tuition covered under a funded assistantship; five years of uninterrupted funding assumed. Stipend envelope $51,226–$56,340/year. | `5 × (annual comp − annual stipend)`; at $180k comp, **$618,300–$643,870**. |
+| Stanford MS CS, full-time | 2025–26: $22,562/quarter at 11–18 units or $14,660 at 8–10. 2026–27: $23,239 or $15,100 respectively. Select 3–6 billed quarters; assume two years away from work. | `quarters × quarterly tuition + 2 × annual comp`; default six quarters at $22,562 and $180k comp gives **$495,372**, before non-tuition fees. |
+| Stanford MS CS, part-time HCP | Stanford Online's current estimate is approximately $75,000 including fees; $1,622/unit and 45 units. Assumes continued employment at unchanged pay. | Approximately **$75,000**, with $0 assumed foregone comp. |
+| Georgia Tech OMSCS | Fall 2026: $227/credit Georgia resident, $236 U.S. nonresident, $248 out of country; 30 credits. Fees: $212/term below 4 credits, $531 at 4+ credits. | `30 × credit rate + terms × fee`; default 6 credits/term, five terms at the resident rate gives **$9,465**, with $0 assumed foregone comp. |
 
-The About modal explains the local scratchpad behavior. Drafts and notes remain in the current page session; refreshing or closing the page resets them. Copy or download your work before leaving if you want to keep it. Downloads include the current edited draft.
+The Stanford degree requires 45 units. Six quarters at 11–18 units is an adjustable scenario, not the required enrollment schedule or an official degree-price quote. OMSCS pacing and residency change the total. No model assumes an employer will reimburse tuition.
 
-The app has no account system, application backend, email delivery, or model calls. It does not send outreach or submit applications. Copy and download actions produce local outputs for you to review and share yourself.
+Sources, checked December 20, 2026:
+
+- MIT: [EECS funding conditions](https://www.eecs.mit.edu/academics/graduate-programs/funding/), [AY2025–26 doctoral RA baseline of $51,226](https://gue.mit.edu/news/faq-ay2026-stipend-levels-additional-support-for-graduate-students/), and [EECS TA listing of $4,695/month](https://www.eecs.mit.edu/academics/graduate-programs/funding/ta-appointments/). The latter annualizes to $56,340; its AY2026–27 page flags rates as not finalized. The [November 2026 central base rates](https://oge.mit.edu/graduate-admissions/costs-funding/stipend-rates/) differ: doctoral RA $53,018.91 and doctoral TA $54,264.02. The displayed envelope is a sourced scenario, not a guaranteed package.
+- Stanford: [2025–26 engineering tuition](https://studentservices.stanford.edu/tuition-rates/2025-2026-graduate-and-professional-tuition-rates), [2026–27 engineering tuition](https://studentservices.stanford.edu/tuition-rates/2026-2027-graduate-and-professional-tuition-rates), [HCP tuition and fees](https://online.stanford.edu/masters-degrees/tuition-fees), and [CS HCP / degree details](https://www.cs.stanford.edu/masters-honors-cooperative-program).
+- Georgia Tech: [Fall 2026 tuition and mandatory fees](https://bursar.gatech.edu/Fall_2026) and [30-credit degree requirement](https://omscs.gatech.edu/degree-requirements). Published residency waivers may apply to students who matriculated before Fall 2025.
+
+All scenarios hold compensation, tuition, and stipends constant. They exclude living costs, taxes, financing, raises, benefits, study-time cost, reimbursement, other aid, and post-degree earnings. The totals span different durations; they are gross, undiscounted opportunity-cost scenarios, not lifetime-return forecasts.
+
+## Technical Demo (Separate)
+
+The token-pruning simulator is an **Illustrative Conceptual Model (Synthetic Trade-offs)**. Its latency, PSNR, memory, throughput, and charts use invented browser formulas. No model inference, dataset evaluation, hardware measurement, or API call runs. These controls have no effect on career scores or program costs.
+
+The builder's industry rationale and Enterprise AI Solutions Value Proposition remain in the evaluator. The separate demo contains only its technical context and self-study concept notes.
+
+## Local drafts and operation
+
+Open [index.html](./index.html) in a modern browser; no build step is required. GitHub Pages serves `main` at `/`. Tailwind CSS, Chart.js, Lucide, and Google Fonts load from external services. University source links are external; site-local paths stay relative.
+
+Decision and outreach drafts use `[Your Name]` placeholders. Notes stay in the current page session and reset on refresh or closure. Downloads include current edits, weighted results, matrix assumptions, and cost inputs with sources. The About modal is a local scratchpad. No outreach, application, or note is submitted or emailed.
+
+The six-step navigation wraps on small screens, and toast messages dismiss after 2.2 seconds.

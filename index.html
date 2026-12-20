@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SYNAPSE AI | AI Grad Program vs. Industry Path Evaluator</title>
-  <meta name="description" content="A self-study prototype evaluating AI graduate programs versus industry. The verdict: pursue employment at a leading AI solutions vendor, with a clearly synthetic learning sandbox.">
+  <meta name="description" content="A self-study evaluator with transparent weighted path rankings, sourced tuition scenarios, and a separate synthetic technical demo.">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- Chart.js CDN -->
@@ -49,6 +49,9 @@
     button:focus-visible, a:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
     textarea { overflow-wrap: anywhere; }
     .grid > * { min-width: 0; }
+    .source-link { color: #67e8f9; text-decoration: underline; text-underline-offset: 3px; }
+    .cost-select { display: block; width: 100%; min-width: 0; margin-top: 0.5rem; padding: 0.65rem; border-radius: 0.5rem; border: 1px solid #475569; background: #020617; color: #e2e8f0; font-size: 0.75rem; }
+    .cost-select[aria-invalid="true"] { border-color: #fbbf24; }
     #conceptual-model { scroll-margin-top: 12rem; }
     @media print {
       header, footer, button, #toast-container { display: none !important; }
@@ -98,7 +101,7 @@
       <div class="flex flex-wrap items-center gap-2">
         <div class="bg-slate-900 p-1 rounded-xl border border-slate-800 flex flex-wrap gap-1" aria-label="Views">
           <button id="btn-mode-warroom" aria-pressed="true" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white">Program Evaluator</button>
-          <button id="btn-mode-dossier" aria-pressed="false" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Sandbox &amp; Verdict</button>
+          <button id="btn-mode-dossier" aria-pressed="false" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Technical Demo (Separate)</button>
         </div>
         <button id="btn-open-export" class="px-3 py-2 rounded-lg text-xs bg-slate-800 hover:bg-slate-700">Export notes</button>
         <button id="btn-open-guide" class="px-3 py-2 rounded-lg text-xs bg-slate-800 hover:bg-slate-700">How to use</button>
@@ -111,16 +114,18 @@
       <p class="text-xs font-semibold uppercase tracking-widest text-cyan-300">Program Evaluator · Self-study prototype</p>
       <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-3 max-w-4xl">AI Grad Program vs. Industry Path Evaluator</h1>
       <p class="text-sm text-slate-300 leading-relaxed mt-4 max-w-4xl">Built while evaluating graduate programs versus industry. This self-study prototype makes the decision criteria visible and gives you a framework for your own comparison.</p>
-      <div class="mt-5 p-4 rounded-xl bg-cyan-950/40 border border-cyan-800/60">
-        <p class="text-sm leading-relaxed text-slate-200"><strong class="text-cyan-300">My conclusion: do not pursue a graduate program; pursue employment at a leading AI solutions vendor.</strong> Industry wins for this evaluation on velocity, compounding enterprise/systems leverage, and frontier access.</p>
-        <p class="text-xs text-slate-400 mt-2">These are priorities to validate against specific opportunities, not guarantees about every vendor or a universal verdict on graduate education.</p>
+      <div class="mt-5 p-4 rounded-xl bg-cyan-950/40 border border-cyan-800/60" aria-live="polite" aria-atomic="true">
+        <span id="hero-rank-badge" class="inline-block text-xs font-bold px-2 py-1 rounded bg-cyan-900 text-cyan-200">Calculating fit…</span>
+        <h2 id="hero-verdict-title" class="text-lg font-bold text-cyan-300 mt-2">Set your priorities to rank six paths</h2>
+        <p id="hero-verdict-text" class="text-sm leading-relaxed text-slate-200 mt-2">The result uses the inspectable weighted matrix below.</p>
+        <p class="text-xs text-slate-400 mt-3">Builder context: I chose industry over a graduate program for velocity, compounding enterprise/systems leverage, and frontier access. Your live result can differ. Scores express fit to stated assumptions, not admission odds or guaranteed outcomes.</p>
       </div>
       <div class="flex flex-wrap gap-3 mt-5">
-        <button id="btn-quick-toggle-dossier" class="px-5 py-2.5 rounded-xl font-semibold text-xs bg-cyan-600 hover:bg-cyan-500">Read the verdict</button>
-        <button id="btn-quick-run-sim" class="px-5 py-2.5 rounded-xl font-semibold text-xs bg-slate-800 border border-slate-700 hover:bg-slate-700">Explore the conceptual model</button>
+        <button id="btn-quick-toggle-dossier" class="px-5 py-2.5 rounded-xl font-semibold text-xs bg-cyan-600 hover:bg-cyan-500">Open the separate technical demo</button>
+        <button id="btn-quick-run-sim" class="px-5 py-2.5 rounded-xl font-semibold text-xs bg-slate-800 border border-slate-700 hover:bg-slate-700">Jump to the synthetic model</button>
       </div>
     </section>
-    <nav id="warroom-tabs-nav" aria-label="Evaluator sections" class="flex gap-2 overflow-x-auto pb-3 border-b border-slate-800 text-xs">
+    <nav id="warroom-tabs-nav" aria-label="Evaluator sections" class="flex flex-wrap gap-2 pb-3 border-b border-slate-800 text-xs">
 <button data-tab="tab-readiness" class="warroom-tab-btn px-3 py-2 rounded-lg whitespace-nowrap text-cyan-300 bg-cyan-950/40 border border-cyan-800">1. Decision priorities</button>
 <button data-tab="tab-schools" class="warroom-tab-btn px-3 py-2 rounded-lg whitespace-nowrap text-slate-400 hover:text-white bg-slate-900">2. Compare paths</button>
 <button data-tab="tab-narrative" class="warroom-tab-btn px-3 py-2 rounded-lg whitespace-nowrap text-slate-400 hover:text-white bg-slate-900">3. Industry rationale</button>
@@ -131,44 +136,92 @@
     <section id="tab-readiness" class="warroom-tab-content space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-6">
-          <div class="flex justify-between gap-3 items-start"><div><h2 class="text-lg font-bold">What matters in your next step?</h2><p class="text-xs text-slate-400 mt-1">Rate importance from 0 to 100. These are subjective priorities, not ability or admission scores.</p></div><button id="btn-reset-audit" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 shrink-0">Reset to 50</button></div>
-<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-thesis">1. Learning velocity</label><output id="score-thesis-val" for="slider-thesis" class="font-mono text-cyan-300">50 / 100</output></div><p class="text-xs text-slate-400">How much do you value short feedback loops and applying what you learn?</p><input id="slider-thesis" type="range" min="0" max="100" value="50" class="w-full accent-cyan-400"></div>
-<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-systems">2. Enterprise/systems leverage</label><output id="score-systems-val" for="slider-systems" class="font-mono text-cyan-300">50 / 100</output></div><p class="text-xs text-slate-400">How much should your next step build on experience you can demonstrate?</p><input id="slider-systems" type="range" min="0" max="100" value="50" class="w-full accent-cyan-400"></div>
-<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-multimodal">3. Applied AI depth</label><output id="score-multimodal-val" for="slider-multimodal" class="font-mono text-cyan-300">50 / 100</output></div><p class="text-xs text-slate-400">How much hands-on implementation and evaluation do you want?</p><input id="slider-multimodal" type="range" min="0" max="100" value="50" class="w-full accent-cyan-400"></div>
-<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-faculty">4. Frontier access</label><output id="score-faculty-val" for="slider-faculty" class="font-mono text-cyan-300">50 / 100</output></div><p class="text-xs text-slate-400">How important is proximity to evolving tools, technical teams, and real use cases?</p><input id="slider-faculty" type="range" min="0" max="100" value="50" class="w-full accent-cyan-400"></div>
-<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-leadership">5. Research depth</label><output id="score-leadership-val" for="slider-leadership" class="font-mono text-cyan-300">50 / 100</output></div><p class="text-xs text-slate-400">How much do you want sustained, open-ended academic investigation?</p><input id="slider-leadership" type="range" min="0" max="100" value="50" class="w-full accent-cyan-400"></div>
-          <p id="audit-feedback-text" class="text-xs text-slate-300 p-4 rounded-xl bg-slate-900 border border-slate-800">Use your priorities to ask better questions about each path. A slider cannot establish which program or employer is right for you.</p>
+          <div class="flex justify-between gap-3 items-start"><div><h2 class="text-lg font-bold">What matters in your next step?</h2><p class="text-xs text-slate-400 mt-1">Rate importance from 0 to 100. Each slider is a weight in the fit calculation. Zero excludes that criterion.</p></div><button id="btn-reset-audit" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 shrink-0">Reset to 50</button></div>
+<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-thesis">1. Learning velocity</label><output id="score-thesis-val" for="slider-thesis" class="font-mono text-cyan-300">80 / 100</output></div><p class="text-xs text-slate-400">How much do you value short feedback loops and applying what you learn?</p><input id="slider-thesis" type="range" min="0" max="100" value="80" class="w-full accent-cyan-400"></div>
+<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-systems">2. Enterprise/systems leverage</label><output id="score-systems-val" for="slider-systems" class="font-mono text-cyan-300">90 / 100</output></div><p class="text-xs text-slate-400">How much should your next step build on experience you can demonstrate?</p><input id="slider-systems" type="range" min="0" max="100" value="90" class="w-full accent-cyan-400"></div>
+<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-multimodal">3. Applied AI depth</label><output id="score-multimodal-val" for="slider-multimodal" class="font-mono text-cyan-300">75 / 100</output></div><p class="text-xs text-slate-400">How much hands-on implementation and evaluation do you want?</p><input id="slider-multimodal" type="range" min="0" max="100" value="75" class="w-full accent-cyan-400"></div>
+<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-faculty">4. Frontier access</label><output id="score-faculty-val" for="slider-faculty" class="font-mono text-cyan-300">85 / 100</output></div><p class="text-xs text-slate-400">How important is proximity to evolving tools, technical teams, and real use cases?</p><input id="slider-faculty" type="range" min="0" max="100" value="85" class="w-full accent-cyan-400"></div>
+<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-leadership">5. Research depth</label><output id="score-leadership-val" for="slider-leadership" class="font-mono text-cyan-300">15 / 100</output></div><p class="text-xs text-slate-400">How much do you want sustained, open-ended academic investigation?</p><input id="slider-leadership" type="range" min="0" max="100" value="15" class="w-full accent-cyan-400"></div>
+          <div class="flex flex-wrap gap-2"><button id="btn-builder-priorities" class="px-3 py-2 rounded-lg text-xs font-semibold bg-cyan-700 hover:bg-cyan-600">Load builder's priorities (Industry)</button><button id="btn-phd-priorities" class="px-3 py-2 rounded-lg text-xs font-semibold bg-indigo-700 hover:bg-indigo-600">Test PhD-leaning priorities</button></div>
+          <p id="audit-feedback-text" class="text-xs text-slate-300 p-4 rounded-xl bg-slate-900 border border-slate-800">All six paths are ranked by the same weighted average. Inspect the matrix and challenge its assumptions.</p>
         </div>
         <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-5">
           <div class="flex justify-between gap-3"><h3 class="font-bold">Your priority map</h3><span id="adcom-tier-badge" class="text-xs text-cyan-300">Self-rated priorities</span></div>
           <div class="relative h-64"><canvas id="chart-radar-audit" role="img" aria-label="Radar chart of your five self-rated priorities"></canvas></div>
           <div class="grid grid-cols-2 gap-3">
-            <div class="rounded-xl p-4 bg-slate-900 border border-slate-800"><p class="text-xs text-slate-400">Average priority</p><div id="stat-composite-score" class="font-mono text-2xl text-cyan-300 mt-1">50.0</div><p class="text-[11px] text-slate-400 mt-1">Descriptive only; no ranking</p></div>
+            <div class="rounded-xl p-4 bg-slate-900 border border-slate-800"><p class="text-xs text-slate-400">#1 path fit</p><div id="stat-composite-score" class="font-mono text-2xl text-cyan-300 mt-1">—</div><p class="text-[11px] text-slate-400 mt-1">Weighted score out of 100</p></div>
             <div class="rounded-xl p-4 bg-slate-900 border border-slate-800"><p class="text-xs text-slate-400">Path under review</p><div id="stat-pi-match" class="font-semibold text-sm text-indigo-300 mt-2">AI solutions vendor</div><p class="text-[11px] text-slate-400 mt-1">Change in Compare paths</p></div>
           </div>
+          <ol id="path-ranking" class="space-y-2 text-xs" aria-label="All six paths ranked by fit"></ol>
         </div>
       </div>
+      <details id="scoring-matrix" class="glass-card rounded-2xl p-5 space-y-4">
+        <summary class="cursor-pointer font-bold text-cyan-300">Inspect the scoring matrix, weights &amp; formula</summary>
+        <p class="text-sm text-slate-300">Fit = Σ(priority weight × path score) ÷ Σ(priority weights). All path scores are hand-authored assumptions on a 0–100 scale, where higher means a closer match to that criterion. They are not university or employer statistics. The same formula applies to every path, including the builder's preferred path.</p>
+        <p id="weight-total" class="text-xs font-mono text-cyan-300"></p>
+        <div class="overflow-x-auto rounded-lg border border-slate-700"><table class="w-full min-w-[680px] text-xs text-left"><caption class="text-left p-3 text-slate-400">Fixed path scores; column headings show your current weight and normalized share.</caption><thead id="matrix-head" class="bg-slate-900"></thead><tbody id="matrix-body"></tbody></table></div>
+        <p id="score-worked-example" class="text-xs font-mono text-slate-300 break-words"></p>
+        <p class="text-xs text-slate-400">Builder preset: 80 / 90 / 75 / 85 / 15. PhD preset: 20 / 10 / 60 / 70 / 100, in column order. These translate the stated priorities into illustrative weights. With all weights at zero there is no ranking. Exact ties are labeled and displayed in matrix order; ranks use full precision, pills round to one decimal.</p>
+        <p class="text-xs text-slate-400">Matrix rationale: Research PhD emphasizes sustained research; vendor work emphasizes delivery and enterprise leverage; applied study emphasizes structured practice; independent study emphasizes speed and autonomy; employer-supported learning combines work and study; industry research combines technical depth with an employer-defined agenda. Inspect the scores rather than treating the labels as evidence.</p>
+      </details>
     </section>
     <section id="tab-schools" class="warroom-tab-content hidden space-y-6">
-      <div><h2 class="text-xl font-bold">Compare paths, then verify the details</h2><p class="text-sm text-slate-400 mt-2">General questions to investigate, not live program listings or hiring requirements. Paths can overlap; selecting one updates the path under review.</p></div>
+      <div><h2 class="text-xl font-bold">Compare paths, then verify the details</h2><p class="text-sm text-slate-400 mt-2">All six cards re-rank as priorities change. Filters only change visibility; ranks always compare all six paths. Selecting a card marks a path for review without changing its score. Named-program cost scenarios appear below.</p></div>
       <div class="flex gap-2 flex-wrap"><button data-filter="all" class="school-filter-btn px-3 py-1.5 rounded-lg text-xs bg-cyan-950 text-cyan-300 border border-cyan-800">All</button><button data-filter="usa" class="school-filter-btn px-3 py-1.5 rounded-lg text-xs bg-slate-900 text-slate-400 border border-slate-800">Formal study</button><button data-filter="intl" class="school-filter-btn px-3 py-1.5 rounded-lg text-xs bg-slate-900 text-slate-400 border border-slate-800">Industry &amp; independent</button></div>
       <div id="schools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="researchProgram" data-geo="usa"><h3 class="font-bold text-white">Research graduate program</h3><p class="text-xs text-slate-300">Explore sustained investigation with academic supervision.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">What research question needs this environment?</p></div><p class="text-xs text-slate-400">Verify supervision, funding, duration, and the work graduates actually pursue.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="researchProgram">Review this path →</button></article>
-<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="appliedProgram" data-geo="usa"><h3 class="font-bold text-white">Applied AI graduate program</h3><p class="text-xs text-slate-300">Explore structured coursework and project-based learning.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">Which capability gap requires a degree?</p></div><p class="text-xs text-slate-400">Compare the curriculum, total commitment, and project access with other ways to learn.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="appliedProgram">Review this path →</button></article>
-<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="aiVendor" data-geo="intl"><h3 class="font-bold text-white">AI solutions vendor</h3><p class="text-xs text-slate-300">Preferred direction in this evaluation: employment focused on applied AI.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">Can this role combine delivery velocity, enterprise leverage, and frontier access?</p></div><p class="text-xs text-slate-400">Ask about actual responsibilities, technical collaboration, tool access, and customer outcomes.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="aiVendor">Review this path →</button></article>
-<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="independentStudy" data-geo="intl"><h3 class="font-bold text-white">Self-directed study</h3><p class="text-xs text-slate-300">Explore a focused learning plan built around a practical question.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">How will I get feedback and demonstrate progress?</p></div><p class="text-xs text-slate-400">Define a small artifact, evaluation method, and a person who can critique it.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="independentStudy">Review this path →</button></article>
-<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="workAndLearning" data-geo="intl"><h3 class="font-bold text-white">Employer-supported learning</h3><p class="text-xs text-slate-300">Explore continuing education alongside paid work.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">What time, support, and learning resources are available?</p></div><p class="text-xs text-slate-400">Confirm learning support with the specific employer; do not assume it is included.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="workAndLearning">Review this path →</button></article>
-<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="industryResearch" data-geo="intl"><h3 class="font-bold text-white">Industry research role</h3><p class="text-xs text-slate-300">Explore research responsibilities within an organization.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">Does the role match my demonstrated skills and interests?</p></div><p class="text-xs text-slate-400">Read the actual role requirements and clarify the balance of research and delivery.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="industryResearch">Review this path →</button></article>
+<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="researchProgram" data-geo="usa"><div class="path-fit-pill inline-block px-2 py-1 rounded-full text-xs font-bold bg-cyan-950 text-cyan-300 border border-cyan-800" data-fit-path="researchProgram">Calculating fit…</div><h3 class="font-bold text-white">Research PhD</h3><p class="text-xs text-slate-300">Explore sustained investigation with academic supervision.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">What research question needs this environment?</p></div><p class="text-xs text-slate-400">Verify supervision, funding, duration, and the work graduates actually pursue.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="researchProgram">Review this path →</button></article>
+<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="appliedProgram" data-geo="usa"><div class="path-fit-pill inline-block px-2 py-1 rounded-full text-xs font-bold bg-cyan-950 text-cyan-300 border border-cyan-800" data-fit-path="appliedProgram">Calculating fit…</div><h3 class="font-bold text-white">Applied AI graduate program</h3><p class="text-xs text-slate-300">Explore structured coursework and project-based learning.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">Which capability gap requires a degree?</p></div><p class="text-xs text-slate-400">Compare the curriculum, total commitment, and project access with other ways to learn.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="appliedProgram">Review this path →</button></article>
+<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="aiVendor" data-geo="intl"><div class="path-fit-pill inline-block px-2 py-1 rounded-full text-xs font-bold bg-cyan-950 text-cyan-300 border border-cyan-800" data-fit-path="aiVendor">Calculating fit…</div><h3 class="font-bold text-white">AI solutions vendor</h3><p class="text-xs text-slate-300">Employment focused on applied AI; the builder’s chosen direction. Live rank depends on your priorities.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">Can this role combine delivery velocity, enterprise leverage, and frontier access?</p></div><p class="text-xs text-slate-400">Ask about actual responsibilities, technical collaboration, tool access, and customer outcomes.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="aiVendor">Review this path →</button></article>
+<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="independentStudy" data-geo="intl"><div class="path-fit-pill inline-block px-2 py-1 rounded-full text-xs font-bold bg-cyan-950 text-cyan-300 border border-cyan-800" data-fit-path="independentStudy">Calculating fit…</div><h3 class="font-bold text-white">Self-directed study</h3><p class="text-xs text-slate-300">Explore a focused learning plan built around a practical question.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">How will I get feedback and demonstrate progress?</p></div><p class="text-xs text-slate-400">Define a small artifact, evaluation method, and a person who can critique it.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="independentStudy">Review this path →</button></article>
+<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="workAndLearning" data-geo="intl"><div class="path-fit-pill inline-block px-2 py-1 rounded-full text-xs font-bold bg-cyan-950 text-cyan-300 border border-cyan-800" data-fit-path="workAndLearning">Calculating fit…</div><h3 class="font-bold text-white">Employer-supported learning</h3><p class="text-xs text-slate-300">Explore continuing education alongside paid work.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">What time, support, and learning resources are available?</p></div><p class="text-xs text-slate-400">Confirm learning support with the specific employer; do not assume it is included.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="workAndLearning">Review this path →</button></article>
+<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="industryResearch" data-geo="intl"><div class="path-fit-pill inline-block px-2 py-1 rounded-full text-xs font-bold bg-cyan-950 text-cyan-300 border border-cyan-800" data-fit-path="industryResearch">Calculating fit…</div><h3 class="font-bold text-white">Industry research role</h3><p class="text-xs text-slate-300">Explore research responsibilities within an organization.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">Does the role match my demonstrated skills and interests?</p></div><p class="text-xs text-slate-400">Read the actual role requirements and clarify the balance of research and delivery.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="industryResearch">Review this path →</button></article>
       </div>
+      <section id="cost-calculator" class="glass-card rounded-2xl p-5 sm:p-6 space-y-5" aria-labelledby="cost-title">
+        <div><p class="text-xs uppercase tracking-widest text-cyan-300">Published rates + explicit scenario assumptions</p><h2 id="cost-title" class="text-xl sm:text-2xl font-bold mt-2">Real Tuition &amp; Foregone-Comp Math</h2><p class="text-sm text-slate-300 mt-2">Compare three named programs against keeping your assumed industry compensation. These gross, undiscounted scenarios use published 2025–2027 inputs; they do not change the five-criterion fit ranking.</p></div>
+        <div class="bg-slate-900 rounded-xl p-4 space-y-3 border border-slate-700"><div class="flex flex-wrap justify-between gap-2"><label for="industry-comp" class="font-semibold text-sm">Industry Annual Comp</label><output id="industry-comp-value" for="industry-comp" class="font-mono font-bold text-cyan-300">$180,000 / year</output></div><input id="industry-comp" type="range" min="80000" max="350000" step="5000" value="180000" class="w-full accent-cyan-400"><div class="flex justify-between text-xs text-slate-400"><span>$80,000</span><span>$350,000</span></div><p class="text-xs text-slate-400">Your assumption, not a salary estimate or job offer. Kept constant over each scenario. Working-study options assume you retain this income in full.</p></div>
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+          <article class="bg-slate-900 border border-slate-700 rounded-xl p-5 space-y-4">
+            <h3 class="text-lg font-bold">MIT EECS PhD</h3><p class="text-xs text-cyan-300">Fully funded scenario · 5 years away from industry</p>
+            <p class="text-xs text-slate-300">Tuition out of pocket: <strong>$0</strong> under full funding. MIT EECS assistantships cover tuition and a stipend; appointment and renewal conditions apply. <a href="https://www.eecs.mit.edu/academics/graduate-programs/funding/" target="_blank" rel="noopener noreferrer" class="source-link">Funding policy ↗</a></p>
+            <p class="text-xs text-slate-300">Stipend envelope: <strong>$51,226–$56,340/year</strong> (~$51.2k–$56.3k). The lower figure is MIT's AY2025–26 doctoral RA baseline. The upper figure annualizes EECS's listed $4,695/month PhD TA rate over 12 months; its AY2026–27 page flags the rates as not finalized.</p>
+            <p class="text-xs"><a href="https://gue.mit.edu/news/faq-ay2026-stipend-levels-additional-support-for-graduate-students/" target="_blank" rel="noopener noreferrer" class="source-link">2025–26 baseline ↗</a> · <a href="https://www.eecs.mit.edu/academics/graduate-programs/funding/ta-appointments/" target="_blank" rel="noopener noreferrer" class="source-link">EECS listed TA rate ↗</a></p>
+            <div class="border-t border-slate-700 pt-4"><p class="text-xs text-slate-400">5-year net opportunity cost</p><output id="mit-opportunity-cost" class="block font-mono font-bold text-xl text-cyan-300 mt-2">—</output><p id="mit-cost-formula" class="text-xs text-slate-300 mt-3 break-words"></p></div>
+            <p class="text-xs text-slate-400">Five years of uninterrupted funding and constant stipend are modeling assumptions, not a promised duration or award. This envelope is not a universal current stipend range; check your actual offer.</p>
+          </article>
+          <article class="bg-slate-900 border border-slate-700 rounded-xl p-5 space-y-4">
+            <h3 class="text-lg font-bold">Stanford MS CS</h3>
+            <label class="block text-xs">Enrollment scenario<select id="stanford-mode" class="cost-select"><option value="fulltime">Full-time · 2 years foregone comp</option><option value="hcp">Part-time HCP · keep working</option></select></label>
+            <div id="stanford-fulltime-controls" class="space-y-3">
+              <label class="block text-xs">Published tuition year<select id="stanford-year" class="cost-select"><option value="2025">2025–26</option><option value="2026">2026–27</option></select></label>
+              <label class="block text-xs">Quarterly unit band<select id="stanford-band" class="cost-select"><option value="standard">11–18 units</option><option value="reduced">8–10 units</option></select></label>
+              <label for="stanford-quarters" class="block text-xs">Billed quarters in this scenario (3–6)</label><input id="stanford-quarters" type="number" min="3" max="6" step="1" value="6" class="cost-select">
+            </div>
+            <p id="stanford-rate-note" class="text-xs text-slate-300"></p>
+            <p class="text-xs"><a href="https://studentservices.stanford.edu/tuition-rates/2025-2026-graduate-and-professional-tuition-rates" target="_blank" rel="noopener noreferrer" class="source-link">2025–26 tuition ↗</a> · <a href="https://studentservices.stanford.edu/tuition-rates/2026-2027-graduate-and-professional-tuition-rates" target="_blank" rel="noopener noreferrer" class="source-link">2026–27 tuition ↗</a> · <a href="https://online.stanford.edu/masters-degrees/tuition-fees" target="_blank" rel="noopener noreferrer" class="source-link">HCP tuition &amp; fees ↗</a></p>
+            <div class="border-t border-slate-700 pt-4"><p id="stanford-cost-label" class="text-xs text-slate-400">Tuition + 2 years foregone comp</p><output id="stanford-opportunity-cost" class="block font-mono font-bold text-xl text-cyan-300 mt-2">—</output><p id="stanford-cost-formula" class="text-xs text-slate-300 mt-3 break-words"></p></div>
+            <p class="text-xs text-slate-400">The degree is 45 units. Six quarters at 11–18 units is a selectable scenario, not the required schedule or a quoted degree price. Adjust the billing band and quarters; the full-time comparison still assumes two years away from paid work. HCP assumes no pay reduction. <a href="https://www.cs.stanford.edu/masters-honors-cooperative-program" target="_blank" rel="noopener noreferrer" class="source-link">CS degree / HCP details ↗</a></p>
+          </article>
+          <article class="bg-slate-900 border border-slate-700 rounded-xl p-5 space-y-4">
+            <h3 class="text-lg font-bold">Georgia Tech OMSCS</h3><p class="text-xs text-cyan-300">30 credits · keep working</p>
+            <label class="block text-xs">Fall 2026 tuition classification<select id="omscs-residency" class="cost-select"><option value="227">Georgia resident · $227/credit</option><option value="236">U.S. nonresident · $236/credit</option><option value="248">Out of country · $248/credit</option></select></label>
+            <label class="block text-xs">Study pace / mandatory fee band<select id="omscs-pace" class="cost-select"><option value="6">6 credits/term · $531/term · 5 terms</option><option value="3">3 credits/term · $212/term · 10 terms</option></select></label>
+            <p class="text-xs text-slate-300">Published Fall 2026 rates are $227–$236/credit for domestic classifications, or $248 out of country. Fees depend on credits per term. The default calculation is <strong>$9,465</strong> (~$9.5k) with no foregone compensation.</p>
+            <p class="text-xs"><a href="https://bursar.gatech.edu/Fall_2026" target="_blank" rel="noopener noreferrer" class="source-link">Tuition &amp; fee table ↗</a> · <a href="https://omscs.gatech.edu/degree-requirements" target="_blank" rel="noopener noreferrer" class="source-link">30-credit requirement ↗</a></p>
+            <div class="border-t border-slate-700 pt-4"><p class="text-xs text-slate-400">Modeled tuition + mandatory fees</p><output id="omscs-opportunity-cost" class="block font-mono font-bold text-xl text-cyan-300 mt-2">—</output><p id="omscs-cost-formula" class="text-xs text-slate-300 mt-3 break-words"></p></div>
+            <p class="text-xs text-slate-400">Assumes uninterrupted work, no retakes, and unchanged rates throughout the degree. Students who matriculated before Fall 2025 may qualify for the published residency waiver; select the applicable rate.</p>
+          </article>
+        </div>
+        <details class="rounded-xl border border-slate-700 p-4 text-xs text-slate-300"><summary class="font-bold text-cyan-300 cursor-pointer">Calculator assumptions &amp; source dates</summary><p class="mt-3">Net opportunity cost here = tuition and included fees + assumed foregone gross compensation − stipend received. MIT: 5 × (annual comp − annual stipend). Stanford full-time: billed quarters × published quarterly rate + 2 × annual comp. HCP: Stanford's approximately $75,000 tuition-and-fees estimate + $0 foregone comp. OMSCS: 30 × per-credit rate + billed terms × mandatory fee + $0 foregone comp.</p><p class="mt-3">Published inputs span AY2025–26, Fall 2026, and AY2026–27; sources checked December 20, 2026. Rates are frozen within a scenario. Living costs, taxes, financing, compensation growth, benefits, time spent studying, employer reimbursement, other aid, and post-degree earnings are excluded. Full-time Stanford excludes non-tuition fees. The three totals cover different durations and are not a discounted lifetime-earnings comparison.</p><p class="mt-3">MIT's central <a href="https://oge.mit.edu/graduate-admissions/costs-funding/stipend-rates/" target="_blank" rel="noopener noreferrer" class="source-link">November 2026 base rates ↗</a> list $53,018.91 for doctoral RAs and $54,264.02 for doctoral TAs. These differ from the departmental listing; the calculator shows the requested sourced envelope rather than treating it as a guaranteed package.</p></details>
+      </section>
     </section>
     <section id="tab-narrative" class="warroom-tab-content hidden space-y-6">
-      <div class="glass-card rounded-2xl p-6 space-y-5"><p class="text-xs uppercase tracking-widest text-cyan-300">The conclusion from this self-study</p><h2 class="text-2xl font-bold">Pursue employment at a leading AI solutions vendor</h2><p class="text-sm text-slate-300">I decided not to pursue a graduate program. For my next step, industry wins on three priorities:</p>
+      <div class="glass-card rounded-2xl p-6 space-y-5"><p class="text-xs uppercase tracking-widest text-cyan-300">The builder’s decision — distinct from your live ranking</p><h2 class="text-2xl font-bold">Pursue employment at a leading AI solutions vendor</h2><p class="text-sm text-slate-300">I decided not to pursue a graduate program. For my next step, industry wins on three priorities:</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <article class="bg-slate-900 rounded-xl p-4 border border-slate-800"><h3 class="font-bold text-cyan-300">01 · Velocity</h3><p class="text-sm text-slate-300 mt-2">Seek a role where learning connects to practical work, customer feedback, and a shorter path from idea to useful implementation.</p></article>
           <article class="bg-slate-900 rounded-xl p-4 border border-slate-800"><h3 class="font-bold text-indigo-300">02 · Compounding leverage</h3><p class="text-sm text-slate-300 mt-2">Build on enterprise and systems experience through AI solutions work, carrying that context forward rather than treating learning as a restart.</p></article>
           <article class="bg-slate-900 rounded-xl p-4 border border-slate-800"><h3 class="font-bold text-fuchsia-300">03 · Frontier access</h3><p class="text-sm text-slate-300 mt-2">Seek proximity to evolving AI capabilities, technical teams, and real deployment questions. Confirm what access a particular role actually provides.</p></article>
         </div>
-        <p class="text-xs text-slate-400">Graduate study remains a legitimate path for different goals. This is a stated decision with assumptions to check, not a result computed by the priority sliders.</p>
+        <p class="text-xs text-slate-400">Graduate study remains a legitimate path for different goals. This section records the builder’s decision. The hero and ranked cards separately show your current matrix result, which can favor graduate study.</p>
       </div>
       <div class="glass-card rounded-2xl p-6"><h3 class="font-bold mb-4">Choose a value proposition to develop</h3><div id="wedge-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 <button type="button" class="wedge-card text-left p-4 rounded-xl border border-slate-800 bg-slate-900 hover:border-cyan-500" data-wedge="infrastructure"><h4 class="font-bold text-sm text-cyan-300">Enterprise & systems context</h4><p class="text-xs text-slate-400 mt-2">Explain a real workflow, its constraints, and the evidence behind your contribution.</p></button>
@@ -176,6 +229,11 @@
 <button type="button" class="wedge-card text-left p-4 rounded-xl border border-slate-800 bg-slate-900 hover:border-cyan-500" data-wedge="edge"><h4 class="font-bold text-sm text-cyan-300">Solution evaluation</h4><p class="text-xs text-slate-400 mt-2">Define an evaluation plan, surface limitations, and distinguish a demo from production evidence.</p></button>
 <button type="button" class="wedge-card text-left p-4 rounded-xl border border-slate-800 bg-slate-900 hover:border-cyan-500" data-wedge="trust"><h4 class="font-bold text-sm text-cyan-300">Adoption & trust</h4><p class="text-xs text-slate-400 mt-2">Plan integration, feedback, and responsible use with the people who will operate the solution.</p></button>
       </div></div>
+    <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col sm:flex-row gap-5 items-start"><figure class="shrink-0 w-28"><img src="assets/watermarked_img_12881645077841999404.jpg" width="1024" height="1024" alt="Concept illustration of a person with a digital network overlay" class="w-28 h-28 rounded-xl object-cover border border-slate-700"><figcaption class="text-[10px] text-slate-400 mt-2">Concept artwork, not a profile photo.</figcaption></figure><div><p class="text-xs uppercase tracking-wider text-cyan-300">Employment direction</p><h2 class="text-xl sm:text-2xl font-bold mt-2">Enterprise AI Solutions Value Proposition</h2><p class="text-sm text-slate-300 mt-3">Connect enterprise and systems context to useful AI solutions: understand the workflow, explain the trade-offs, and help turn a promising demonstration into an evaluation people can trust.</p><p class="text-xs text-slate-400 mt-2">This is a positioning framework to substantiate with your own work, not a claim of completed projects or guaranteed business results.</p></div></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4"><article class="bg-slate-900 p-4 rounded-xl border border-slate-800"><h3 class="font-bold text-sm">Understand the problem</h3><p class="text-xs text-slate-300 mt-2">Describe the customer workflow, its constraints, and where AI might be useful. Ground the story in actual examples.</p></article><article class="bg-slate-900 p-4 rounded-xl border border-slate-800"><h3 class="font-bold text-sm">Translate &amp; evaluate</h3><p class="text-xs text-slate-300 mt-2">Explain technical choices clearly, propose a bounded pilot, and separate assumptions from measured outcomes.</p></article><article class="bg-slate-900 p-4 rounded-xl border border-slate-800"><h3 class="font-bold text-sm">Support adoption</h3><p class="text-xs text-slate-300 mt-2">Plan integration, user feedback, handoffs, and iteration so learning can compound across real enterprise use cases.</p></article></div>
+      <blockquote class="border-l-2 border-cyan-500 pl-4 text-sm text-slate-300">“I built this self-study prototype while exploring graduate programs. I decided not to pursue a program and instead focus on employment at a leading AI solutions vendor, where I want to compound enterprise/systems leverage, move quickly from learning to application, and work close to evolving AI capabilities.”</blockquote>
+    </section>
     </section>
     <section id="tab-sop" class="warroom-tab-content hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -218,7 +276,7 @@
   <main id="view-dossier" class="flex-1 max-w-7xl mx-auto w-full px-4 lg:px-8 py-6 space-y-8 hidden">
     <section class="relative overflow-hidden rounded-2xl border border-cyan-500/30 bg-slate-900 p-6 sm:p-8">
       <img src="assets/watermarked_img_16840495991185298618.jpg" alt="Abstract network and data-stream concept illustration" width="1376" height="768" class="absolute inset-0 w-full h-full object-cover opacity-[0.15]" aria-hidden="true">
-      <div class="relative"><p class="text-xs uppercase tracking-widest text-cyan-300">Sandbox &amp; Verdict · Self-study prototype</p><h1 class="text-2xl sm:text-3xl font-extrabold mt-3">Explore the concepts. Make the career decision explicit.</h1><p class="text-sm text-slate-300 leading-relaxed mt-4 max-w-4xl">Built while evaluating graduate programs versus industry. This is a self-study prototype with an illustrative conceptual model, not a live research dossier.</p><div class="mt-4 p-4 bg-slate-950/80 border border-cyan-800 rounded-xl"><p class="text-sm leading-relaxed"><strong class="text-cyan-300">My conclusion: do not pursue a graduate program; pursue employment at a leading AI solutions vendor.</strong> Industry wins for this evaluation on velocity, compounding enterprise/systems leverage, and frontier access.</p><p class="text-xs text-slate-400 mt-2">The synthetic values below illustrate technical questions. They do not establish this career verdict or promise access at a specific employer.</p></div><div class="flex flex-wrap gap-3 mt-5"><button id="btn-schedule-briefing" class="px-4 py-2.5 rounded-xl text-xs bg-cyan-600 hover:bg-cyan-500">About This Self-Study Prototype</button><button id="btn-switch-back-warroom" class="px-4 py-2.5 rounded-xl text-xs bg-slate-800 border border-slate-700">Return to Program Evaluator</button></div></div>
+      <div class="relative"><p class="text-xs uppercase tracking-widest text-cyan-300">Technical Demo (Separate) · Self-study prototype</p><h1 class="text-2xl sm:text-3xl font-extrabold mt-3">Explore a synthetic technical model</h1><p class="text-sm text-slate-300 leading-relaxed mt-4 max-w-4xl">Built during self-study while evaluating graduate programs versus industry. This browser demonstration is separate from the career evaluator: its token-pruning controls do not affect path rankings or tuition math.</p><p class="text-sm text-cyan-200 mt-3">All technical outputs are synthetic formula values, not research findings or measured benchmarks. Use Program Evaluator for the live career verdict.</p><div class="flex flex-wrap gap-3 mt-5"><button id="btn-schedule-briefing" class="px-4 py-2.5 rounded-xl text-xs bg-cyan-600 hover:bg-cyan-500">About This Self-Study Prototype</button><button id="btn-switch-back-warroom" class="px-4 py-2.5 rounded-xl text-xs bg-slate-800 border border-slate-700">Return to Program Evaluator</button></div></div>
     </section>
     <section id="conceptual-model" class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 border border-cyan-500/30">
       <div><p class="text-xs uppercase tracking-wider text-cyan-300">Illustrative Conceptual Model (Synthetic Trade-offs)</p><h2 class="text-xl sm:text-2xl font-bold mt-2">Token Pruning &amp; Latency Simulator</h2><p class="text-sm text-slate-300 mt-3">All latency, PSNR, memory, throughput, chart, and grid outputs are synthetic values from hand-authored formulas. No model inference, dataset evaluation, image processing, or hardware measurement runs here. These are not live lab benchmarks.</p></div>
@@ -246,20 +304,16 @@
       <div><p class="text-xs uppercase tracking-wider text-indigo-300">Self-study technical concept notes</p><h2 class="text-xl font-bold mt-2">Questions to investigate, not preprints or research results</h2></div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5"><article class="rounded-xl p-5 bg-slate-900 border border-slate-800"><h3 class="font-bold text-cyan-300">Token selection &amp; information loss</h3><p class="text-sm text-slate-300 mt-2">What information might be lost when a system retains fewer tokens? How would you evaluate whether a smaller representation still serves a specific user task?</p><p class="text-xs text-slate-400 mt-3">Learning exercise: define a task, baseline, and failure cases before proposing a pruning strategy. This page contains no implementation or experiment establishing a gain.</p></article><article class="rounded-xl p-5 bg-slate-900 border border-slate-800"><h3 class="font-bold text-indigo-300">Precision, memory &amp; evaluation</h3><p class="text-sm text-slate-300 mt-2">How would you investigate changes in memory use, responsiveness, and task quality at different numerical precisions? Which constraints belong to the model, hardware, or surrounding workflow?</p><p class="text-xs text-slate-400 mt-3">Learning exercise: write an evaluation plan and identify the evidence needed. The sandbox's coefficients are illustrative, not findings.</p></article></div>
     </section>
-    <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
-      <div class="flex flex-col sm:flex-row gap-5 items-start"><figure class="shrink-0 w-28"><img src="assets/watermarked_img_12881645077841999404.jpg" width="1024" height="1024" alt="Concept illustration of a person with a digital network overlay" class="w-28 h-28 rounded-xl object-cover border border-slate-700"><figcaption class="text-[10px] text-slate-400 mt-2">Concept artwork, not a profile photo.</figcaption></figure><div><p class="text-xs uppercase tracking-wider text-cyan-300">Employment direction</p><h2 class="text-xl sm:text-2xl font-bold mt-2">Enterprise AI Solutions Value Proposition</h2><p class="text-sm text-slate-300 mt-3">Connect enterprise and systems context to useful AI solutions: understand the workflow, explain the trade-offs, and help turn a promising demonstration into an evaluation people can trust.</p><p class="text-xs text-slate-400 mt-2">This is a positioning framework to substantiate with your own work, not a claim of completed projects or guaranteed business results.</p></div></div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4"><article class="bg-slate-900 p-4 rounded-xl border border-slate-800"><h3 class="font-bold text-sm">Understand the problem</h3><p class="text-xs text-slate-300 mt-2">Describe the customer workflow, its constraints, and where AI might be useful. Ground the story in actual examples.</p></article><article class="bg-slate-900 p-4 rounded-xl border border-slate-800"><h3 class="font-bold text-sm">Translate &amp; evaluate</h3><p class="text-xs text-slate-300 mt-2">Explain technical choices clearly, propose a bounded pilot, and separate assumptions from measured outcomes.</p></article><article class="bg-slate-900 p-4 rounded-xl border border-slate-800"><h3 class="font-bold text-sm">Support adoption</h3><p class="text-xs text-slate-300 mt-2">Plan integration, user feedback, handoffs, and iteration so learning can compound across real enterprise use cases.</p></article></div>
-      <blockquote class="border-l-2 border-cyan-500 pl-4 text-sm text-slate-300">“I built this self-study prototype while exploring graduate programs. I decided not to pursue a program and instead focus on employment at a leading AI solutions vendor, where I want to compound enterprise/systems leverage, move quickly from learning to application, and work close to evolving AI capabilities.”</blockquote>
-    </section>
+
   </main>
   <div id="modal-schedule" role="dialog" aria-modal="true" aria-labelledby="about-title" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="glass-card max-w-lg w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5 border border-cyan-800"><div class="flex justify-between items-start gap-3"><h2 id="about-title" class="font-bold">About This Self-Study Prototype</h2><button id="btn-close-schedule-modal" aria-label="Close About" class="px-2 text-slate-400 hover:text-white">✕</button></div><p class="text-sm text-slate-300">Built while evaluating graduate programs versus industry. The conclusion is to pursue employment at a leading AI solutions vendor for velocity, compounding enterprise/systems leverage, and frontier access. The conceptual model uses synthetic trade-offs; it is not live research.</p><p class="text-xs text-slate-400">This is a browser-only local scratchpad. Notes remain in this open page until refresh or closure. Nothing is submitted, emailed, or sent to an AI model. External libraries and fonts load over the network.</p><div class="space-y-2"><label for="modal-note-input" class="text-xs font-semibold">Private notes for this session</label><textarea id="modal-note-input" rows="4" placeholder="What should I investigate next?" class="w-full rounded-xl p-3 text-sm bg-slate-900 border border-slate-700"></textarea></div><div class="flex justify-end gap-2"><button id="btn-modal-cancel" class="px-3 py-2 text-xs rounded-lg bg-slate-800">Close</button><button id="btn-modal-send" class="px-3 py-2 text-xs rounded-lg bg-cyan-600">Keep note &amp; close</button></div></div>
+    <div class="glass-card max-w-lg w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5 border border-cyan-800"><div class="flex justify-between items-start gap-3"><h2 id="about-title" class="font-bold">About This Self-Study Prototype</h2><button id="btn-close-schedule-modal" aria-label="Close About" class="px-2 text-slate-400 hover:text-white">✕</button></div><p class="text-sm text-slate-300">Built while evaluating graduate programs versus industry. The builder chose industry; the evaluator ranks all six paths from your current weights. The technical demo is independent of those scores and the cost calculator. The conceptual model uses synthetic trade-offs; it is not live research.</p><p class="text-xs text-slate-400">This is a browser-only local scratchpad. Notes remain in this open page until refresh or closure. Nothing is submitted, emailed, or sent to an AI model. External libraries and fonts load over the network.</p><div class="space-y-2"><label for="modal-note-input" class="text-xs font-semibold">Private notes for this session</label><textarea id="modal-note-input" rows="4" placeholder="What should I investigate next?" class="w-full rounded-xl p-3 text-sm bg-slate-900 border border-slate-700"></textarea></div><div class="flex justify-end gap-2"><button id="btn-modal-cancel" class="px-3 py-2 text-xs rounded-lg bg-slate-800">Close</button><button id="btn-modal-send" class="px-3 py-2 text-xs rounded-lg bg-cyan-600">Keep note &amp; close</button></div></div>
   </div>
   <div id="modal-export" role="dialog" aria-modal="true" aria-labelledby="export-title" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="glass-card max-w-md w-full rounded-2xl p-6 space-y-4"><div class="flex justify-between gap-3"><h2 id="export-title" class="font-bold">Export your evaluation</h2><button id="btn-close-export-modal" aria-label="Close export" class="px-2 text-slate-400">✕</button></div><p class="text-xs text-slate-400">Save the current drafts to your device. Exports retain the prototype and synthetic-model context.</p><button id="btn-dl-sop-md" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Current decision brief (.md)</button><button id="btn-dl-dossier-summary" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Current evaluation summary (.txt)</button><button id="btn-print-dossier" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Print Sandbox &amp; Verdict / save PDF</button></div>
+    <div class="glass-card max-w-md w-full rounded-2xl p-6 space-y-4"><div class="flex justify-between gap-3"><h2 id="export-title" class="font-bold">Export your evaluation</h2><button id="btn-close-export-modal" aria-label="Close export" class="px-2 text-slate-400">✕</button></div><p class="text-xs text-slate-400">Save the current drafts to your device. Exports retain the prototype and synthetic-model context.</p><button id="btn-dl-sop-md" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Current decision brief (.md)</button><button id="btn-dl-dossier-summary" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Current evaluation summary (.txt)</button><button id="btn-print-dossier" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Print Technical Demo (Separate) / save PDF</button></div>
   </div>
   <div id="modal-guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="glass-card max-w-xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5"><div class="flex justify-between gap-3"><h2 id="guide-title" class="font-bold">Use the evaluator for your own decision</h2><button id="btn-close-guide-modal" aria-label="Close guide" class="px-2 text-slate-400">✕</button></div><ol class="list-decimal pl-5 space-y-3 text-sm text-slate-300"><li>Set your priorities and compare paths. The sliders describe preferences; they do not score admission or hiring prospects.</li><li>Use the industry rationale as an example conclusion. Replace placeholders in the brief and outreach draft with your own evidence and reasoning.</li><li>Explore the conceptual model as a learning exercise. Every output is synthetic and no real model or dataset is evaluated.</li><li>Download your current notes before refreshing. Drafts and scratchpad notes stay only in this open page.</li></ol><button id="btn-guide-got-it" class="px-4 py-2 rounded-lg text-xs bg-cyan-600">Start evaluating</button></div>
+    <div class="glass-card max-w-xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5"><div class="flex justify-between gap-3"><h2 id="guide-title" class="font-bold">Use the evaluator for your own decision</h2><button id="btn-close-guide-modal" aria-label="Close guide" class="px-2 text-slate-400">✕</button></div><ol class="list-decimal pl-5 space-y-3 text-sm text-slate-300"><li>Set your priorities and compare paths. The sliders weight a visible matrix and re-rank six paths; fit scores are not admission or hiring probabilities.</li><li>Use the industry rationale as an example conclusion. Replace placeholders in the brief and outreach draft with your own evidence and reasoning.</li><li>Explore the conceptual model as a learning exercise. Every output is synthetic and no real model or dataset is evaluated.</li><li>Download your current notes before refreshing. Drafts and scratchpad notes stay only in this open page.</li></ol><button id="btn-guide-got-it" class="px-4 py-2 rounded-lg text-xs bg-cyan-600">Start evaluating</button></div>
   </div>
   <footer class="border-t border-slate-800 py-6 px-4 text-center text-xs text-slate-400"><p>SYNAPSE AI · AI Grad Program vs. Industry Path Evaluator</p><p class="mt-2">A self-study prototype built by Seamus Kelleher while exploring graduate programs. Current direction: employment at a leading AI solutions vendor.</p></footer>
   <script>
@@ -267,7 +321,7 @@
     const byId = id => document.getElementById(id);
     const priorityKeys = ['thesis', 'systems', 'multimodal', 'faculty', 'leadership'];
     const priorityLabels = ['Learning velocity', 'Enterprise / systems leverage', 'Applied AI depth', 'Frontier access', 'Research depth'];
-    const prototypeContext = 'Self-study prototype built while evaluating graduate programs versus industry. The project conclusion is to NOT pursue a graduate program and instead pursue employment at a leading AI solutions vendor for velocity, compounding enterprise/systems leverage, and frontier access. This is a personal decision framework, not a universal ranking or a promise about any employer.';
+    const prototypeContext = 'Self-study prototype built while evaluating graduate programs versus industry. The builder chose NOT to pursue a graduate program and instead pursue employment at a leading AI solutions vendor for velocity, compounding enterprise/systems leverage, and frontier access. This is a personal decision framework, not a universal ranking or a promise about any employer.';
     const modelContext = 'Illustrative Conceptual Model (Synthetic Trade-offs). All simulator values come from invented browser formulas. No model inference, dataset evaluation, hardware measurement, or live lab benchmarking occurs.';
 
     function updateIcons() {
@@ -281,7 +335,7 @@
       toast.setAttribute('role', 'status');
       toast.textContent = message;
       byId('toast-container').replaceChildren(toast);
-      setTimeout(() => toast.remove(), 4500);
+      setTimeout(() => toast.remove(), 2200);
     }
 
     async function copyText(text, successMessage) {
@@ -326,7 +380,7 @@
       provenance: `My relevant enterprise and systems experience: [describe only work you have actually done].\n\nEvidence I can share: [project, responsibility, outcome, and a verifiable link where appropriate].\n\nHow that experience might transfer to an AI solutions role: [customer problem, workflow, integration, or adoption challenge].\n\nGaps I still need to address: [skills or experience to develop].`,
       research: `Self-study questions I want to understand: [technical concepts and practical use cases].\n\nA small learning project: [scope, input, and intended output].\n\nEvidence of progress: [what I can actually build, explain, or evaluate].\n\nThe token-pruning sandbox in this prototype is an Illustrative Conceptual Model (Synthetic Trade-offs). Its numbers are invented formula outputs, not measured research results, production benchmarks, or evidence of my capabilities.`,
       pi: `Path I am evaluating: [program or industry role].\n\nQuestions about velocity: How quickly could I build, learn from feedback, and take responsibility?\n\nQuestions about leverage: How would my existing enterprise/systems experience compound in this setting?\n\nQuestions about frontier access: What tools, technical colleagues, and customer problems would I actually work with?\n\nQuestions about trade-offs: What are the time commitments, costs, role requirements, and limits on that access?\n\nEvidence still needed: [specific conversations, role details, or program information].`,
-      vision: `My decision: [Your Name]'s next step is [chosen path].\n\nWhy this path fits: [reasons supported by your priorities and evidence].\n\nNext action: [one concrete step].\n\nWhat would change my mind: [new evidence or changed constraints].\n\nThe builder's conclusion is to pursue employment at a leading AI solutions vendor instead of a graduate program. My own decision can differ; this tool records a reflection rather than calculating a guaranteed outcome.`
+      vision: `My decision: [Your Name]'s next step is [chosen path].\n\nWhy this path fits: [reasons supported by your priorities and evidence].\n\nNext action: [one concrete step].\n\nWhat would change my mind: [new evidence or changed constraints].\n\nThe builder's conclusion is to pursue employment at a leading AI solutions vendor instead of a graduate program. My own decision can differ. The current matrix ranking is a weighted model result, not a guaranteed outcome.`
     };
     const sectionTitles = {
       hook: '1. Decision & priorities',
@@ -339,13 +393,82 @@
     let activeSopSec = 'hook';
 
     const schoolTargetData = {
-      researchProgram: { name: 'Research graduate program', short: 'Research program' },
+      researchProgram: { name: 'Research PhD', short: 'Research PhD' },
       appliedProgram: { name: 'Applied AI graduate program', short: 'Applied program' },
       aiVendor: { name: 'AI solutions vendor', short: 'AI vendor' },
       independentStudy: { name: 'Self-directed study', short: 'Self-study' },
       workAndLearning: { name: 'Employer-supported learning', short: 'Work + learning' },
       industryResearch: { name: 'Industry research role', short: 'Industry research' }
     };
+    // Deliberately visible heuristic assumptions, not measured program or employer statistics.
+    const pathScoreMatrix = {
+      researchProgram: [65, 55, 90, 90, 100],
+      appliedProgram: [70, 50, 85, 65, 60],
+      aiVendor: [95, 95, 90, 95, 20],
+      independentStudy: [95, 60, 75, 65, 50],
+      workAndLearning: [80, 90, 80, 75, 45],
+      industryResearch: [65, 65, 95, 95, 75]
+    };
+    const priorityPresets = { industry: [80, 90, 75, 85, 15], phd: [20, 10, 60, 70, 100] };
+
+    function rankPaths(weights) {
+      const total = weights.reduce((sum, weight) => sum + weight, 0);
+      return Object.entries(pathScoreMatrix).map(([key, scores], order) => {
+        const numerator = scores.reduce((sum, score, index) => sum + score * weights[index], 0);
+        return { key, order, scores, numerator, total, fit: total === 0 ? null : numerator / total };
+      }).sort((a, b) => b.numerator - a.numerator || a.order - b.order);
+    }
+
+    function updatePathRanking(weights) {
+      const ranked = rankPaths(weights);
+      const total = ranked[0].total;
+      const leaders = total ? ranked.filter(path => path.numerator === ranked[0].numerator) : [];
+      const grid = byId('schools-grid');
+      const list = byId('path-ranking');
+      list.replaceChildren();
+      ranked.forEach((path, index) => {
+        const tied = total && ranked.some(other => other.key !== path.key && other.numerator === path.numerator);
+        const label = total ? `#${index + 1} · ${path.fit.toFixed(1)}/100 fit${tied ? ' · tied' : ''}` : 'Not ranked · set a priority';
+        const card = document.querySelector(`[data-school-id="${path.key}"]`);
+        card.querySelector('.path-fit-pill').textContent = label;
+        card.dataset.rank = total ? String(index + 1) : '';
+        grid.appendChild(card);
+        const item = document.createElement('li');
+        item.className = 'flex justify-between gap-3 border-b border-slate-800 pb-2';
+        const name = document.createElement('span'); name.textContent = `${total ? '#' + (index + 1) + ' ' : ''}${schoolTargetData[path.key].name}`;
+        const value = document.createElement('span'); value.className = 'font-mono text-cyan-300 shrink-0';
+        value.textContent = total ? path.fit.toFixed(1) + (tied ? ' (tie)' : '') : '—';
+        item.append(name, value); list.appendChild(item);
+      });
+      byId('hero-rank-badge').textContent = total ? (leaders.length > 1 ? 'Joint #1 · matrix fit' : '#1 · matrix fit') : 'No ranking';
+      byId('hero-verdict-title').textContent = total ? `${leaders.length > 1 ? 'Tied lead' : 'Current best fit'}: ${leaders.map(path => schoolTargetData[path.key].name).join(' / ')}` : 'Set at least one priority to calculate fit';
+      byId('hero-verdict-text').textContent = total ? `${ranked[0].fit.toFixed(1)} / 100 weighted fit with your current priorities. All six paths use the same formula; moving a slider can change the verdict.${leaders.length > 1 ? ' Equal scores are shown in matrix order, not broken by a hidden preference.' : ''}` : 'Every weight is zero, so the denominator is zero. No path wins until you give at least one criterion some weight.';
+      byId('stat-composite-score').textContent = total ? ranked[0].fit.toFixed(1) : '—';
+      byId('adcom-tier-badge').textContent = total ? (leaders.length > 1 ? 'Tied #1 fit' : '#1 fit · ' + schoolTargetData[ranked[0].key].short) : 'No active weights';
+      byId('audit-feedback-text').textContent = total ? `The largest priority weight is ${Math.max(...weights)}. Each criterion contributes weight × path score; the total is divided by ${total}. Inspect the matrix below to see why ${schoolTargetData[ranked[0].key].name} leads${leaders.length > 1 ? ' jointly' : ''}.` : 'All priorities are excluded. Set a weight or load a preset to restore the ranking.';
+      byId('weight-total').textContent = `Σ weights = ${total}. Normalized weights: ${weights.map(value => total ? (value / total * 100).toFixed(1) + '%' : '—').join(' / ')}.`;
+      const head = byId('matrix-head'); head.replaceChildren();
+      const header = document.createElement('tr');
+      ['Path assumption', ...priorityLabels.map((label, index) => `${label} · weight ${weights[index]} (${total ? (weights[index] / total * 100).toFixed(1) + '%' : '—'})`)].forEach(label => {
+        const cell = document.createElement('th'); cell.scope = 'col'; cell.className = 'p-3 align-top font-semibold'; cell.textContent = label; header.appendChild(cell);
+      });
+      head.appendChild(header);
+      const body = byId('matrix-body'); body.replaceChildren();
+      Object.entries(pathScoreMatrix).forEach(([key, scores]) => {
+        const row = document.createElement('tr'); row.className = 'border-t border-slate-800';
+        const name = document.createElement('th'); name.scope = 'row'; name.className = 'p-3 font-medium'; name.textContent = schoolTargetData[key].name; row.appendChild(name);
+        scores.forEach(score => { const cell = document.createElement('td'); cell.className = 'p-3 font-mono text-cyan-200'; cell.textContent = score; row.appendChild(cell); });
+        body.appendChild(row);
+      });
+      byId('score-worked-example').textContent = total ? `${schoolTargetData[ranked[0].key].name}: (${weights.map((weight, index) => `${weight}×${ranked[0].scores[index]}`).join(' + ')}) ÷ ${total} = ${ranked[0].fit.toFixed(2)}.` : 'Worked example unavailable while Σ weights = 0.';
+    }
+
+    function loadPriorityPreset(key) {
+      priorityKeys.forEach((name, index) => { byId('slider-' + name).value = priorityPresets[key][index]; });
+      updateAuditScores();
+      showToast(key === 'industry' ? "Loaded builder's illustrative industry priorities." : 'Loaded PhD-leaning priorities.');
+    }
+
     let activeSchoolKey = 'aiVendor';
     let selectedValueFocus = '';
     let radarAuditChart;
@@ -374,12 +497,63 @@
     function updateAuditScores() {
       const values = getPriorities();
       priorityKeys.forEach((key, index) => { byId('score-' + key + '-val').textContent = values[index] + ' / 100'; });
-      byId('stat-composite-score').textContent = (values.reduce((total, value) => total + value, 0) / values.length).toFixed(1);
-      byId('adcom-tier-badge').textContent = 'Self-rated priorities';
+      updatePathRanking(values);
       if (radarAuditChart) {
         radarAuditChart.data.datasets[0].data = values;
         radarAuditChart.update();
       }
+    }
+
+    const costInputs = {
+      mit: { years: 5, stipendLow: 51226, stipendHigh: 4695 * 12 },
+      stanford: { yearsAway: 2, hcpEstimate: 75000, quarterly: { '2025': { standard: 22562, reduced: 14660 }, '2026': { standard: 23239, reduced: 15100 } } },
+      omscs: { credits: 30, feeLow: 212, feeHigh: 531 }
+    };
+    const usd = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value);
+
+    function calculateCosts(comp, mode, year, band, quarters, creditRate, pace) {
+      const rate = costInputs.stanford.quarterly[year][band];
+      const termFee = pace < 4 ? costInputs.omscs.feeLow : costInputs.omscs.feeHigh;
+      const terms = Math.ceil(costInputs.omscs.credits / pace);
+      const stanfordTuition = mode === 'hcp' ? costInputs.stanford.hcpEstimate : rate * quarters;
+      const foregone = mode === 'hcp' ? 0 : costInputs.stanford.yearsAway * comp;
+      return {
+        comp, mode, year, band, quarters, creditRate, pace, rate, terms, termFee,
+        mitLow: costInputs.mit.years * (comp - costInputs.mit.stipendHigh),
+        mitHigh: costInputs.mit.years * (comp - costInputs.mit.stipendLow),
+        stanfordTuition, stanfordForegone: foregone, stanfordTotal: stanfordTuition + foregone,
+        omscsTuition: costInputs.omscs.credits * creditRate, omscsFees: terms * termFee,
+        omscsTotal: costInputs.omscs.credits * creditRate + terms * termFee
+      };
+    }
+
+    function currentCosts() {
+      const quarters = byId('stanford-mode').value === 'hcp' ? 6 : Number(byId('stanford-quarters').value);
+      if (!Number.isInteger(quarters) || quarters < 3 || quarters > 6) return null;
+      return calculateCosts(Number(byId('industry-comp').value), byId('stanford-mode').value,
+        byId('stanford-year').value, byId('stanford-band').value, quarters,
+        Number(byId('omscs-residency').value), Number(byId('omscs-pace').value));
+    }
+
+    function updateCosts() {
+      const valid = byId('stanford-quarters').checkValidity() && byId('stanford-quarters').value !== '';
+      byId('stanford-quarters').setAttribute('aria-invalid', String(!valid));
+      // An invalid field must never silently yield a plausible cost or stale export.
+      const quarters = valid ? Number(byId('stanford-quarters').value) : 6;
+      const costs = calculateCosts(Number(byId('industry-comp').value), byId('stanford-mode').value,
+        byId('stanford-year').value, byId('stanford-band').value, quarters,
+        Number(byId('omscs-residency').value), Number(byId('omscs-pace').value));
+      const hcp = costs.mode === 'hcp';
+      byId('stanford-fulltime-controls').classList.toggle('hidden', hcp);
+      byId('industry-comp-value').textContent = usd(costs.comp) + ' / year';
+      byId('mit-opportunity-cost').textContent = usd(costs.mitLow) + '–' + usd(costs.mitHigh);
+      byId('mit-cost-formula').textContent = `5 × ${usd(costs.comp)} − 5 × (${usd(costInputs.mit.stipendLow)} to ${usd(costInputs.mit.stipendHigh)}) + $0 tuition. Higher stipend produces the lower cost.`;
+      byId('stanford-rate-note').textContent = hcp ? 'Stanford Online currently quotes approximately $75,000 inclusive of fees: $1,622/unit × 45 units plus fees. Source checked December 20, 2026; this is an estimate, not a fixed bill.' : `${costs.year}–${String(Number(costs.year) + 1).slice(-2)} engineering tuition: ${usd(costs.rate)}/quarter at ${costs.band === 'standard' ? '11–18' : '8–10'} units. Rates held constant in this scenario.`;
+      byId('stanford-cost-label').textContent = hcp ? 'Approx. HCP tuition + fees; keep working' : 'Tuition + 2 years foregone comp';
+      byId('stanford-opportunity-cost').textContent = hcp || valid ? (hcp ? '≈ ' : '') + usd(costs.stanfordTotal) : 'Enter 3–6 quarters';
+      byId('stanford-cost-formula').textContent = hcp ? `≈ ${usd(costs.stanfordTuition)} tuition + included fees + $0 foregone comp.` : valid ? `${costs.quarters} × ${usd(costs.rate)} = ${usd(costs.stanfordTuition)} tuition; 2 × ${usd(costs.comp)} = ${usd(costs.stanfordForegone)} foregone comp.` : 'Choose a whole number of billed quarters from 3 to 6 to calculate this scenario.';
+      byId('omscs-opportunity-cost').textContent = usd(costs.omscsTotal);
+      byId('omscs-cost-formula').textContent = `30 × ${usd(costs.creditRate)} + ${costs.terms} × ${usd(costs.termFee)} = ${usd(costs.omscsTuition)} tuition + ${usd(costs.omscsFees)} fees + $0 foregone comp.`;
     }
 
     // Invented, deterministic teaching formulas. These are not calibrated to any model or hardware.
@@ -479,6 +653,8 @@
       initRadarChart();
       initParetoChart();
       updateAuditScores();
+      updateCosts();
+      ['industry-comp', 'stanford-mode', 'stanford-year', 'stanford-band', 'stanford-quarters', 'omscs-residency', 'omscs-pace'].forEach(id => byId(id).addEventListener('input', updateCosts));
       setActiveSchool(activeSchoolKey, false);
       document.querySelectorAll('.sim-quant-btn').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.quant === 'int8')));
       updateSimulator();
@@ -521,6 +697,8 @@
         });
       });
       priorityKeys.forEach(key => byId('slider-' + key).addEventListener('input', updateAuditScores));
+      byId('btn-builder-priorities').addEventListener('click', () => loadPriorityPreset('industry'));
+      byId('btn-phd-priorities').addEventListener('click', () => loadPriorityPreset('phd'));
       byId('btn-reset-audit').addEventListener('click', () => {
         priorityKeys.forEach(key => { byId('slider-' + key).value = 50; });
         updateAuditScores();
@@ -666,8 +844,26 @@
       function buildDecisionBrief() {
         saveCurrentSection();
         const priorities = getPriorities().map((value, index) => '- ' + priorityLabels[index] + ': ' + value + ' / 100 (self-rated priority)').join('\n');
+        const ranked = rankPaths(getPriorities());
+        const rankingText = ranked[0].total ? ranked.map((path, index) => `${index + 1}. ${schoolTargetData[path.key].name}: ${path.fit.toFixed(2)} / 100`).join('\n') : 'No ranking: all priority weights are zero.';
+        const matrixText = Object.entries(pathScoreMatrix).map(([key, scores]) => schoolTargetData[key].name + ': ' + scores.join(' / ')).join('\n');
+        const costs = currentCosts();
+        const costText = [
+          'Industry annual comp assumption: ' + byId('industry-comp-value').textContent,
+          'MIT EECS PhD, five-year funded scenario: ' + byId('mit-opportunity-cost').textContent,
+          byId('mit-cost-formula').textContent,
+          'Stanford MS CS (' + byId('stanford-mode').selectedOptions[0].textContent + '): ' + byId('stanford-opportunity-cost').textContent,
+          byId('stanford-rate-note').textContent,
+          byId('stanford-cost-formula').textContent,
+          'Georgia Tech OMSCS, working-study scenario: ' + byId('omscs-opportunity-cost').textContent,
+          byId('omscs-cost-formula').textContent,
+          costs ? 'Inputs captured from this page session.' : 'Stanford scenario incomplete: correct billed quarters before relying on its result.',
+          'Published 2025–2027 rates; checked December 20, 2026. Gross undiscounted scenarios, not lifetime earnings. No living costs, taxes, raises, financing, benefits, study-time cost, reimbursement, or post-degree earnings. Full-time Stanford excludes non-tuition fees; MIT funding/annualization is assumed, with a provisional departmental upper stipend. See sources and on-page assumptions.'
+        ].join('\n');
+        const sources = [...document.querySelectorAll('#cost-calculator a[href]')].map(link => '- ' + link.textContent.replace(' ↗', '') + ': ' + link.getAttribute('href')).join('\n');
+        const snapshot = '## Live weighted evaluation\n\nFormula: sum(weight × path score) / sum(weights). Hand-authored assumptions; no forced winner. Exact ties use matrix display order.\n\n' + rankingText + '\n\nMatrix (velocity / leverage / applied AI / frontier access / research depth):\n' + matrixText + '\n\n## Tuition and foregone compensation scenario\n\n' + costText + '\n\nSources:\n' + sources;
         const sections = Object.entries(sectionTitles).map(([key, title]) => '## ' + title + '\n\n' + decisionDrafts[key]).join('\n\n');
-        return '# AI Grad Program vs. Industry Path Evaluator\n\n' + prototypeContext + '\n\n## Context\n\n' + modelContext + '\n\n## Current reflection\n\nPath selected: ' + schoolTargetData[activeSchoolKey].name + '\nValue proposition focus: ' + (selectedValueFocus || '[not selected]') + '\n\n' + priorities + '\n\n' + sections + '\n\n## Local scratchpad\n\n' + (byId('modal-note-input').value || '[No note entered]') + '\n';
+        return '# AI Grad Program vs. Industry Path Evaluator\n\n' + prototypeContext + '\n\n## Context\n\n' + modelContext + '\n\n## Current reflection\n\nPath selected: ' + schoolTargetData[activeSchoolKey].name + '\nValue proposition focus: ' + (selectedValueFocus || '[not selected]') + '\n\n' + priorities + '\n\n' + snapshot + '\n\n' + sections + '\n\n## Local scratchpad\n\n' + (byId('modal-note-input').value || '[No note entered]') + '\n';
       }
       function exportBrief() { downloadText(buildDecisionBrief(), 'AI_Path_Decision_Brief.md', 'text/markdown'); }
       byId('btn-export-sop-markdown').addEventListener('click', exportBrief);
