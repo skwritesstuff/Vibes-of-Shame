@@ -8,7 +8,7 @@ Open [index.html](./index.html) locally (PDF import requires HTTP hosting), or u
 
 ## Origin
 
-Built while weighing postgraduate study against industry; it helped me decide to continue my career and forego additional studies based around my individual experience, age and potential return on investment. Each conclusion is uniquely personalized around multiple factors I weighed in the process and hope you do too— and that you find this useful in deciding between two promising paths, both offering positive, life-changing potential! Good luck. — Seamus Kelleher
+Built while weighing postgraduate study against industry; it helped me decide to continue my career and forego additional studies based on factors related to past employment, age, earning potential, publicly available estimated costs of degrees (multiple PhD or Masters programs included) and calculated return on investment scenarios. Every outcome is uniquely personalized around multiple factors I weighed in the process and hope you do too— and that you find this useful in deciding between two promising paths, both offering positive, life-changing potential! Good luck. — Seamus Kelleher
 
 The public tool supports each visitor’s own decision. It starts with equal priorities and no personal background or employer selected. Its scoring rubrics are inspectable assumptions, not independent evidence of hiring or admission prospects.
 
