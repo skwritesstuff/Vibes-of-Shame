@@ -1,4 +1,4 @@
-# SYNAPSE AI — AI Grad Program vs. Industry Path Evaluator
+AI Grad Program vs. Industry Path Evaluator
 
 A self-study prototype built while comparing graduate programs with an industry career. Five priority sliders now calculate and re-rank six paths, alongside a sourced tuition and foregone-compensation calculator. The synthetic technical demo is separate.
 
