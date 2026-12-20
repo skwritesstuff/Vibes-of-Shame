@@ -46,7 +46,7 @@ The matrix reflects a choice of model: research depth is strongest for the PhD p
 
 ## Employer exploration
 
-An exploratory shortlist, shown alphabetically with no preference ranking: [Anthropic](https://www.anthropic.com/careers), [Microsoft](https://careers.microsoft.com/), [NVIDIA](https://www.nvidia.com/en-us/about-nvidia/careers/), [OpenAI](https://openai.com/careers/), and [SpaceX/xAI — SpaceX Super Intelligence](https://spacexsi.com/careers). These are official careers links, not a claim that a particular suitable role is currently available. The role focus is enterprise sales, strategic accounts, and media partnerships. Company selection remains editable in the outreach tool.
+An exploratory shortlist, shown alphabetically with no preference ranking: [Anthropic](https://www.anthropic.com/careers), [Microsoft](https://careers.microsoft.com/), [NVIDIA](https://www.nvidia.com/en-us/about-nvidia/careers/), [OpenAI](https://openai.com/careers/), and [SpaceX/xAI](https://spacexsi.com/careers). These are official careers links, not a claim that a particular suitable role is currently available. The role focus is enterprise sales, strategic accounts, and media partnerships. Company selection remains editable in the outreach tool.
 
 The next-step checklist calls for analyzing 20 postings, speaking with 3 practitioners, and running the cost scenarios with actual inputs before drawing a role-specific conclusion.
 
