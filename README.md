@@ -148,7 +148,9 @@ Industry exploration and the Enterprise AI Solutions Value Proposition remain in
 
 ## Local drafts and operation
 
-Open [index.html](./index.html) in a modern browser; no build step is required. GitHub Pages serves `main` at `/`. Tailwind CSS, Chart.js, Lucide (pinned to 0.469.0), and Google Fonts load from external services. University source links are external; site-local paths stay relative.
+Use the hosted app in a modern browser; visitors need no installation or login. Its title is **AI Path | School or Work**. Runtime JavaScript, compiled CSS, fonts, images, and the PDF.js worker are served locally with the site. University source links remain external; application asset paths stay relative, including when hosted under a renamed project path.
+
+Tailwind 3.4.17 runs only during development and CI. Chart.js 4.4.1, Lucide 0.469.0, PDF.js 6.5.438, and the two fonts are vendored with their licenses. Versions and package integrity are locked; the check script verifies vendor files against the installed packages. See [dependency provenance and update instructions](./assets/vendor/README.md).
 
 Reusable decision and outreach templates use neutral `[Your Name]` placeholders. **Load enterprise sales example** supplies generic prompts for the visitor’s own background, contribution, and outcome. **Draft from my background** uses only information the visitor enters. An optional company selection or custom program name can personalize either draft. No company is selected by default; edits persist when switching conversation types.
 
@@ -158,4 +160,25 @@ The six-step navigation wraps on small screens, and toast messages dismiss after
 
 ## Verification
 
-Run the local assessment checks with `node --test tests/*.test.cjs`. The browser flow also supports paste/import, evidence review, applied ranking, and export without a build step.
+For development, use Node.js 24:
+
+```sh
+npm ci --ignore-scripts
+npx playwright install chromium
+npm run verify
+node scripts/serve.cjs
+```
+
+The final command serves the verified `dist/` site at `http://127.0.0.1:8765/`. Browser tests also run under `/renamed-project/` to catch absolute-path regressions. `npm run verify` builds the CSS and deployable files, checks syntax and asset policies, runs the unit tests, and exercises the site in Chromium. Tests use synthetic profiles and PDFs; no personal attachments are committed or used in CI.
+
+After changing dependency versions, run `npm run vendor`, review the copied assets and licenses, and run verification. Commit the resulting `assets/site.css` as well as any vendor updates. Dependabot opens update PRs for npm packages and pinned GitHub Actions; it does not merge updates automatically.
+
+## Security and deployment
+
+- The early CSP meta tag allows only same-origin scripts, CSS, fonts, images, and workers. It blocks inline scripts/event handlers, inline style attributes, external connections, frames, objects, base-URL changes, and form submissions. No `unsafe-inline` or `unsafe-eval` exception is present. Application DOM updates use text/value APIs, with zero `innerHTML` usage.
+- No third-party CDN code executes in a visitor's session. PDF.js still has evaluation and XFA disabled, with the existing 5 MB, 25-page, 20,000-character, file-type, and malformed/password-protected PDF handling preserved.
+- The CSP is a **meta policy**, because GitHub Pages does not provide custom response-header configuration. It does not provide header-only protections such as `frame-ancestors`; this is not a claim of complete isolation or protection against every browser vulnerability. Public frontend code remains accessible to visitors.
+- Pages uses **GitHub Actions**, replacing direct branch publishing so tests can gate deployment. [The workflow](./.github/workflows/pages.yml) runs on `main` pushes and pull requests. The deploy job depends on successful syntax/policy checks, unit and browser tests, a dependency audit, and a reproducible CSS build. Failed verification leaves the last deployed site in place. Only `index.html` and `assets/` are packaged.
+- Direct pushes to `main` remain permitted. Active repository rules block force pushes and deletion, with no bypass actors. HTTPS, secret scanning, and secret push protection are enabled; Issues, Wikis, Projects, and Discussions are disabled. Workflow jobs have read-only permissions except the separate deployment job's Pages/OIDC permissions. GitHub Actions are pinned to full commit IDs.
+
+The browser checks cover local asset requests, CSP enforcement, PDF validation, priority rankings, cost math, age horizon, privacy-safe sharing, local exports, DOM references, and mobile navigation. These checks reduce regressions; they cannot prevent an authorized account from deliberately changing the workflow or code.

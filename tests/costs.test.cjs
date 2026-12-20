@@ -4,9 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 // Exercise the shipped calculator without the browser UI or a duplicate formula.
-const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
-const start = html.indexOf('    const costInputs =');
-const end = html.indexOf('    function currentCosts()', start);
+const html = fs.readFileSync(path.join(__dirname, '../assets/app.js'), 'utf8');
+const start = html.indexOf('const costInputs =');
+const end = html.indexOf('function currentCosts()', start);
 assert.ok(start >= 0 && end > start);
 const model = vm.runInNewContext(html.slice(start, end) + '\n({ calculateCosts, costReferenceRanges })');
 const costs = (comp = 180000, mode = 'fulltime', year = '2025', band = 'standard', quarters = 6, rate = 227, pace = 6) => model.calculateCosts(comp, mode, year, band, quarters, rate, pace);

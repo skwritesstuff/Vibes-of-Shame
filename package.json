@@ -1,0 +1,23 @@
+{
+  "name": "ai-path-evaluator",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.cjs -i styles/site.css -o assets/site.css --minify",
+    "vendor": "node scripts/vendor.cjs",
+    "check": "node scripts/check.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "test:browser": "playwright test",
+    "build": "npm run build:css && node scripts/stage-site.cjs",
+    "verify": "npm run build && npm run check && npm test && npm run test:browser"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@playwright/test": "1.66.1",
+    "chart.js": "4.4.1",
+    "lucide": "0.469.0",
+    "pdfjs-dist": "6.5.438",
+    "tailwindcss": "3.4.17"
+  }
+}
