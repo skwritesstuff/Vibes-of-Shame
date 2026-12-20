@@ -2,7 +2,7 @@
 
 A self-study prototype built while comparing graduate programs with an industry career. Five priority sliders now calculate and re-rank six paths, alongside a sourced tuition and foregone-compensation calculator. The synthetic technical demo is separate.
 
-Open [index.html](./index.html) locally, or use the current deployment URL in the repository's **Settings → Pages**. Site assets and internal links are relative; neither this document nor the app hardcodes the repository name or a Pages project URL.
+Open [index.html](./index.html) locally (PDF import requires HTTP hosting), or use the current deployment URL in the repository's **Settings → Pages**. Site assets and internal links are relative; neither this document nor the app hardcodes the repository name or a Pages project URL.
 
 ## Origin and personal decision
 
@@ -15,6 +15,16 @@ The decision reflects learning velocity, compounding commercial experience, and 
 — Seamus Kelleher
 
 That personal decision is distinct from the live evaluator result. The page starts with **equal weights**, not the builder’s Industry preset. The matrix expresses preference fit under hand-authored assumptions; it is not independent evidence for a career decision.
+
+## Your employment history
+
+Step 1 includes an optional **Your background** panel: name, role direction, LinkedIn reference URL, employment history, and one accomplishment to use in outreach. Paste your history or import a LinkedIn **Save to PDF** profile export or a `.txt` file. Imports are limited to 5 MB and 25 PDF pages; extracted text is editable before use. When an Experience heading is found, the importer extracts that section through the next recognized profile heading. Otherwise it presents the available text for review. Scanned/image-only PDFs require pasted text; there is no OCR or LinkedIn lookup.
+
+Files are read in the browser, with no upload, account connection, model call, or persistent storage. The PDF parser and worker are vendored locally as [PDF.js 6.5.438](./assets/vendor/pdfjs/README.md). A LinkedIn URL is a reference only and is never fetched. Background fields reset on refresh; clearing them leaves existing drafts untouched.
+
+**Use my background in the brief** fills the work-experience section, with confirmation before replacing prior writing. Full exports also include the current background fields. **Draft from my background** uses the visitor’s own name, chosen role direction, and selected accomplishment. It does not infer credentials or employment claims. Changing profile fields or company selection does not silently rewrite existing drafts. The builder’s sales example remains a separate, optional action. Path rankings continue to use the five priority sliders.
+
+PDF import works on the hosted site or a local HTTP server. If you open the HTML file directly, paste history or import a text file instead. To serve locally, run `python3 -m http.server 8000` in the repository and open `http://localhost:8000/`.
 
 ## Program Evaluator: how scoring works
 
@@ -85,6 +95,6 @@ Open [index.html](./index.html) in a modern browser; no build step is required. 
 
 Reusable decision and outreach templates retain neutral `[Your Name]` placeholders. **Load builder’s sales example** creates a separate outreach draft for Seamus using the stated enterprise sales and business-development background, with Skyline’s AI relevance explicit and an optional company selection or custom program name. It includes no invented contact details, customer-success history, technical-account-management history, or solutions-architect credentials. No company is selected by default. Edits and builder examples are retained when switching conversation types.
 
-Notes stay in the current page session and reset on refresh or closure. Downloads include current edits, the live ranking summary, matrix assumptions, and cost inputs with sources. The About modal is a local scratchpad. No outreach, application, or note is submitted or emailed.
+Background fields and notes stay in the current page session and reset on refresh or closure. Downloads include the current background, edits, live ranking summary, matrix assumptions, and cost inputs with sources. The About modal is a local scratchpad. No outreach, application, or note is submitted or emailed.
 
 The six-step navigation wraps on small screens, and toast messages dismiss after 2.2 seconds.

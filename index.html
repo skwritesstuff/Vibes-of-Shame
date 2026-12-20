@@ -134,6 +134,15 @@
 <button data-tab="tab-roadmap" class="warroom-tab-btn px-3 py-2 rounded-lg whitespace-nowrap text-slate-400 hover:text-white bg-slate-900">6. Next steps</button>
     </nav>
     <section id="tab-readiness" class="warroom-tab-content space-y-6">
+      <section id="user-background" class="glass-card rounded-2xl p-6 space-y-5" aria-labelledby="background-title">
+        <div><h2 id="background-title" class="text-lg font-bold">Your background</h2><p class="text-sm text-slate-300 mt-2">Add your employment history for the decision brief and outreach drafts. Your priorities still determine the path scores.</p><p class="text-xs text-slate-400 mt-2">Paste text or import a LinkedIn profile PDF. Everything stays in this page session; no profile lookup or upload takes place.</p></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label for="profile-name" class="text-xs font-semibold">Your name</label><input id="profile-name" autocomplete="off" maxlength="160" class="cost-select" placeholder="Your name"></div><div><label for="profile-focus" class="text-xs font-semibold">Role or direction you want to explore</label><input id="profile-focus" autocomplete="off" maxlength="240" class="cost-select" placeholder="For example, enterprise sales or applied research"></div></div>
+        <div><label for="profile-linkedin" class="text-xs font-semibold">LinkedIn profile URL (optional reference)</label><input id="profile-linkedin" type="url" autocomplete="off" maxlength="500" class="cost-select" placeholder="https://www.linkedin.com/in/your-profile"><p class="text-xs text-slate-400 mt-2">A reference for your notes. This page does not fetch LinkedIn profiles.</p></div>
+        <div><label for="profile-import" class="text-xs font-semibold">Import a profile PDF or text file</label><input id="profile-import" type="file" accept=".pdf,.txt,application/pdf,text/plain" aria-describedby="profile-import-help profile-import-status" class="block w-full min-w-0 mt-2 text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-800 file:px-3 file:py-2 file:text-slate-100"><p id="profile-import-help" class="text-xs text-slate-400 mt-2">Use LinkedIn’s Save to PDF export, or a .txt file. Up to 5 MB and 25 PDF pages. Review the extracted text below; scanned PDFs need pasted text.</p><p id="profile-import-status" role="status" class="text-xs text-cyan-300 mt-2"></p></div>
+        <div><label for="profile-history" class="text-xs font-semibold">Employment history</label><textarea id="profile-history" rows="6" maxlength="20000" class="cost-select leading-relaxed" placeholder="Paste roles, employers, dates, responsibilities, and outcomes. Edit imported text here before using it."></textarea></div>
+        <div><label for="profile-highlight" class="text-xs font-semibold">One relevant accomplishment for outreach</label><textarea id="profile-highlight" rows="3" maxlength="1500" class="cost-select leading-relaxed" placeholder="Choose one concrete example from your history. This is the wording the outreach draft will use."></textarea></div>
+        <div class="flex flex-wrap gap-3 items-center"><button id="btn-profile-brief" class="px-4 py-2 rounded-lg text-xs bg-cyan-700 hover:bg-cyan-600">Use my background in the brief</button><button id="btn-clear-profile" class="px-4 py-2 rounded-lg text-xs bg-slate-800 hover:bg-slate-700">Clear background fields</button><p class="text-xs text-slate-400">Refreshing clears this session. Download your brief to keep it.</p></div>
+      </section>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-6">
           <div class="flex justify-between gap-3 items-start"><div><h2 class="text-lg font-bold">What matters in your next step?</h2><p class="text-xs text-slate-400 mt-1">Rate importance from 0 to 100. Each slider is a weight in the fit calculation. Zero excludes that criterion.</p></div><button id="btn-reset-audit" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 shrink-0">Equal weights</button></div>
@@ -246,7 +255,7 @@
     </section>
     </section>
     <section id="tab-sop" class="warroom-tab-content hidden space-y-6">
-      <div class="rounded-xl border border-cyan-800 bg-cyan-950/30 p-5" aria-live="polite"><h2 class="text-sm font-bold text-cyan-300">Current matrix result</h2><p id="brief-live-verdict" class="mt-2 text-sm"></p><p class="text-xs text-slate-400 mt-2">This result updates with the sliders and is included in every full export. Your written decision below stays editable and can differ.</p></div>
+      <div class="rounded-xl border border-cyan-800 bg-cyan-950/30 p-5" aria-live="polite"><h2 class="text-sm font-bold text-cyan-300">Current matrix result</h2><p id="brief-live-verdict" class="mt-2 text-sm"></p><p class="text-xs text-slate-400 mt-2">This result updates with the sliders and is included in every full export, alongside your current background fields. Your written decision below stays editable and can differ.</p></div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-8 glass-card rounded-2xl p-6 space-y-5">
           <div class="flex flex-wrap justify-between gap-3"><div><h2 class="text-xl font-bold">Decision brief studio</h2><p class="text-xs text-slate-400 mt-1">Editable prompts for your own evaluation. Replace bracketed placeholders with facts you can support.</p></div><div class="flex gap-2"><button id="btn-load-sop-template" class="text-xs px-3 py-2 rounded-lg bg-slate-800">Reset this section</button><button id="btn-copy-sop" class="text-xs px-3 py-2 rounded-lg bg-cyan-600">Copy section</button></div></div>
@@ -266,9 +275,9 @@
     </section>
     <section id="tab-outreach" class="warroom-tab-content hidden space-y-6">
       <div class="glass-card rounded-2xl p-6 space-y-5">
-        <div><h2 class="text-xl font-bold">Exploratory outreach draft</h2><p class="text-xs text-slate-400 mt-2">Reusable templates keep [Your Name] placeholders. Use the builder example for Seamus’s enterprise sales background; choose a company below and review before copying. This page sends nothing.</p></div>
+        <div><h2 class="text-xl font-bold">Exploratory outreach draft</h2><p class="text-xs text-slate-400 mt-2">Use your background from Step 1 to create a draft with your own name and accomplishment. Choose a company below, or keep it general. The builder’s example is optional. This page sends nothing.</p></div>
         <div class="space-y-2"><label for="select-pi-email" class="text-xs font-semibold">Conversation to explore</label><select id="select-pi-email" class="block w-full sm:w-auto max-w-full text-sm bg-slate-900 border border-slate-700 rounded-lg p-3"><option value="hiring">AI solutions hiring team</option><option value="solutions">Solutions or implementation leader</option><option value="sales">Enterprise sales leader</option><option value="product">Technical product team</option><option value="program">Program information contact</option></select></div>
-        <div class="flex flex-col sm:flex-row sm:items-end gap-3"><div class="w-full sm:flex-1 min-w-0"><label for="outreach-company" class="text-xs font-semibold">Company for the builder example (optional)</label><select id="outreach-company" class="cost-select"><option value="">No company selected</option></select><div id="outreach-custom-company" class="mt-3 hidden"><label for="outreach-company-custom" class="text-xs font-semibold">Company or program name</label><input id="outreach-company-custom" maxlength="120" class="cost-select" placeholder="Enter a company or program"></div></div><button id="btn-builder-outreach" class="w-full sm:w-auto px-3 py-3 rounded-lg text-xs bg-cyan-700 hover:bg-cyan-600">Load builder’s sales example</button></div>
+        <div class="flex flex-col sm:flex-row sm:items-end gap-3"><div class="w-full sm:flex-1 min-w-0"><label for="outreach-company" class="text-xs font-semibold">Company for the draft (optional)</label><select id="outreach-company" class="cost-select"><option value="">No company selected</option></select><div id="outreach-custom-company" class="mt-3 hidden"><label for="outreach-company-custom" class="text-xs font-semibold">Company or program name</label><input id="outreach-company-custom" maxlength="120" class="cost-select" placeholder="Enter a company or program"></div></div><div class="flex flex-col gap-2"><button id="btn-personal-outreach" class="w-full sm:w-auto px-3 py-3 rounded-lg text-xs bg-cyan-700 hover:bg-cyan-600">Draft from my background</button><button id="btn-builder-outreach" class="w-full sm:w-auto px-3 py-2 rounded-lg text-xs bg-slate-800 hover:bg-slate-700">Load builder’s sales example</button></div></div>
         <p class="text-xs text-slate-400">Subject: <span id="email-subject-line" class="text-cyan-300">Exploring applied AI opportunities</span></p><p class="text-xs text-slate-400">To: <span id="email-to-line" class="text-slate-200">[Team / Company]</span></p>
         <label for="email-body-text" class="block text-xs font-semibold">Your editable message</label><textarea id="email-body-text" rows="13" class="w-full rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm leading-relaxed"></textarea>
         <button id="btn-copy-email" class="px-4 py-2 rounded-lg text-xs bg-cyan-600 hover:bg-cyan-500">Copy outreach draft</button>
@@ -319,13 +328,13 @@
 
   </main>
   <div id="modal-schedule" role="dialog" aria-modal="true" aria-labelledby="about-title" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="glass-card max-w-lg w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5 border border-cyan-800"><div class="flex justify-between items-start gap-3"><h2 id="about-title" class="font-bold">About This Self-Study Prototype</h2><button id="btn-close-schedule-modal" aria-label="Close About" class="px-2 text-slate-400 hover:text-white">✕</button></div><p class="text-sm text-slate-300">Built while evaluating graduate programs versus industry. The builder chose industry; the evaluator ranks all six paths from your current weights. The technical demo is independent of those scores and the cost calculator.</p><p class="text-xs text-slate-400">This is a browser-only local scratchpad. Notes remain in this open page until refresh or closure. Nothing is submitted, emailed, or sent to an AI model. External libraries and fonts load over the network.</p><div class="space-y-2"><label for="modal-note-input" class="text-xs font-semibold">Private notes for this session</label><textarea id="modal-note-input" rows="4" placeholder="What should I investigate next?" class="w-full rounded-xl p-3 text-sm bg-slate-900 border border-slate-700"></textarea></div><div class="flex justify-end gap-2"><button id="btn-modal-cancel" class="px-3 py-2 text-xs rounded-lg bg-slate-800">Close</button><button id="btn-modal-send" class="px-3 py-2 text-xs rounded-lg bg-cyan-600">Keep note &amp; close</button></div></div>
+    <div class="glass-card max-w-lg w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5 border border-cyan-800"><div class="flex justify-between items-start gap-3"><h2 id="about-title" class="font-bold">About This Self-Study Prototype</h2><button id="btn-close-schedule-modal" aria-label="Close About" class="px-2 text-slate-400 hover:text-white">✕</button></div><p class="text-sm text-slate-300">Built while evaluating graduate programs versus industry. The builder chose industry; the evaluator ranks all six paths from your current weights. The technical demo is independent of those scores and the cost calculator.</p><p class="text-xs text-slate-400">This is a browser-only local scratchpad. Background fields, imported text, and notes remain in this open page until refresh or closure. Files are read locally. Nothing is submitted, emailed, or sent to an AI model. External libraries and fonts load over the network.</p><div class="space-y-2"><label for="modal-note-input" class="text-xs font-semibold">Private notes for this session</label><textarea id="modal-note-input" rows="4" placeholder="What should I investigate next?" class="w-full rounded-xl p-3 text-sm bg-slate-900 border border-slate-700"></textarea></div><div class="flex justify-end gap-2"><button id="btn-modal-cancel" class="px-3 py-2 text-xs rounded-lg bg-slate-800">Close</button><button id="btn-modal-send" class="px-3 py-2 text-xs rounded-lg bg-cyan-600">Keep note &amp; close</button></div></div>
   </div>
   <div id="modal-export" role="dialog" aria-modal="true" aria-labelledby="export-title" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
     <div class="glass-card max-w-md w-full rounded-2xl p-6 space-y-4"><div class="flex justify-between gap-3"><h2 id="export-title" class="font-bold">Export your evaluation</h2><button id="btn-close-export-modal" aria-label="Close export" class="px-2 text-slate-400">✕</button></div><p class="text-xs text-slate-400">Save the current drafts to your device. Exports retain the prototype and synthetic-model context.</p><button id="btn-dl-sop-md" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Current decision brief (.md)</button><button id="btn-dl-dossier-summary" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Current evaluation summary (.txt)</button><button id="btn-print-dossier" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Print Technical Demo (Separate) / save PDF</button></div>
   </div>
   <div id="modal-guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="glass-card max-w-xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5"><div class="flex justify-between gap-3"><h2 id="guide-title" class="font-bold">Use the evaluator for your own decision</h2><button id="btn-close-guide-modal" aria-label="Close guide" class="px-2 text-slate-400">✕</button></div><ol class="list-decimal pl-5 space-y-3 text-sm text-slate-300"><li>Start with equal weights, compare the Industry and PhD presets, then set your own priorities.</li><li>Use the industry rationale as an example conclusion. Replace placeholders in the brief and outreach draft with your own evidence and reasoning.</li><li>Use Technical Demo (Separate) to explore the model controls and assumptions.</li><li>Download your current notes before refreshing. Drafts and scratchpad notes stay only in this open page.</li></ol><button id="btn-guide-got-it" class="px-4 py-2 rounded-lg text-xs bg-cyan-600">Start evaluating</button></div>
+    <div class="glass-card max-w-xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5"><div class="flex justify-between gap-3"><h2 id="guide-title" class="font-bold">Use the evaluator for your own decision</h2><button id="btn-close-guide-modal" aria-label="Close guide" class="px-2 text-slate-400">✕</button></div><ol class="list-decimal pl-5 space-y-3 text-sm text-slate-300"><li>Add your background by pasting text or importing a profile PDF. Then compare equal weights, Industry, and PhD presets before setting your priorities.</li><li>Use the industry rationale as an example conclusion. Replace placeholders in the brief and outreach draft with your own evidence and reasoning.</li><li>Use Technical Demo (Separate) to explore the model controls and assumptions.</li><li>Download your current notes before refreshing. Drafts and scratchpad notes stay only in this open page.</li></ol><button id="btn-guide-got-it" class="px-4 py-2 rounded-lg text-xs bg-cyan-600">Start evaluating</button></div>
   </div>
   <footer class="border-t border-slate-800 py-6 px-4 text-center text-xs text-slate-400"><p>SYNAPSE AI · AI Grad Program vs. Industry Path Evaluator</p><p class="mt-2">A self-study prototype built by Seamus Kelleher while exploring graduate programs. Current direction: enterprise sales at a leading AI solutions vendor.</p></footer>
   <script>
@@ -336,6 +345,87 @@
     const builderBackground = 'enterprise SaaS sales and business development, including Business Development Director at Skyline Communications, Director of Sales at Bitcentral, Enterprise Account Executive at Vimeo, and Global Account Executive at Bitmovin';
     const prototypeContext = `Self-study prototype built by Seamus Kelleher while evaluating graduate programs versus industry. Builder background: ${builderBackground}. Skyline’s DataMiner and operational-automation context is the builder’s strongest connection to enterprise AI. Through Pronounced GIF, his independent app studio, he directed AI coding agents to build and ship six iOS apps across seven languages. Personal decision: pursue enterprise sales at a leading AI solutions vendor, building on that experience and closing complex enterprise deals while continuing technical self-study. This personal decision is separate from the live weighted ranking.`;
     const modelContext = 'Illustrative Conceptual Model (Synthetic Trade-offs). All simulator values come from invented browser formulas. No model inference, dataset evaluation, hardware measurement, or live lab benchmarking occurs.';
+
+    const profileFields = ['name', 'focus', 'linkedin', 'history', 'highlight'];
+    let pdfModulePromise;
+
+    function getProfile() {
+      return Object.fromEntries(profileFields.map(key => [key, byId('profile-' + key).value.trim()]));
+    }
+
+    function profileForExport() {
+      const profile = getProfile();
+      return '## Your background\n\nName: ' + (profile.name || '[not entered]') +
+        '\nRole or direction: ' + (profile.focus || '[not entered]') +
+        '\nLinkedIn reference: ' + (profile.linkedin || '[not entered]') +
+        '\n\nEmployment history (entered or imported locally):\n' + (profile.history || '[not entered]') +
+        '\n\nSelected accomplishment for outreach:\n' + (profile.highlight || '[not entered]');
+    }
+
+    function extractEmploymentSection(text) {
+      const cleaned = text.replace(/\u00a0/g, ' ').replace(/^\s*Page\s+\d+\s+of\s+\d+\s*$/gmi, '').replace(/\n{3,}/g, '\n\n').trim();
+      const heading = /(?:^|\n)[ \t]*(?:Experience|Employment History|Work Experience|Professional Experience)[ \t]*(?:\n|$)/i.exec(cleaned);
+      if (!heading) return { text: cleaned, sectionFound: false };
+      const remainder = cleaned.slice(heading.index + heading[0].length);
+      const end = /(?:^|\n)[ \t]*(?:Education|Licenses & Certifications|Skills|Languages|Recommendations)[ \t]*(?:\n|$)/i.exec(remainder);
+      return { text: (end ? remainder.slice(0, end.index) : remainder).trim(), sectionFound: true };
+    }
+
+    async function readProfilePdf(file) {
+      if (location.protocol === 'file:') throw new Error('Use the hosted site for PDF import, or paste your history when opening a local HTML file.');
+      pdfModulePromise ||= import(new URL('./assets/vendor/pdfjs/pdf.min.mjs', document.baseURI).href);
+      const pdfjs = await pdfModulePromise;
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL('./assets/vendor/pdfjs/pdf.worker.min.mjs', document.baseURI).href;
+      const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, enableXfa: false });
+      try {
+        const pdf = await task.promise;
+        if (pdf.numPages > 25) throw new Error('Please use a PDF of 25 pages or fewer, or paste the relevant employment history.');
+        const pages = [];
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const content = await page.getTextContent();
+          pages.push(content.items.filter(item => typeof item.str === 'string').map(item => item.str + (item.hasEOL ? '\n' : ' ')).join(''));
+          page.cleanup();
+        }
+        return pages.join('\n');
+      } finally {
+        await task.destroy();
+      }
+    }
+
+    function initProfileImport() {
+      const input = byId('profile-import');
+      const history = byId('profile-history');
+      const status = byId('profile-import-status');
+      input.addEventListener('change', async () => {
+        const file = input.files[0];
+        if (!file) return;
+        if (history.value.trim() && !window.confirm('Replace the employment-history field with imported text? Other fields and saved drafts will stay as they are.')) { input.value = ''; return; }
+        input.disabled = true; history.readOnly = true; byId('btn-clear-profile').disabled = true;
+        status.textContent = 'Reading this file locally…';
+        try {
+          if (file.size > 5 * 1024 * 1024) throw new Error('Please use a file smaller than 5 MB, or paste the relevant text.');
+          const extension = file.name.split('.').pop().toLowerCase();
+          if (!['pdf', 'txt'].includes(extension)) throw new Error('Choose a profile PDF or a .txt file.');
+          const text = extension === 'pdf' ? await readProfilePdf(file) : await file.text();
+          const result = extractEmploymentSection(text);
+          if (!result.text.trim()) throw new Error('No readable text was found. Paste your history, or use a text-based PDF export.');
+          if (result.text.length > 20000) throw new Error('This contains more than 20,000 characters. Paste the relevant roles instead.');
+          history.value = result.text;
+          history.dispatchEvent(new Event('input', { bubbles: true }));
+          status.textContent = result.sectionFound ? 'Employment section imported locally. Review it, then add your name and one accomplishment for outreach.' : 'Text imported locally. Review it and keep the employment details you want to use.';
+        } catch (error) {
+          status.textContent = error.name === 'PasswordException' ? 'This PDF needs a password. Export an unlocked copy or paste the text instead.' : error.message || 'Could not read this file. Paste your history instead.';
+        } finally {
+          input.disabled = false; history.readOnly = false; byId('btn-clear-profile').disabled = false; input.value = '';
+        }
+      });
+      byId('btn-clear-profile').addEventListener('click', () => {
+        profileFields.forEach(key => { byId('profile-' + key).value = ''; });
+        input.value = '';
+        status.textContent = 'Background fields cleared. Existing drafts are unchanged.';
+      });
+    }
 
     const employerOptions = [
       { name: 'Adobe', careers: 'https://careers.adobe.com/' },
@@ -733,6 +823,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       initEmployerOptions();
+      initProfileImport();
       updateIcons();
       initRadarChart();
       initParetoChart();
@@ -845,6 +936,18 @@
         showToast('Starting prompts restored for this section.');
       });
       byId('btn-copy-sop').addEventListener('click', () => copyText(editor.value, 'Current decision-brief section copied.'));
+      byId('btn-profile-brief').addEventListener('click', () => {
+        const profile = getProfile();
+        if (!profile.history) { showToast('Paste or import your employment history first.'); byId('profile-history').focus(); return; }
+        saveCurrentSection();
+        if (decisionDrafts.provenance !== sopTemplates.provenance && !window.confirm('Replace the Work experience & evidence section with your current background? Other brief sections will stay as they are.')) return;
+        decisionDrafts.provenance = `Name: ${profile.name || '[Your Name]'}\n\nRole or direction: ${profile.focus || '[your direction]'}\n\nEmployment history:\n${profile.history}\n\nSelected accomplishment:\n${profile.highlight || '[choose an example from your history]'}${profile.linkedin ? '\n\nLinkedIn reference: ' + profile.linkedin : ''}\n\nHow this experience supports my next step: [your reasoning].`;
+        if (activeSopSec === 'provenance') editor.value = decisionDrafts.provenance;
+        document.querySelector('[data-tab="tab-sop"]').click();
+        document.querySelector('[data-sec="provenance"]').click();
+        showToast('Your background is in the brief. Review and add your reasoning.');
+      });
+
 
       const recipientTypes = { hiring: 'Hiring team', solutions: 'Solutions or implementation leader', sales: 'Enterprise sales leader', product: 'Technical product team', program: 'Program information contact' };
       const outreachDrafts = {};
@@ -872,6 +975,26 @@
         outreachDrafts[activeRecipient] = currentOutreach();
         activeRecipient = event.target.value;
         showOutreach();
+      });
+      byId('btn-personal-outreach').addEventListener('click', () => {
+        const profile = getProfile();
+        const missing = !profile.name ? 'name' : !profile.history ? 'history' : !profile.highlight ? 'highlight' : null;
+        if (missing) {
+          document.querySelector('[data-tab="tab-readiness"]').click();
+          byId('profile-' + missing).focus();
+          showToast(missing === 'highlight' ? 'Choose one accomplishment from your history for the outreach draft.' : 'Add your name and employment history in Your background.');
+          return;
+        }
+        if (outreachDrafts[activeRecipient] && !window.confirm('Replace this saved outreach draft with a draft from your background?')) return;
+        const company = (byId('outreach-company').value === 'custom' ? byId('outreach-company-custom').value : byId('outreach-company').value).trim();
+        const program = activeRecipient === 'program';
+        const focus = profile.focus || 'my next career step';
+        const body = program
+          ? `Hello,\n\nI’m ${profile.name}, and I’m comparing graduate study with an industry path as I explore ${focus}.\n\nOne example from my experience:\n${profile.highlight}\n\nCould you share how ${company || 'your program'} connects its curriculum and outcomes to this direction, including the time commitment and total cost?\n\nThank you,\n${profile.name}`
+          : `Hello ${company ? company + ' team' : 'there'},\n\nI’m ${profile.name}, and I’m exploring ${focus}${company ? ' at ' + company : ''}.\n\nOne example from my experience:\n${profile.highlight}\n\nCould we discuss where that experience could be useful to your team and what you would want me to demonstrate?\n\nThank you,\n${profile.name}`;
+        outreachDrafts[activeRecipient] = { to: company || recipientTypes[activeRecipient], subject: program ? 'Questions about graduate study and career fit' : 'Exploring ' + focus + (company ? ' at ' + company : ''), body };
+        showOutreach();
+        showToast('Draft created from your name and selected accomplishment. Review before copying.');
       });
       byId('btn-builder-outreach').addEventListener('click', () => {
         if (outreachDrafts[activeRecipient] && !window.confirm('Replace this saved draft with the builder’s sales example?')) return;
@@ -971,7 +1094,7 @@
         const sources = [...document.querySelectorAll('#cost-calculator a[href]')].map(link => '- ' + link.textContent.replace(' ↗', '') + ': ' + link.getAttribute('href')).join('\n');
         const snapshot = '## Live weighted evaluation\n\n' + rankingSummary(ranked) + (ranked[0].total ? ' · ' + ranked[0].fit.toFixed(1) + ' / 100' : '') + '\n\nFormula: sum(weight × path score) / sum(weights). Hand-authored assumptions; no forced winner. Exact ties use matrix display order.\n\n' + rankingText + '\n\nMatrix (velocity / leverage / applied AI / frontier access / research depth):\n' + matrixText + '\n\n## Tuition and foregone compensation scenario\n\n' + costText + '\n\nSources:\n' + sources;
         const sections = Object.entries(sectionTitles).map(([key, title]) => '## ' + title + '\n\n' + decisionDrafts[key]).join('\n\n');
-        return '# AI Grad Program vs. Industry Path Evaluator\n\n' + prototypeContext + '\n\n## Context\n\n' + modelContext + '\n\n## Current reflection\n\nPath selected for manual review (independent of rank): ' + schoolTargetData[activeSchoolKey].name + '\nValue proposition focus: ' + (selectedValueFocus || '[not selected]') + '\n\n' + priorities + '\n\n' + snapshot + '\n\n' + sections + '\n\n## Local scratchpad\n\n' + (byId('modal-note-input').value || '[No note entered]') + '\n';
+        return '# AI Grad Program vs. Industry Path Evaluator\n\n' + prototypeContext + '\n\n## Context\n\n' + modelContext + '\n\n' + profileForExport() + '\n\n## Current reflection\n\nPath selected for manual review (independent of rank): ' + schoolTargetData[activeSchoolKey].name + '\nValue proposition focus: ' + (selectedValueFocus || '[not selected]') + '\n\n' + priorities + '\n\n' + snapshot + '\n\n' + sections + '\n\n## Local scratchpad\n\n' + (byId('modal-note-input').value || '[No note entered]') + '\n';
       }
       function exportBrief() { downloadText(buildDecisionBrief(), 'AI_Path_Decision_Brief.md', 'text/markdown'); }
       byId('btn-export-sop-markdown').addEventListener('click', exportBrief);
