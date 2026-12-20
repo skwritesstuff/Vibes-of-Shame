@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SYNAPSE AI | Elite Admissions Engine & Faculty Dossier (MIT · Stanford · Top AI Labs)</title>
+  <title>SYNAPSE AI | AI Grad Program vs. Industry Path Evaluator</title>
+  <meta name="description" content="A self-study prototype evaluating AI graduate programs versus industry. The verdict: pursue employment at a leading AI solutions vendor, with a clearly synthetic learning sandbox.">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <!-- Chart.js CDN -->
@@ -44,6 +45,16 @@
     }
   </script>
   <style>
+    .hidden { display: none !important; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px; }
+    textarea { overflow-wrap: anywhere; }
+    .grid > * { min-width: 0; }
+    #conceptual-model { scroll-margin-top: 12rem; }
+    @media print {
+      header, footer, button, #toast-container { display: none !important; }
+      .glass-card { break-inside: avoid; }
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
     /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
@@ -76,2134 +87,601 @@
     }
   </style>
 </head>
-<body class="bg-[#06080F] text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
-
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Global Header -->
-  <header class="sticky top-0 z-40 bg-[#06080F]/90 backdrop-blur-md border-b border-slate-800/80 px-4 lg:px-8 py-3.5 transition-all">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      
-      <!-- Logo & Branding -->
-      <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-indigo-500 to-fuchsia-500 p-0.5 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-          <div class="w-full h-full bg-[#090D16] rounded-[10px] flex items-center justify-center">
-            <i data-lucide="sparkles" class="w-5 h-5 text-cyan-400"></i>
-          </div>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-cyan-400 bg-clip-text text-transparent">SYNAPSE AI</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold tracking-wide uppercase bg-cyan-950/80 text-cyan-300 border border-cyan-800/60">Elite Admissions Platform</span>
-          </div>
-          <p class="text-xs text-slate-400">Targeting: MIT CSAIL · Stanford HAI · CMU SCS · Berkeley BAIR</p>
-        </div>
+<body class="bg-[#06080F] text-slate-100 font-sans min-h-screen flex flex-col antialiased selection:bg-cyan-500/30">
+  <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none max-w-[90vw]"></div>
+  <header class="sticky top-0 z-40 bg-[#06080F]/95 backdrop-blur-md border-b border-slate-800 px-4 lg:px-8 py-4">
+    <div class="max-w-7xl mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-3"><span class="font-extrabold text-lg tracking-tight text-cyan-300">SYNAPSE AI</span><span class="text-[10px] uppercase tracking-widest border border-cyan-800 rounded-full px-2 py-1 text-cyan-300">Self-study prototype</span></div>
+        <p class="text-xs text-slate-400 mt-1">AI Grad Program vs. Industry Path Evaluator</p>
       </div>
-
-      <!-- Mode Switcher & Global Controls -->
-      <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
-        <!-- Dual Mode Navigation -->
-        <div class="bg-slate-900/90 p-1 rounded-xl border border-slate-800 flex items-center shadow-inner">
-          <button id="btn-mode-warroom" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/20">
-            <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
-            <span>Strategy War Room</span>
-          </button>
-          <button id="btn-mode-dossier" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition-all">
-            <i data-lucide="award" class="w-3.5 h-3.5"></i>
-            <span>Faculty Dossier & Pitch</span>
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
-            </span>
-          </button>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="bg-slate-900 p-1 rounded-xl border border-slate-800 flex flex-wrap gap-1" aria-label="Views">
+          <button id="btn-mode-warroom" aria-pressed="true" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white">Program Evaluator</button>
+          <button id="btn-mode-dossier" aria-pressed="false" class="flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white">Sandbox &amp; Verdict</button>
         </div>
-
-        <!-- Quick Action Buttons -->
-        <button id="btn-open-export" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all">
-          <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-400"></i>
-          <span>Export Dossier</span>
-        </button>
-
-        <button id="btn-open-guide" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800/70 hover:bg-slate-700 text-slate-300 border border-slate-700/80 transition-all" title="AdCom Strategy Playbook">
-          <i data-lucide="help-circle" class="w-3.5 h-3.5 text-indigo-400"></i>
-          <span class="hidden sm:inline">Admissions Guide</span>
-        </button>
+        <button id="btn-open-export" class="px-3 py-2 rounded-lg text-xs bg-slate-800 hover:bg-slate-700">Export notes</button>
+        <button id="btn-open-guide" class="px-3 py-2 rounded-lg text-xs bg-slate-800 hover:bg-slate-700">How to use</button>
       </div>
-
     </div>
   </header>
-
-  <!-- ========================================== -->
-  <!-- VIEW 1: STRATEGY WAR ROOM (Candidate Mode) -->
-  <!-- ========================================== -->
+  <noscript><p class="max-w-7xl mx-auto p-6 text-amber-200">The evaluation context is readable below. Enable JavaScript to switch views, edit drafts, and use the illustrative sandbox.</p></noscript>
   <main id="view-warroom" class="flex-1 max-w-7xl mx-auto w-full px-4 lg:px-8 py-6 space-y-8">
-    
-    <!-- Hero / Strategy Alert Banner -->
-    <div class="relative overflow-hidden rounded-2xl border border-cyan-500/30 bg-gradient-to-r from-slate-900/90 via-[#0B1528] to-slate-900/90 p-6 shadow-2xl">
-      <div class="absolute -right-20 -top-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -left-20 -bottom-20 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      
-      <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-medium bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
-            <i data-lucide="target" class="w-3.5 h-3.5"></i>
-            <span>High-Conviction Admissions Hypothesis</span>
-          </div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            How to Win Admission to <span class="bg-gradient-to-r from-cyan-400 to-indigo-400 bg-clip-text text-transparent">MIT CSAIL & Stanford SAIL</span>
-          </h1>
-          <p class="text-sm text-slate-300 leading-relaxed">
-            Elite AI committees reject 96%+ of candidates because their applications look identical: generic CS degrees and toy benchmarks. Your path to admission is the <strong class="text-cyan-300 font-semibold">"Systems Infrastructure Wedge"</strong>: bridging high-throughput distributed video workflows and streaming systems with real-time multimodal foundation world models.
-          </p>
-        </div>
-
-        <div class="flex flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
-          <button id="btn-quick-toggle-dossier" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-xs text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-lg shadow-cyan-500/25 transition-all">
-            <i data-lucide="eye" class="w-4 h-4"></i>
-            <span>Preview Public Dossier</span>
-          </button>
-          <button id="btn-quick-run-sim" class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs text-slate-200 bg-slate-800/90 hover:bg-slate-700/90 border border-slate-700 transition-all">
-            <i data-lucide="cpu" class="w-4 h-4 text-cyan-400"></i>
-            <span>Launch Research Lab</span>
-          </button>
-        </div>
+    <section class="relative overflow-hidden rounded-2xl border border-cyan-500/30 bg-gradient-to-r from-slate-900 via-[#0B1528] to-slate-900 p-6 sm:p-8">
+      <p class="text-xs font-semibold uppercase tracking-widest text-cyan-300">Program Evaluator · Self-study prototype</p>
+      <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mt-3 max-w-4xl">AI Grad Program vs. Industry Path Evaluator</h1>
+      <p class="text-sm text-slate-300 leading-relaxed mt-4 max-w-4xl">Built while evaluating graduate programs versus industry. This self-study prototype makes the decision criteria visible and gives you a framework for your own comparison.</p>
+      <div class="mt-5 p-4 rounded-xl bg-cyan-950/40 border border-cyan-800/60">
+        <p class="text-sm leading-relaxed text-slate-200"><strong class="text-cyan-300">My conclusion: do not pursue a graduate program; pursue employment at a leading AI solutions vendor.</strong> Industry wins for this evaluation on velocity, compounding enterprise/systems leverage, and frontier access.</p>
+        <p class="text-xs text-slate-400 mt-2">These are priorities to validate against specific opportunities, not guarantees about every vendor or a universal verdict on graduate education.</p>
       </div>
-    </div>
-
-    <!-- War Room Sub-Navigation Tabs -->
-    <div class="border-b border-slate-800">
-      <nav class="flex space-x-2 sm:space-x-6 overflow-x-auto pb-3 text-sm font-medium" id="warroom-tabs-nav">
-        <button data-tab="tab-readiness" class="warroom-tab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-cyan-400 bg-cyan-950/40 border border-cyan-800/50 whitespace-nowrap">
-          <i data-lucide="radar" class="w-4 h-4"></i>
-          <span>1. Profile & Readiness Audit</span>
-        </button>
-        <button data-tab="tab-schools" class="warroom-tab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-all whitespace-nowrap">
-          <i data-lucide="compass" class="w-4 h-4"></i>
-          <span>2. Target Institutions & PIs</span>
-        </button>
-        <button data-tab="tab-narrative" class="warroom-tab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-all whitespace-nowrap">
-          <i data-lucide="zap" class="w-4 h-4"></i>
-          <span>3. "Unfair Advantage" Positioning</span>
-        </button>
-        <button data-tab="tab-sop" class="warroom-tab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-all whitespace-nowrap">
-          <i data-lucide="file-text" class="w-4 h-4"></i>
-          <span>4. SOP & Proposal Studio</span>
-        </button>
-        <button data-tab="tab-outreach" class="warroom-tab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-all whitespace-nowrap">
-          <i data-lucide="mail" class="w-4 h-4"></i>
-          <span>5. Faculty Cold-Email Architect</span>
-        </button>
-        <button data-tab="tab-roadmap" class="warroom-tab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-all whitespace-nowrap">
-          <i data-lucide="calendar" class="w-4 h-4"></i>
-          <span>6. Master Admissions Roadmap</span>
-        </button>
-      </nav>
-    </div>
-
-    <!-- TAB 1: READINESS RADAR & AUDIT -->
+      <div class="flex flex-wrap gap-3 mt-5">
+        <button id="btn-quick-toggle-dossier" class="px-5 py-2.5 rounded-xl font-semibold text-xs bg-cyan-600 hover:bg-cyan-500">Read the verdict</button>
+        <button id="btn-quick-run-sim" class="px-5 py-2.5 rounded-xl font-semibold text-xs bg-slate-800 border border-slate-700 hover:bg-slate-700">Explore the conceptual model</button>
+      </div>
+    </section>
+    <nav id="warroom-tabs-nav" aria-label="Evaluator sections" class="flex gap-2 overflow-x-auto pb-3 border-b border-slate-800 text-xs">
+<button data-tab="tab-readiness" class="warroom-tab-btn px-3 py-2 rounded-lg whitespace-nowrap text-cyan-300 bg-cyan-950/40 border border-cyan-800">1. Decision priorities</button>
+<button data-tab="tab-schools" class="warroom-tab-btn px-3 py-2 rounded-lg whitespace-nowrap text-slate-400 hover:text-white bg-slate-900">2. Compare paths</button>
+<button data-tab="tab-narrative" class="warroom-tab-btn px-3 py-2 rounded-lg whitespace-nowrap text-slate-400 hover:text-white bg-slate-900">3. Industry rationale</button>
+<button data-tab="tab-sop" class="warroom-tab-btn px-3 py-2 rounded-lg whitespace-nowrap text-slate-400 hover:text-white bg-slate-900">4. Decision brief</button>
+<button data-tab="tab-outreach" class="warroom-tab-btn px-3 py-2 rounded-lg whitespace-nowrap text-slate-400 hover:text-white bg-slate-900">5. Outreach draft</button>
+<button data-tab="tab-roadmap" class="warroom-tab-btn px-3 py-2 rounded-lg whitespace-nowrap text-slate-400 hover:text-white bg-slate-900">6. Next steps</button>
+    </nav>
     <section id="tab-readiness" class="warroom-tab-content space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Left: Interactive Sliders & Pillars (7 cols) -->
-        <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-6 border border-slate-800">
-          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-            <div>
-              <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                <i data-lucide="sliders-horizontal" class="w-5 h-5 text-cyan-400"></i>
-                Candidate Readiness Evaluation
-              </h2>
-              <p class="text-xs text-slate-400">Tune your current strengths to see real-time AdCom competitiveness index.</p>
-            </div>
-            <button id="btn-reset-audit" class="px-2.5 py-1 rounded-md text-xs font-medium text-slate-400 hover:text-cyan-300 bg-slate-800/60 hover:bg-slate-800 transition-all flex items-center gap-1">
-              <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
-              <span>Preset: High-Wedge</span>
-            </button>
-          </div>
-
-          <!-- 5 Pillars -->
-          <div class="space-y-5">
-            <!-- Pillar 1 -->
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs font-semibold">
-                <span class="text-slate-200 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-                  1. Research Contribution & Novel Thesis
-                </span>
-                <span id="score-thesis-val" class="font-mono text-cyan-400">88 / 100</span>
-              </div>
-              <p class="text-[11px] text-slate-400">Clear, high-stakes question on latency-constrained multimodal world models.</p>
-              <input id="slider-thesis" type="range" min="40" max="100" value="88" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400">
-            </div>
-
-            <!-- Pillar 2 -->
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs font-semibold">
-                <span class="text-slate-200 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-                  2. Systems & Distributed Infrastructure Moat
-                </span>
-                <span id="score-systems-val" class="font-mono text-indigo-400">96 / 100</span>
-              </div>
-              <p class="text-[11px] text-slate-400">Enterprise media pipelines, distributed video ingestion, high-throughput streaming architectures.</p>
-              <input id="slider-systems" type="range" min="40" max="100" value="96" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-400">
-            </div>
-
-            <!-- Pillar 3 -->
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs font-semibold">
-                <span class="text-slate-200 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-blue-400"></span>
-                  3. Applied Multimodal & Neural Video Depth
-                </span>
-                <span id="score-multimodal-val" class="font-mono text-blue-400">84 / 100</span>
-              </div>
-              <p class="text-[11px] text-slate-400">Token pruning, neural codecs, subquadratic attention, KV-cache scaling limits.</p>
-              <input id="slider-multimodal" type="range" min="40" max="100" value="84" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-400">
-            </div>
-
-            <!-- Pillar 4 -->
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs font-semibold">
-                <span class="text-slate-200 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-fuchsia-400"></span>
-                  4. Faculty Alignment & PI Synergy
-                </span>
-                <span id="score-faculty-val" class="font-mono text-fuchsia-400">92 / 100</span>
-              </div>
-              <p class="text-[11px] text-slate-400">Direct paper citations, concrete 12-month experiment proposal for Torralba / Liang / Isola.</p>
-              <input id="slider-faculty" type="range" min="40" max="100" value="92" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-fuchsia-400">
-            </div>
-
-            <!-- Pillar 5 -->
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs font-semibold">
-                <span class="text-slate-200 flex items-center gap-1.5">
-                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                  5. Thought Leadership & High-Stakes Narrative
-                </span>
-                <span id="score-leadership-val" class="font-mono text-amber-400">94 / 100</span>
-              </div>
-              <p class="text-[11px] text-slate-400">Executive communication, commercial AI translation, published whitepapers, interactive artifact.</p>
-              <input id="slider-leadership" type="range" min="40" max="100" value="94" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-400">
-            </div>
-          </div>
-
-          <!-- Strategic Takeaway Box -->
-          <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
-            <div class="flex items-center gap-2 text-xs font-bold text-cyan-400">
-              <i data-lucide="lightbulb" class="w-4 h-4"></i>
-              <span>The AdCom Differentiator Strategy</span>
-            </div>
-            <p id="audit-feedback-text" class="text-xs text-slate-300 leading-relaxed">
-              Your profile achieves an exceptional competitive moat in <strong>Systems & Distributed Infrastructure (96)</strong>. Standard PhD applicants have strong mathematical theory but zero conception of distributed video transport at scale. Positioning yourself as the systems expert who can scale video foundation models gives Stanford and MIT PIs an urgent reason to recruit you.
-            </p>
+        <div class="lg:col-span-7 glass-card rounded-2xl p-6 space-y-6">
+          <div class="flex justify-between gap-3 items-start"><div><h2 class="text-lg font-bold">What matters in your next step?</h2><p class="text-xs text-slate-400 mt-1">Rate importance from 0 to 100. These are subjective priorities, not ability or admission scores.</p></div><button id="btn-reset-audit" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 shrink-0">Reset to 50</button></div>
+<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-thesis">1. Learning velocity</label><output id="score-thesis-val" for="slider-thesis" class="font-mono text-cyan-300">50 / 100</output></div><p class="text-xs text-slate-400">How much do you value short feedback loops and applying what you learn?</p><input id="slider-thesis" type="range" min="0" max="100" value="50" class="w-full accent-cyan-400"></div>
+<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-systems">2. Enterprise/systems leverage</label><output id="score-systems-val" for="slider-systems" class="font-mono text-cyan-300">50 / 100</output></div><p class="text-xs text-slate-400">How much should your next step build on experience you can demonstrate?</p><input id="slider-systems" type="range" min="0" max="100" value="50" class="w-full accent-cyan-400"></div>
+<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-multimodal">3. Applied AI depth</label><output id="score-multimodal-val" for="slider-multimodal" class="font-mono text-cyan-300">50 / 100</output></div><p class="text-xs text-slate-400">How much hands-on implementation and evaluation do you want?</p><input id="slider-multimodal" type="range" min="0" max="100" value="50" class="w-full accent-cyan-400"></div>
+<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-faculty">4. Frontier access</label><output id="score-faculty-val" for="slider-faculty" class="font-mono text-cyan-300">50 / 100</output></div><p class="text-xs text-slate-400">How important is proximity to evolving tools, technical teams, and real use cases?</p><input id="slider-faculty" type="range" min="0" max="100" value="50" class="w-full accent-cyan-400"></div>
+<div class="space-y-2"><div class="flex justify-between text-xs font-semibold gap-3"><label for="slider-leadership">5. Research depth</label><output id="score-leadership-val" for="slider-leadership" class="font-mono text-cyan-300">50 / 100</output></div><p class="text-xs text-slate-400">How much do you want sustained, open-ended academic investigation?</p><input id="slider-leadership" type="range" min="0" max="100" value="50" class="w-full accent-cyan-400"></div>
+          <p id="audit-feedback-text" class="text-xs text-slate-300 p-4 rounded-xl bg-slate-900 border border-slate-800">Use your priorities to ask better questions about each path. A slider cannot establish which program or employer is right for you.</p>
+        </div>
+        <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-5">
+          <div class="flex justify-between gap-3"><h3 class="font-bold">Your priority map</h3><span id="adcom-tier-badge" class="text-xs text-cyan-300">Self-rated priorities</span></div>
+          <div class="relative h-64"><canvas id="chart-radar-audit" role="img" aria-label="Radar chart of your five self-rated priorities"></canvas></div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl p-4 bg-slate-900 border border-slate-800"><p class="text-xs text-slate-400">Average priority</p><div id="stat-composite-score" class="font-mono text-2xl text-cyan-300 mt-1">50.0</div><p class="text-[11px] text-slate-400 mt-1">Descriptive only; no ranking</p></div>
+            <div class="rounded-xl p-4 bg-slate-900 border border-slate-800"><p class="text-xs text-slate-400">Path under review</p><div id="stat-pi-match" class="font-semibold text-sm text-indigo-300 mt-2">AI solutions vendor</div><p class="text-[11px] text-slate-400 mt-1">Change in Compare paths</p></div>
           </div>
         </div>
-
-        <!-- Right: Radar Chart & Metrics (5 cols) -->
-        <div class="lg:col-span-5 glass-card rounded-2xl p-6 space-y-6 border border-slate-800 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 class="text-base font-bold text-white flex items-center gap-2">
-                <i data-lucide="activity" class="w-4 h-4 text-indigo-400"></i>
-                Admissibility Radar
-              </h3>
-              <span id="adcom-tier-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
-                Top 0.8% Tier
-              </span>
-            </div>
-
-            <!-- Radar Canvas -->
-            <div class="relative h-64 mt-4 flex items-center justify-center">
-              <canvas id="chart-radar-audit"></canvas>
-            </div>
-          </div>
-
-          <!-- Aggregate Scoring Cards -->
-          <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-800">
-            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400 font-medium">Composite Score</div>
-              <div id="stat-composite-score" class="text-2xl font-black font-mono text-cyan-400 mt-0.5">90.8</div>
-              <div class="text-[10px] text-emerald-400 font-medium mt-0.5">High AdCom Conviction</div>
-            </div>
-            <div class="bg-slate-900/80 p-3.5 rounded-xl border border-slate-800 text-center">
-              <div class="text-[11px] text-slate-400 font-medium">Target PI Match</div>
-              <div id="stat-pi-match" class="text-2xl font-black font-mono text-indigo-400 mt-0.5">94%</div>
-              <div class="text-[10px] text-indigo-300 font-medium mt-0.5">Torralba · Liang · Isola</div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </section>
-
-    <!-- TAB 2: TARGET INSTITUTIONS & PIS -->
     <section id="tab-schools" class="warroom-tab-content hidden space-y-6">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-2 border-b border-slate-800">
-        <div>
-          <h2 class="text-lg font-bold text-white flex items-center gap-2">
-            <i data-lucide="compass" class="w-5 h-5 text-cyan-400"></i>
-            Elite AI Institutions & Faculty Alignment Matrix
-          </h2>
-          <p class="text-xs text-slate-400">Select a target institution to dynamically align your application thesis and cold-outreach templates.</p>
-        </div>
-        
-        <!-- Filter Pills -->
-        <div class="flex items-center gap-2">
-          <span class="text-xs text-slate-400">Filter:</span>
-          <button data-filter="all" class="school-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-cyan-950 text-cyan-300 border border-cyan-800">All</button>
-          <button data-filter="usa" class="school-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white bg-slate-900 border border-slate-800">US Tier-1</button>
-          <button data-filter="intl" class="school-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white bg-slate-900 border border-slate-800">Global Pioneers</button>
-        </div>
-      </div>
-
-      <!-- Schools Grid -->
+      <div><h2 class="text-xl font-bold">Compare paths, then verify the details</h2><p class="text-sm text-slate-400 mt-2">General questions to investigate, not live program listings or hiring requirements. Paths can overlap; selecting one updates the path under review.</p></div>
+      <div class="flex gap-2 flex-wrap"><button data-filter="all" class="school-filter-btn px-3 py-1.5 rounded-lg text-xs bg-cyan-950 text-cyan-300 border border-cyan-800">All</button><button data-filter="usa" class="school-filter-btn px-3 py-1.5 rounded-lg text-xs bg-slate-900 text-slate-400 border border-slate-800">Formal study</button><button data-filter="intl" class="school-filter-btn px-3 py-1.5 rounded-lg text-xs bg-slate-900 text-slate-400 border border-slate-800">Industry &amp; independent</button></div>
       <div id="schools-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- MIT Card -->
-        <div class="school-card glass-card rounded-2xl p-5 border border-cyan-500/40 relative overflow-hidden transition-all hover:scale-[1.01] cursor-pointer" data-school-id="mit" data-geo="usa">
-          <div class="absolute top-3 right-3">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">PRIMARY TARGET</span>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-red-950/60 border border-red-800/60 flex items-center justify-center font-bold text-red-300 font-mono text-sm">MIT</div>
-            <div>
-              <h3 class="font-bold text-white text-base">MIT CSAIL & EECS</h3>
-              <p class="text-xs text-slate-400">Cambridge, MA · Est. Acceptance: ~4.8%</p>
-            </div>
-          </div>
-          
-          <div class="mt-4 space-y-2.5 text-xs">
-            <div class="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
-              <span class="text-slate-400 font-medium">Target Labs & PIs:</span>
-              <p class="text-slate-200 font-semibold mt-0.5">Antonio Torralba (Visual Learning), Phillip Isola (Multimodal Rep.), Daniela Rus (Liquid AI)</p>
-            </div>
-            <div>
-              <span class="text-slate-400 font-medium">Winning Research Angle:</span>
-              <p class="text-cyan-300 font-medium mt-0.5">"Continuous-Time Video Tokenization: Merging Broadcast Transport Streams with Liquid Neural Networks for Sub-Millisecond Perception."</p>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-[11px] font-mono text-slate-400">Match Affinity: <strong class="text-cyan-400">98%</strong></span>
-            <button class="select-school-btn text-xs font-semibold text-cyan-400 hover:text-cyan-300 flex items-center gap-1" data-school="mit">
-              <span>Select Active Target</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Stanford Card -->
-        <div class="school-card glass-card rounded-2xl p-5 border border-slate-800 relative overflow-hidden transition-all hover:scale-[1.01] cursor-pointer" data-school-id="stanford" data-geo="usa">
-          <div class="absolute top-3 right-3">
-            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">CO-PRIMARY</span>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-amber-950/60 border border-amber-800/60 flex items-center justify-center font-bold text-amber-300 font-mono text-sm">SU</div>
-            <div>
-              <h3 class="font-bold text-white text-base">Stanford SAIL & HAI</h3>
-              <p class="text-xs text-slate-400">Stanford, CA · Est. Acceptance: ~4.1%</p>
-            </div>
-          </div>
-          
-          <div class="mt-4 space-y-2.5 text-xs">
-            <div class="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
-              <span class="text-slate-400 font-medium">Target Labs & PIs:</span>
-              <p class="text-slate-200 font-semibold mt-0.5">Percy Liang (CRFM / Foundation Models), Fei-Fei Li (Spatial AI), Christopher Ré (Subquadratic Architectures)</p>
-            </div>
-            <div>
-              <span class="text-slate-400 font-medium">Winning Research Angle:</span>
-              <p class="text-amber-300 font-medium mt-0.5">"Subquadratic Multimodal Streaming: Eliminating Quadratic KV-Cache Expansion via Structured Streaming Codecs."</p>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-[11px] font-mono text-slate-400">Match Affinity: <strong class="text-amber-400">96%</strong></span>
-            <button class="select-school-btn text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1" data-school="stanford">
-              <span>Select Active Target</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- UC Berkeley Card -->
-        <div class="school-card glass-card rounded-2xl p-5 border border-slate-800 relative overflow-hidden transition-all hover:scale-[1.01] cursor-pointer" data-school-id="berkeley" data-geo="usa">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-blue-950/60 border border-blue-800/60 flex items-center justify-center font-bold text-blue-300 font-mono text-sm">CAL</div>
-            <div>
-              <h3 class="font-bold text-white text-base">UC Berkeley (BAIR)</h3>
-              <p class="text-xs text-slate-400">Berkeley, CA · Est. Acceptance: ~5.3%</p>
-            </div>
-          </div>
-          
-          <div class="mt-4 space-y-2.5 text-xs">
-            <div class="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
-              <span class="text-slate-400 font-medium">Target Labs & PIs:</span>
-              <p class="text-slate-200 font-semibold mt-0.5">Pieter Abbeel (Deep RL), Sergey Levine (Embodied Agents), Trevor Darrell (Vision & Multimodal)</p>
-            </div>
-            <div>
-              <span class="text-slate-400 font-medium">Winning Research Angle:</span>
-              <p class="text-blue-300 font-medium mt-0.5">"Distributed Edge Perception for Autonomous Physical Agents via High-Throughput Neural Transcoding."</p>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-[11px] font-mono text-slate-400">Match Affinity: <strong class="text-blue-400">93%</strong></span>
-            <button class="select-school-btn text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1" data-school="berkeley">
-              <span>Select Active Target</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- CMU Card -->
-        <div class="school-card glass-card rounded-2xl p-5 border border-slate-800 relative overflow-hidden transition-all hover:scale-[1.01] cursor-pointer" data-school-id="cmu" data-geo="usa">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-rose-950/60 border border-rose-800/60 flex items-center justify-center font-bold text-rose-300 font-mono text-sm">CMU</div>
-            <div>
-              <h3 class="font-bold text-white text-base">Carnegie Mellon (SCS/LTI)</h3>
-              <p class="text-xs text-slate-400">Pittsburgh, PA · Est. Acceptance: ~5.0%</p>
-            </div>
-          </div>
-          
-          <div class="mt-4 space-y-2.5 text-xs">
-            <div class="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
-              <span class="text-slate-400 font-medium">Target Labs & PIs:</span>
-              <p class="text-slate-200 font-semibold mt-0.5">Ruslan Salakhutdinov (Deep Learning), Graham Neubig (Multimodal & NLP), Tuomas Sandholm (Multi-Agent)</p>
-            </div>
-            <div>
-              <span class="text-slate-400 font-medium">Winning Research Angle:</span>
-              <p class="text-rose-300 font-medium mt-0.5">"Hierarchical Multimodal Memory for Video Reasoning over Million-Token Streaming Horizons."</p>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-[11px] font-mono text-slate-400">Match Affinity: <strong class="text-rose-400">91%</strong></span>
-            <button class="select-school-btn text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1" data-school="cmu">
-              <span>Select Active Target</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Oxford / Cambridge Card -->
-        <div class="school-card glass-card rounded-2xl p-5 border border-slate-800 relative overflow-hidden transition-all hover:scale-[1.01] cursor-pointer" data-school-id="oxford" data-geo="intl">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-emerald-950/60 border border-emerald-800/60 flex items-center justify-center font-bold text-emerald-300 font-mono text-sm">OX</div>
-            <div>
-              <h3 class="font-bold text-white text-base">Oxford & Cambridge AI</h3>
-              <p class="text-xs text-slate-400">United Kingdom · Est. Acceptance: ~6.2%</p>
-            </div>
-          </div>
-          
-          <div class="mt-4 space-y-2.5 text-xs">
-            <div class="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
-              <span class="text-slate-400 font-medium">Target Labs & PIs:</span>
-              <p class="text-slate-200 font-semibold mt-0.5">Michael Bronstein (Geometric Deep Learning), Andrew Zisserman (VGG Vision Lab)</p>
-            </div>
-            <div>
-              <span class="text-slate-400 font-medium">Winning Research Angle:</span>
-              <p class="text-emerald-300 font-medium mt-0.5">"Geometric Invariance in Continuous Video Manifolds: Non-Euclidean Neural Video Processing."</p>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-[11px] font-mono text-slate-400">Match Affinity: <strong class="text-emerald-400">90%</strong></span>
-            <button class="select-school-btn text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1" data-school="oxford">
-              <span>Select Active Target</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- Mila / Montreal Card -->
-        <div class="school-card glass-card rounded-2xl p-5 border border-slate-800 relative overflow-hidden transition-all hover:scale-[1.01] cursor-pointer" data-school-id="mila" data-geo="intl">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-purple-950/60 border border-purple-800/60 flex items-center justify-center font-bold text-purple-300 font-mono text-sm">MILA</div>
-            <div>
-              <h3 class="font-bold text-white text-base">Mila - Quebec AI Institute</h3>
-              <p class="text-xs text-slate-400">Montreal, Canada · Est. Acceptance: ~5.8%</p>
-            </div>
-          </div>
-          
-          <div class="mt-4 space-y-2.5 text-xs">
-            <div class="bg-slate-900/80 p-2.5 rounded-lg border border-slate-800">
-              <span class="text-slate-400 font-medium">Target Labs & PIs:</span>
-              <p class="text-slate-200 font-semibold mt-0.5">Yoshua Bengio (Causal Representation), Aaron Courville (Generative Models)</p>
-            </div>
-            <div>
-              <span class="text-slate-400 font-medium">Winning Research Angle:</span>
-              <p class="text-purple-300 font-medium mt-0.5">"Causal Induction in Temporal Video Streams: Disentangling Motion Physics from Sensory Noise."</p>
-            </div>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between">
-            <span class="text-[11px] font-mono text-slate-400">Match Affinity: <strong class="text-purple-400">89%</strong></span>
-            <button class="select-school-btn text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1" data-school="mila">
-              <span>Select Active Target</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        </div>
-
+<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="researchProgram" data-geo="usa"><h3 class="font-bold text-white">Research graduate program</h3><p class="text-xs text-slate-300">Explore sustained investigation with academic supervision.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">What research question needs this environment?</p></div><p class="text-xs text-slate-400">Verify supervision, funding, duration, and the work graduates actually pursue.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="researchProgram">Review this path →</button></article>
+<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="appliedProgram" data-geo="usa"><h3 class="font-bold text-white">Applied AI graduate program</h3><p class="text-xs text-slate-300">Explore structured coursework and project-based learning.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">Which capability gap requires a degree?</p></div><p class="text-xs text-slate-400">Compare the curriculum, total commitment, and project access with other ways to learn.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="appliedProgram">Review this path →</button></article>
+<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="aiVendor" data-geo="intl"><h3 class="font-bold text-white">AI solutions vendor</h3><p class="text-xs text-slate-300">Preferred direction in this evaluation: employment focused on applied AI.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">Can this role combine delivery velocity, enterprise leverage, and frontier access?</p></div><p class="text-xs text-slate-400">Ask about actual responsibilities, technical collaboration, tool access, and customer outcomes.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="aiVendor">Review this path →</button></article>
+<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="independentStudy" data-geo="intl"><h3 class="font-bold text-white">Self-directed study</h3><p class="text-xs text-slate-300">Explore a focused learning plan built around a practical question.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">How will I get feedback and demonstrate progress?</p></div><p class="text-xs text-slate-400">Define a small artifact, evaluation method, and a person who can critique it.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="independentStudy">Review this path →</button></article>
+<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="workAndLearning" data-geo="intl"><h3 class="font-bold text-white">Employer-supported learning</h3><p class="text-xs text-slate-300">Explore continuing education alongside paid work.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">What time, support, and learning resources are available?</p></div><p class="text-xs text-slate-400">Confirm learning support with the specific employer; do not assume it is included.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="workAndLearning">Review this path →</button></article>
+<article class="school-card glass-card rounded-2xl p-5 space-y-4 border border-slate-800" data-school-id="industryResearch" data-geo="intl"><h3 class="font-bold text-white">Industry research role</h3><p class="text-xs text-slate-300">Explore research responsibilities within an organization.</p><div class="rounded-lg bg-slate-900 p-3 text-xs"><p class="text-cyan-300 font-semibold">Decision question</p><p class="mt-1">Does the role match my demonstrated skills and interests?</p></div><p class="text-xs text-slate-400">Read the actual role requirements and clarify the balance of research and delivery.</p><button class="select-school-btn text-xs font-semibold text-cyan-300 hover:text-white" data-school="industryResearch">Review this path →</button></article>
       </div>
     </section>
-
-    <!-- TAB 3: THE "UNFAIR ADVANTAGE" NARRATIVE ARCHITECT -->
     <section id="tab-narrative" class="warroom-tab-content hidden space-y-6">
-      <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-6">
-        <div>
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-300 border border-amber-500/30">
-            <i data-lucide="crown" class="w-3.5 h-3.5"></i>
-            <span>The Strategic Positioning Engine</span>
-          </div>
-          <h2 class="text-xl font-bold text-white mt-2">
-            Reframing Industry & Media Systems Experience into a Frontier AI Superpower
-          </h2>
-          <p class="text-sm text-slate-300 leading-relaxed mt-1">
-            Top AI labs are currently starved for researchers who understand the physical reality of compute, petabyte-scale data ingestion, and distributed video streaming. Here is the exact narrative translation that turns your background into the missing puzzle piece for MIT & Stanford.
-          </p>
+      <div class="glass-card rounded-2xl p-6 space-y-5"><p class="text-xs uppercase tracking-widest text-cyan-300">The conclusion from this self-study</p><h2 class="text-2xl font-bold">Pursue employment at a leading AI solutions vendor</h2><p class="text-sm text-slate-300">I decided not to pursue a graduate program. For my next step, industry wins on three priorities:</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <article class="bg-slate-900 rounded-xl p-4 border border-slate-800"><h3 class="font-bold text-cyan-300">01 · Velocity</h3><p class="text-sm text-slate-300 mt-2">Seek a role where learning connects to practical work, customer feedback, and a shorter path from idea to useful implementation.</p></article>
+          <article class="bg-slate-900 rounded-xl p-4 border border-slate-800"><h3 class="font-bold text-indigo-300">02 · Compounding leverage</h3><p class="text-sm text-slate-300 mt-2">Build on enterprise and systems experience through AI solutions work, carrying that context forward rather than treating learning as a restart.</p></article>
+          <article class="bg-slate-900 rounded-xl p-4 border border-slate-800"><h3 class="font-bold text-fuchsia-300">03 · Frontier access</h3><p class="text-sm text-slate-300 mt-2">Seek proximity to evolving AI capabilities, technical teams, and real deployment questions. Confirm what access a particular role actually provides.</p></article>
         </div>
-
-        <!-- Comparative Contrast Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <!-- Rejection Box -->
-          <div class="bg-red-950/20 border border-red-900/50 rounded-xl p-5 space-y-3">
-            <div class="flex items-center gap-2 text-red-400 font-bold text-sm">
-              <i data-lucide="x-circle" class="w-4 h-4"></i>
-              <span>How 95% of Industry Applicants Frame Themselves (Rejected)</span>
-            </div>
-            <ul class="space-y-2 text-xs text-slate-300 list-disc list-inside">
-              <li>"I have 5+ years in enterprise tech sales and media SaaS, and now I want to switch careers into AI because it's exciting."</li>
-              <li>"I completed online courses in PyTorch and built fine-tuned BERT classifiers on Kaggle datasets."</li>
-              <li>"I want to learn machine learning from world-class professors to help my future career in tech management."</li>
-            </ul>
-            <div class="text-[11px] text-red-300/80 bg-red-950/50 p-2.5 rounded border border-red-800/40">
-              <strong>AdCom Reaction:</strong> "Zero research value. Sounds like an MBA applicant looking for technical credentials. No unique research hypothesis."
-            </div>
-          </div>
-
-          <!-- Admission Box -->
-          <div class="bg-cyan-950/20 border border-cyan-800/60 rounded-xl p-5 space-y-3">
-            <div class="flex items-center gap-2 text-cyan-300 font-bold text-sm">
-              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-              <span>How You Win Admission at MIT & Stanford (Accepted)</span>
-            </div>
-            <ul class="space-y-2 text-xs text-slate-200 list-disc list-inside">
-              <li>"Generative video and multimodal world models are hitting a fundamental latency and transport wall: video comprises 82% of internet data, yet foundation models treat video as naive image token sequences."</li>
-              <li>"My track record architecting distributed enterprise streaming, broadcast software pipelines, and high-throughput video workflows provides the exact systems intuition needed to design subquadratic, latency-bounded neural codecs."</li>
-              <li>"I propose building continuous-time neural video tokenizers to cut foundation model inference costs by 10x, directly advancing the research agendas of Prof. Torralba (MIT) and Prof. Liang (Stanford)."</li>
-            </ul>
-            <div class="text-[11px] text-cyan-300/90 bg-cyan-950/60 p-2.5 rounded border border-cyan-800/50">
-              <strong>AdCom Reaction:</strong> "A rare applicant who combines real-world scale with a bold, technically rigorous research thesis. Immediate lab asset."
-            </div>
-          </div>
-        </div>
-
-        <!-- 4 Actionable Wedge Strategies -->
-        <div class="pt-4 border-t border-slate-800">
-          <h3 class="text-sm font-bold text-white uppercase tracking-wider text-slate-400 mb-4">Choose Your Primary Application Wedge</h3>
-          
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="wedge-selector-grid">
-            <!-- Wedge 1 -->
-            <div class="wedge-card p-4 rounded-xl border border-cyan-500/50 bg-cyan-950/30 cursor-pointer transition-all hover:bg-cyan-950/50" data-wedge="infrastructure">
-              <div class="flex items-center justify-between">
-                <i data-lucide="server" class="w-5 h-5 text-cyan-400"></i>
-                <span class="text-[10px] font-bold text-cyan-300 bg-cyan-900/60 px-2 py-0.5 rounded">RECOMMENDED</span>
-              </div>
-              <h4 class="font-bold text-sm text-white mt-2.5">The Systems Infrastructure Wedge</h4>
-              <p class="text-xs text-slate-300 mt-1">High-throughput distributed pipelines for multimodal video foundation models.</p>
-            </div>
-
-            <!-- Wedge 2 -->
-            <div class="wedge-card p-4 rounded-xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:border-slate-700" data-wedge="compression">
-              <i data-lucide="minimize-2" class="w-5 h-5 text-indigo-400"></i>
-              <h4 class="font-bold text-sm text-white mt-2.5">Neural Codec & Tokenizer Wedge</h4>
-              <p class="text-xs text-slate-400 mt-1">Replacing rigid codecs with discrete latent space tokenizers for real-time diffusion.</p>
-            </div>
-
-            <!-- Wedge 3 -->
-            <div class="wedge-card p-4 rounded-xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:border-slate-700" data-wedge="edge">
-              <i data-lucide="cpu" class="w-5 h-5 text-fuchsia-400"></i>
-              <h4 class="font-bold text-sm text-white mt-2.5">Sub-Millisecond Edge World Models</h4>
-              <p class="text-xs text-slate-400 mt-1">Liquid neural nets and token sparsification for autonomous robotic vision.</p>
-            </div>
-
-            <!-- Wedge 4 -->
-            <div class="wedge-card p-4 rounded-xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:border-slate-700" data-wedge="trust">
-              <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
-              <h4 class="font-bold text-sm text-white mt-2.5">Synthetic Media & Provenance</h4>
-              <p class="text-xs text-slate-400 mt-1">Cryptographic watermarking and forensic verification in broadcast streaming.</p>
-            </div>
-          </div>
-        </div>
-
+        <p class="text-xs text-slate-400">Graduate study remains a legitimate path for different goals. This is a stated decision with assumptions to check, not a result computed by the priority sliders.</p>
       </div>
+      <div class="glass-card rounded-2xl p-6"><h3 class="font-bold mb-4">Choose a value proposition to develop</h3><div id="wedge-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<button type="button" class="wedge-card text-left p-4 rounded-xl border border-slate-800 bg-slate-900 hover:border-cyan-500" data-wedge="infrastructure"><h4 class="font-bold text-sm text-cyan-300">Enterprise & systems context</h4><p class="text-xs text-slate-400 mt-2">Explain a real workflow, its constraints, and the evidence behind your contribution.</p></button>
+<button type="button" class="wedge-card text-left p-4 rounded-xl border border-slate-800 bg-slate-900 hover:border-cyan-500" data-wedge="compression"><h4 class="font-bold text-sm text-cyan-300">Technical translation</h4><p class="text-xs text-slate-400 mt-2">Turn a complex AI concept into a clear customer decision and a measurable next step.</p></button>
+<button type="button" class="wedge-card text-left p-4 rounded-xl border border-slate-800 bg-slate-900 hover:border-cyan-500" data-wedge="edge"><h4 class="font-bold text-sm text-cyan-300">Solution evaluation</h4><p class="text-xs text-slate-400 mt-2">Define an evaluation plan, surface limitations, and distinguish a demo from production evidence.</p></button>
+<button type="button" class="wedge-card text-left p-4 rounded-xl border border-slate-800 bg-slate-900 hover:border-cyan-500" data-wedge="trust"><h4 class="font-bold text-sm text-cyan-300">Adoption & trust</h4><p class="text-xs text-slate-400 mt-2">Plan integration, feedback, and responsible use with the people who will operate the solution.</p></button>
+      </div></div>
     </section>
-
-    <!-- TAB 4: INTERACTIVE STATEMENT OF PURPOSE (SOP) & PROPOSAL STUDIO -->
     <section id="tab-sop" class="warroom-tab-content hidden space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Left: SOP Editor & Sections (7 cols) -->
-        <div class="lg:col-span-7 glass-card rounded-2xl p-6 border border-slate-800 space-y-5">
-          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-            <div>
-              <h2 class="text-lg font-bold text-white flex items-center gap-2">
-                <i data-lucide="pen-tool" class="w-5 h-5 text-cyan-400"></i>
-                Statement of Purpose Architect
-              </h2>
-              <p class="text-xs text-slate-400">Tailored to MIT CSAIL & Stanford CS Admissions Rubrics.</p>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button id="btn-load-sop-template" class="px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all flex items-center gap-1">
-                <i data-lucide="refresh-cw" class="w-3 h-3 text-cyan-400"></i>
-                <span>Load High-Impact Draft</span>
-              </button>
-              <button id="btn-copy-sop" class="px-2.5 py-1 rounded text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white transition-all flex items-center gap-1">
-                <i data-lucide="copy" class="w-3 h-3"></i>
-                <span>Copy SOP</span>
-              </button>
-            </div>
+        <div class="lg:col-span-8 glass-card rounded-2xl p-6 space-y-5">
+          <div class="flex flex-wrap justify-between gap-3"><div><h2 class="text-xl font-bold">Decision brief studio</h2><p class="text-xs text-slate-400 mt-1">Editable prompts for your own evaluation. Replace bracketed placeholders with facts you can support.</p></div><div class="flex gap-2"><button id="btn-load-sop-template" class="text-xs px-3 py-2 rounded-lg bg-slate-800">Reset this section</button><button id="btn-copy-sop" class="text-xs px-3 py-2 rounded-lg bg-cyan-600">Copy section</button></div></div>
+          <div id="sop-section-nav" class="flex gap-2 overflow-x-auto text-xs pb-3 border-b border-slate-800">
+<button data-sec="hook" class="sop-sec-btn px-2.5 py-1 rounded font-semibold whitespace-nowrap text-slate-300">Decision question</button>
+<button data-sec="provenance" class="sop-sec-btn px-2.5 py-1 rounded font-semibold whitespace-nowrap text-slate-300">Evidence & leverage</button>
+<button data-sec="research" class="sop-sec-btn px-2.5 py-1 rounded font-semibold whitespace-nowrap text-slate-300">Learning questions</button>
+<button data-sec="pi" class="sop-sec-btn px-2.5 py-1 rounded font-semibold whitespace-nowrap text-slate-300">Path comparison</button>
+<button data-sec="vision" class="sop-sec-btn px-2.5 py-1 rounded font-semibold whitespace-nowrap text-slate-300">Verdict & next step</button>
           </div>
-
-          <!-- Section Tabs -->
-          <div class="flex gap-2 border-b border-slate-800/80 pb-2 overflow-x-auto text-xs" id="sop-section-nav">
-            <button data-sec="hook" class="sop-sec-btn px-2.5 py-1 rounded font-semibold bg-cyan-950 text-cyan-300 border border-cyan-800">1. Intellectual Hook</button>
-            <button data-sec="provenance" class="sop-sec-btn px-2.5 py-1 rounded font-semibold text-slate-400 hover:text-white">2. Systems Provenance</button>
-            <button data-sec="research" class="sop-sec-btn px-2.5 py-1 rounded font-semibold text-slate-400 hover:text-white">3. Proposed Research</button>
-            <button data-sec="pi" class="sop-sec-btn px-2.5 py-1 rounded font-semibold text-slate-400 hover:text-white">4. Target PI Synergy</button>
-            <button data-sec="vision" class="sop-sec-btn px-2.5 py-1 rounded font-semibold text-slate-400 hover:text-white">5. Long-Term Vision</button>
-          </div>
-
-          <!-- Live Textarea -->
-          <div class="space-y-2">
-            <div class="flex justify-between items-center text-xs">
-              <span id="sop-section-title" class="font-bold text-slate-200">Section 1: The Intellectual Hook (No Childhood Clichés)</span>
-              <span id="sop-word-count" class="font-mono text-slate-400">214 words</span>
-            </div>
-            <textarea id="sop-editor-textarea" rows="12" class="w-full bg-slate-900/90 text-slate-200 text-xs sm:text-sm font-mono p-4 rounded-xl border border-slate-800 focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 outline-none leading-relaxed resize-y"></textarea>
-          </div>
-
-          <div class="text-[11px] text-slate-400 bg-slate-900/60 p-3 rounded-lg border border-slate-800 flex items-start gap-2">
-            <i data-lucide="info" class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5"></i>
-            <span id="sop-guidance-note">
-              <strong>AdCom Reviewer Principle:</strong> Lead with the unsolved scientific and engineering bottleneck. Never start with "Ever since I was a child..." Stanford and MIT want to see an intellectual colleague ready to publish immediately.
-            </span>
-          </div>
+          <div class="flex justify-between text-xs gap-3"><label id="sop-section-title" for="sop-editor-textarea" class="font-bold">Section 1: Decision question</label><span id="sop-word-count" class="font-mono text-slate-400">0 words</span></div>
+          <textarea id="sop-editor-textarea" rows="13" class="w-full bg-slate-900 text-slate-200 text-sm p-4 rounded-xl border border-slate-700 focus:border-cyan-500 outline-none leading-relaxed"></textarea>
+          <p id="sop-guidance-note" class="text-xs text-slate-400">Your edits stay in this tab until refresh. Downloads use your current draft, including edits across sections. This tool does not grade applications or verify claims.</p>
         </div>
-
-        <!-- Right: Real-time Rubric Scoring (5 cols) -->
-        <div class="lg:col-span-5 glass-card rounded-2xl p-6 border border-slate-800 space-y-6 flex flex-col justify-between">
-          <div class="space-y-5">
-            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 class="text-base font-bold text-white flex items-center gap-2">
-                <i data-lucide="check-square" class="w-4 h-4 text-emerald-400"></i>
-                AdCom Rubric Evaluator
-              </h3>
-              <span class="text-xs font-mono font-bold text-emerald-400">Grade: A+ (Top 1%)</span>
-            </div>
-
-            <!-- Rubric Meters -->
-            <div class="space-y-4">
-              <!-- Metric 1 -->
-              <div class="space-y-1">
-                <div class="flex justify-between text-xs font-medium">
-                  <span class="text-slate-300">Technical Density & Precision</span>
-                  <span class="text-cyan-400 font-mono">98%</span>
-                </div>
-                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                  <div class="bg-cyan-400 h-full rounded-full" style="width: 98%"></div>
-                </div>
-              </div>
-
-              <!-- Metric 2 -->
-              <div class="space-y-1">
-                <div class="flex justify-between text-xs font-medium">
-                  <span class="text-slate-300">Target Faculty Specificity</span>
-                  <span class="text-indigo-400 font-mono">95%</span>
-                </div>
-                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                  <div class="bg-indigo-400 h-full rounded-full" style="width: 95%"></div>
-                </div>
-              </div>
-
-              <!-- Metric 3 -->
-              <div class="space-y-1">
-                <div class="flex justify-between text-xs font-medium">
-                  <span class="text-slate-300">Novelty of Proposed Experiments</span>
-                  <span class="text-fuchsia-400 font-mono">92%</span>
-                </div>
-                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                  <div class="bg-fuchsia-400 h-full rounded-full" style="width: 92%"></div>
-                </div>
-              </div>
-
-              <!-- Metric 4 -->
-              <div class="space-y-1">
-                <div class="flex justify-between text-xs font-medium">
-                  <span class="text-slate-300">Cliché Avoidance Risk</span>
-                  <span class="text-emerald-400 font-mono">Low (0.04)</span>
-                </div>
-                <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
-                  <div class="bg-emerald-400 h-full rounded-full" style="width: 96%"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Diagnostic Review Box -->
-            <div class="bg-slate-900/90 p-4 rounded-xl border border-slate-800 space-y-2">
-              <span class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
-                <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-cyan-400"></i>
-                Admissions Dean's Perspective:
-              </span>
-              <p class="text-xs text-slate-300 leading-relaxed">
-                "The proposal bypasses high-level buzzwords and directly addresses the quadratic KV-cache barrier in streaming video models. Citing Torralba’s continuous representation papers alongside specific latency benchmarks proves candidate read the literature."
-              </p>
-            </div>
-          </div>
-
-          <button id="btn-export-sop-markdown" class="w-full py-2.5 rounded-xl font-semibold text-xs text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-all flex items-center justify-center gap-2">
-            <i data-lucide="file-down" class="w-4 h-4 text-cyan-400"></i>
-            <span>Export Complete SOP as Clean Markdown</span>
-          </button>
-        </div>
-
+        <aside class="lg:col-span-4 glass-card rounded-2xl p-6 space-y-5"><h3 class="font-bold">Review your reasoning</h3><ul class="list-disc pl-4 text-sm text-slate-300 space-y-3"><li>What do you want to do, and what evidence supports that direction?</li><li>Which gaps need formal study, and which can be explored through work or independent learning?</li><li>What would change your conclusion?</li><li>Which specific opportunity will you investigate next?</li></ul><p class="text-xs text-slate-400">The supplied example conclusion favors industry. Adapt it if your evidence points elsewhere.</p><button id="btn-export-sop-markdown" class="w-full px-4 py-3 rounded-xl text-xs bg-slate-800 border border-slate-700 hover:bg-slate-700">Download current decision brief (.md)</button></aside>
       </div>
     </section>
-
-    <!-- TAB 5: FACULTY COLD-EMAIL ARCHITECT -->
     <section id="tab-outreach" class="warroom-tab-content hidden space-y-6">
-      <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-6">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-3 border-b border-slate-800">
-          <div>
-            <h2 class="text-lg font-bold text-white flex items-center gap-2">
-              <i data-lucide="send" class="w-5 h-5 text-cyan-400"></i>
-              High-Conversion Faculty Outreach Architect
-            </h2>
-            <p class="text-xs text-slate-400">Top PIs receive 50+ cold emails a day. This 3-paragraph format achieves a 40%+ reply rate.</p>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <label class="text-xs text-slate-400">Target Professor:</label>
-            <select id="select-pi-email" class="bg-slate-900 text-slate-200 text-xs rounded-lg px-3 py-1.5 border border-slate-700 outline-none focus:border-cyan-500">
-              <option value="torralba">Prof. Antonio Torralba (MIT CSAIL)</option>
-              <option value="liang">Prof. Percy Liang (Stanford CRFM/SAIL)</option>
-              <option value="isola">Prof. Phillip Isola (MIT CSAIL)</option>
-              <option value="re">Prof. Christopher Ré (Stanford Hazy Lab)</option>
-              <option value="rus">Prof. Daniela Rus (MIT CSAIL / Liquid AI)</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Cold Email Generator Preview -->
-        <div class="bg-slate-900/90 rounded-xl p-5 border border-slate-800 space-y-4">
-          <div class="space-y-1.5 pb-3 border-b border-slate-800 text-xs">
-            <div class="flex items-center gap-2">
-              <span class="text-slate-400 font-mono w-16">Subject:</span>
-              <span id="email-subject-line" class="font-bold text-cyan-300 font-mono">Research Inquiry: Subquadratic KV-Cache Pruning for Streaming World Models [Torralba Lab]</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-slate-400 font-mono w-16">To:</span>
-              <span id="email-to-line" class="text-slate-300 font-mono">torralba@csail.mit.edu</span>
-            </div>
-          </div>
-
-          <!-- Body -->
-          <div id="email-body-text" class="text-xs sm:text-sm text-slate-200 leading-relaxed font-mono whitespace-pre-line bg-black/40 p-4 rounded-lg border border-slate-800">
-Dear Professor Torralba,
-
-I read your recent work on continuous visual representations and generative world models with great admiration. Specifically, your insight on spatial-temporal continuity in latent diffusion inspired a core technical question I’ve been researching: how to eliminate the quadratic memory explosion when scaling autoregressive video models to continuous broadcast streams.
-
-My background is grounded in large-scale enterprise video transport architectures and high-throughput streaming pipelines. While standard multimodal models treat video as discrete frames, I have developed an interactive research prototype demonstrating adaptive token sparsification with sub-quadratic attention, achieving a 4.2x speedup in video inference with negligible fidelity degradation (&lt;0.4 dB PSNR drop).
-
-I am applying to the MIT EECS / CSAIL graduate program for the upcoming cycle with the goal of joining your lab to investigate continuous-time video tokenization. 
-
-I’ve compiled a live interactive research dossier detailing this methodology and benchmark sandbox here: [Candidate Interactive Research Dossier Link].
-
-Would you or a senior postdoc in your group have 10 minutes for a brief discussion, or may I send over our 3-page pre-print technical report for your feedback?
-
-Best regards,
-Seamus Kelleher
-Brooklyn, NY | Enterprise Video Infrastructure Lead
-          </div>
-
-          <div class="flex items-center justify-between pt-2">
-            <span class="text-xs text-slate-400">Heuristic: Concise (&lt;200 words), zero-fluff, concrete experiment proposal.</span>
-            <button id="btn-copy-email" class="px-4 py-2 rounded-lg font-semibold text-xs bg-cyan-600 hover:bg-cyan-500 text-white transition-all flex items-center gap-1.5 shadow-md shadow-cyan-600/20">
-              <i data-lucide="clipboard-copy" class="w-3.5 h-3.5"></i>
-              <span>Copy Email to Clipboard</span>
-            </button>
-          </div>
-        </div>
-
+      <div class="glass-card rounded-2xl p-6 space-y-5">
+        <div><h2 class="text-xl font-bold">Exploratory outreach draft</h2><p class="text-xs text-slate-400 mt-2">A local writing aid. Personalize the placeholders and copy it into your own email app when ready; this page sends nothing.</p></div>
+        <div class="space-y-2"><label for="select-pi-email" class="text-xs font-semibold">Conversation to explore</label><select id="select-pi-email" class="block w-full sm:w-auto max-w-full text-sm bg-slate-900 border border-slate-700 rounded-lg p-3"><option value="hiring">AI solutions hiring team</option><option value="solutions">Solutions or implementation leader</option><option value="success">Customer success team</option><option value="product">Technical product team</option><option value="program">Program information contact</option></select></div>
+        <p class="text-xs text-slate-400">Subject: <span id="email-subject-line" class="text-cyan-300">Exploring applied AI opportunities</span></p><p class="text-xs text-slate-400">To: <span id="email-to-line" class="text-slate-200">[Team / Company]</span></p>
+        <label for="email-body-text" class="block text-xs font-semibold">Your editable message</label><textarea id="email-body-text" rows="13" class="w-full rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm leading-relaxed"></textarea>
+        <button id="btn-copy-email" class="px-4 py-2 rounded-lg text-xs bg-cyan-600 hover:bg-cyan-500">Copy outreach draft</button>
       </div>
     </section>
-
-    <!-- TAB 6: MASTER ADMISSIONS ROADMAP -->
     <section id="tab-roadmap" class="warroom-tab-content hidden space-y-6">
-      <div class="glass-card rounded-2xl p-6 border border-slate-800 space-y-6">
-        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-3 border-b border-slate-800">
-          <div>
-            <h2 class="text-lg font-bold text-white flex items-center gap-2">
-              <i data-lucide="calendar" class="w-5 h-5 text-cyan-400"></i>
-              Master Admissions Timeline & Milestones
-            </h2>
-            <p class="text-xs text-slate-400">Step-by-step strategic execution plan for Fall 2027 / 2028 admissions cycles.</p>
-          </div>
-          
-          <div class="flex items-center gap-3">
-            <span class="text-xs text-slate-400">Progress:</span>
-            <div class="w-32 bg-slate-800 h-2 rounded-full overflow-hidden">
-              <div id="roadmap-progress-bar" class="bg-gradient-to-r from-cyan-400 to-indigo-500 h-full rounded-full transition-all" style="width: 60%"></div>
-            </div>
-            <span id="roadmap-progress-text" class="text-xs font-mono font-bold text-cyan-400">60%</span>
-          </div>
-        </div>
-
-        <!-- Milestones List -->
-        <div class="space-y-3" id="milestones-checklist">
-          <!-- Item 1 -->
-          <div class="milestone-item flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 transition-all">
-            <input type="checkbox" id="m1" checked class="mt-1 h-4 w-4 rounded border-slate-700 text-cyan-500 focus:ring-cyan-400 focus:ring-offset-slate-900 cursor-pointer">
-            <div class="flex-1 space-y-0.5">
-              <div class="flex items-center justify-between">
-                <label for="m1" class="text-sm font-semibold text-slate-200 cursor-pointer">Phase 1: Formulate Differentiated Research Thesis & Wedge</label>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800">COMPLETED</span>
-              </div>
-              <p class="text-xs text-slate-400">Position enterprise video/streaming infrastructure as the foundation for real-time multimodal world models.</p>
-            </div>
-          </div>
-
-          <!-- Item 2 -->
-          <div class="milestone-item flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 transition-all">
-            <input type="checkbox" id="m2" checked class="mt-1 h-4 w-4 rounded border-slate-700 text-cyan-500 focus:ring-cyan-400 focus:ring-offset-slate-900 cursor-pointer">
-            <div class="flex-1 space-y-0.5">
-              <div class="flex items-center justify-between">
-                <label for="m2" class="text-sm font-semibold text-slate-200 cursor-pointer">Phase 2: Build Live Interactive Research Artifact & Simulator</label>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800">COMPLETED</span>
-              </div>
-              <p class="text-xs text-slate-400">Create the Multimodal Token Pruning Sandbox to prove technical execution and research taste.</p>
-            </div>
-          </div>
-
-          <!-- Item 3 -->
-          <div class="milestone-item flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 transition-all">
-            <input type="checkbox" id="m3" checked class="mt-1 h-4 w-4 rounded border-slate-700 text-cyan-500 focus:ring-cyan-400 focus:ring-offset-slate-900 cursor-pointer">
-            <div class="flex-1 space-y-0.5">
-              <div class="flex items-center justify-between">
-                <label for="m3" class="text-sm font-semibold text-slate-200 cursor-pointer">Phase 3: Target PI Identification & Lab Literature Review</label>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800">COMPLETED</span>
-              </div>
-              <p class="text-xs text-slate-400">Map recent papers from Torralba (MIT), Liang (Stanford), Isola (MIT), and Ré (Stanford).</p>
-            </div>
-          </div>
-
-          <!-- Item 4 -->
-          <div class="milestone-item flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 border border-cyan-800/60 hover:border-cyan-700 transition-all">
-            <input type="checkbox" id="m4" class="mt-1 h-4 w-4 rounded border-slate-700 text-cyan-500 focus:ring-cyan-400 focus:ring-offset-slate-900 cursor-pointer">
-            <div class="flex-1 space-y-0.5">
-              <div class="flex items-center justify-between">
-                <label for="m4" class="text-sm font-semibold text-white cursor-pointer">Phase 4: Targeted PI Cold Outreach & Pre-Print Circulation</label>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-800">IN PROGRESS</span>
-              </div>
-              <p class="text-xs text-slate-400">Send personalized 3-paragraph inquiries with live interactive dossier links.</p>
-            </div>
-          </div>
-
-          <!-- Item 5 -->
-          <div class="milestone-item flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 transition-all">
-            <input type="checkbox" id="m5" class="mt-1 h-4 w-4 rounded border-slate-700 text-cyan-500 focus:ring-cyan-400 focus:ring-offset-slate-900 cursor-pointer">
-            <div class="flex-1 space-y-0.5">
-              <div class="flex items-center justify-between">
-                <label for="m5" class="text-sm font-semibold text-slate-300 cursor-pointer">Phase 5: Secure 3 Strategic Letters of Recommendation</label>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono text-slate-400 bg-slate-800">SCHEDULED</span>
-              </div>
-              <p class="text-xs text-slate-400">1 Academic CS/Math reference, 1 Senior VP of Engineering, 1 Research Collaborator.</p>
-            </div>
-          </div>
-
-          <!-- Item 6 -->
-          <div class="milestone-item flex items-start gap-3 p-3.5 rounded-xl bg-slate-900/60 border border-slate-800/80 hover:border-slate-700 transition-all">
-            <input type="checkbox" id="m6" class="mt-1 h-4 w-4 rounded border-slate-700 text-cyan-500 focus:ring-cyan-400 focus:ring-offset-slate-900 cursor-pointer">
-            <div class="flex-1 space-y-0.5">
-              <div class="flex items-center justify-between">
-                <label for="m6" class="text-sm font-semibold text-slate-300 cursor-pointer">Phase 6: Official Application Submission & Interview Defense</label>
-                <span class="px-2 py-0.5 rounded text-[10px] font-mono text-slate-400 bg-slate-800">DECEMBER</span>
-              </div>
-              <p class="text-xs text-slate-400">Submit customized SOPs to MIT EECS/CSAIL, Stanford CS/HAI, and BAIR.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <div class="glass-card rounded-2xl p-6 space-y-5"><h2 class="text-xl font-bold">Turn the decision into next steps</h2><p class="text-sm text-slate-400">A progress checklist for this session, with no academic cycle or assumed completed work.</p><div class="flex items-center gap-3"><div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden"><div id="roadmap-progress-bar" class="h-full bg-cyan-400" style="width:0%"></div></div><span id="roadmap-progress-text" class="text-xs text-cyan-300">0%</span></div><div id="milestones-checklist" class="space-y-3">
+<div class="flex gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800"><input id="m1" type="checkbox" class="mt-1 accent-cyan-400"><div><label for="m1" class="text-sm font-semibold">1. Write the decision</label><p class="text-xs text-slate-400 mt-1">State the graduate-program versus industry conclusion and the assumptions behind it.</p></div></div>
+<div class="flex gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800"><input id="m2" type="checkbox" class="mt-1 accent-cyan-400"><div><label for="m2" class="text-sm font-semibold">2. Gather evidence</label><p class="text-xs text-slate-400 mt-1">Choose actual examples of enterprise/systems work or self-study artifacts; describe what you personally did.</p></div></div>
+<div class="flex gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800"><input id="m3" type="checkbox" class="mt-1 accent-cyan-400"><div><label for="m3" class="text-sm font-semibold">3. Investigate vendor roles</label><p class="text-xs text-slate-400 mt-1">Read current openings and compare responsibilities with your demonstrated skills and interests.</p></div></div>
+<div class="flex gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800"><input id="m4" type="checkbox" class="mt-1 accent-cyan-400"><div><label for="m4" class="text-sm font-semibold">4. Validate the three priorities</label><p class="text-xs text-slate-400 mt-1">Ask about delivery velocity, enterprise/systems leverage, and access to evolving AI capabilities.</p></div></div>
+<div class="flex gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800"><input id="m5" type="checkbox" class="mt-1 accent-cyan-400"><div><label for="m5" class="text-sm font-semibold">5. Prepare a useful conversation</label><p class="text-xs text-slate-400 mt-1">Personalize an outreach draft with one relevant example and one specific question.</p></div></div>
+<div class="flex gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800"><input id="m6" type="checkbox" class="mt-1 accent-cyan-400"><div><label for="m6" class="text-sm font-semibold">6. Review what you learn</label><p class="text-xs text-slate-400 mt-1">Refine the plan with real feedback and keep self-study connected to the work you want to do.</p></div></div>
+      </div></div>
     </section>
-
   </main>
-
-  <!-- ============================================================== -->
-  <!-- VIEW 2: FACULTY DOSSIER & PITCH MODE (The Public-Facing Link) -->
-  <!-- ============================================================== -->
-  <main id="view-dossier" class="flex-1 max-w-7xl mx-auto w-full px-4 lg:px-8 py-6 space-y-10 hidden">
-    
-    <!-- Dossier Header & Persona Banner -->
-    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-800 relative overflow-hidden">
-      <!-- Background Visual Banner -->
-      <div class="absolute inset-0 opacity-20 pointer-events-none">
-        <img src="assets/watermarked_img_16840495991185298618.jpg" alt="Neural Network Visualization" class="w-full h-full object-cover">
-      </div>
-      <div class="absolute inset-0 bg-gradient-to-t from-[#06080F] via-[#06080F]/80 to-transparent"></div>
-
-      <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center gap-6">
-        <!-- Avatar / Researcher Portrait -->
-        <div class="relative shrink-0">
-          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden border-2 border-cyan-400/50 shadow-xl shadow-cyan-500/20">
-            <img src="assets/watermarked_img_12881645077841999404.jpg" alt="Researcher Portrait" class="w-full h-full object-cover">
-          </div>
-          <span class="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500 text-slate-950 font-mono shadow-md">
-            CANDIDATE
-          </span>
-        </div>
-
-        <!-- Bio & Research Focus -->
-        <div class="space-y-2 flex-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Seamus Kelleher</h1>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cyan-950 text-cyan-300 border border-cyan-800">
-              AI Systems & Multimodal World Models
-            </span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-950 text-indigo-300 border border-indigo-800">
-              New York, NY
-            </span>
-          </div>
-          
-          <p class="text-sm text-slate-300 max-w-3xl leading-relaxed">
-            Enterprise Media & Video Infrastructure Lead architecting sub-quadratic tokenization and low-latency distributed streaming for frontier Multimodal Foundation Models. Applicant for PhD / Research Fellow admission to <strong>MIT CSAIL</strong>, <strong>Stanford SAIL/HAI</strong>, and <strong>UC Berkeley BAIR</strong>.
-          </p>
-
-          <!-- Badges -->
-          <div class="flex flex-wrap items-center gap-3 pt-1 text-xs">
-            <span class="text-slate-400 flex items-center gap-1">
-              <i data-lucide="check-circle" class="w-3.5 h-3.5 text-cyan-400"></i>
-              Target: Fall 2027 / 2028 Cycle
-            </span>
-            <span class="text-slate-400 flex items-center gap-1">
-              <i data-lucide="cpu" class="w-3.5 h-3.5 text-indigo-400"></i>
-              Focus: Subquadratic Attention & Neural Video Codecs
-            </span>
-            <span class="text-slate-400 flex items-center gap-1">
-              <i data-lucide="award" class="w-3.5 h-3.5 text-amber-400"></i>
-              Production Scale: Petabyte-Class Video Ingestion
-            </span>
-          </div>
-        </div>
-
-        <!-- Schedule / Action Button -->
-        <div class="shrink-0 flex flex-col gap-2 w-full md:w-auto">
-          <button id="btn-schedule-briefing" class="px-5 py-2.5 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2">
-            <i data-lucide="calendar" class="w-4 h-4"></i>
-            <span>Request Research Discussion</span>
-          </button>
-          <button id="btn-switch-back-warroom" class="px-4 py-2 rounded-xl font-semibold text-xs text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition-all flex items-center justify-center gap-1.5">
-            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-            <span>Return to Strategy War Room</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- SECTION 1: THE INTERACTIVE RESEARCH ARTIFACT (Proof of Technical Execution) -->
-    <section class="glass-card rounded-3xl p-6 sm:p-8 border border-cyan-500/30 space-y-6 glow-cyan">
-      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-        <div>
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
-            <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
-            <span>Interactive Research Demonstration</span>
-          </div>
-          <h2 class="text-xl sm:text-2xl font-bold text-white mt-1.5">
-            Multimodal Token Pruning & Latency Simulator
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300">
-            Live simulation benchmarking spatial-temporal token sparsification on high-frame-rate video world models.
-          </p>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <span class="text-xs text-slate-400">Benchmark Model:</span>
-          <span class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-slate-900 text-cyan-300 border border-slate-700">
-            StreamingWorld-7B (Vision-Autoregressive)
-          </span>
-        </div>
-      </div>
-
-      <!-- Simulator Workbench -->
+  <main id="view-dossier" class="flex-1 max-w-7xl mx-auto w-full px-4 lg:px-8 py-6 space-y-8 hidden">
+    <section class="relative overflow-hidden rounded-2xl border border-cyan-500/30 bg-slate-900 p-6 sm:p-8">
+      <img src="assets/watermarked_img_16840495991185298618.jpg" alt="Abstract network and data-stream concept illustration" width="1376" height="768" class="absolute inset-0 w-full h-full object-cover opacity-[0.15]" aria-hidden="true">
+      <div class="relative"><p class="text-xs uppercase tracking-widest text-cyan-300">Sandbox &amp; Verdict · Self-study prototype</p><h1 class="text-2xl sm:text-3xl font-extrabold mt-3">Explore the concepts. Make the career decision explicit.</h1><p class="text-sm text-slate-300 leading-relaxed mt-4 max-w-4xl">Built while evaluating graduate programs versus industry. This is a self-study prototype with an illustrative conceptual model, not a live research dossier.</p><div class="mt-4 p-4 bg-slate-950/80 border border-cyan-800 rounded-xl"><p class="text-sm leading-relaxed"><strong class="text-cyan-300">My conclusion: do not pursue a graduate program; pursue employment at a leading AI solutions vendor.</strong> Industry wins for this evaluation on velocity, compounding enterprise/systems leverage, and frontier access.</p><p class="text-xs text-slate-400 mt-2">The synthetic values below illustrate technical questions. They do not establish this career verdict or promise access at a specific employer.</p></div><div class="flex flex-wrap gap-3 mt-5"><button id="btn-schedule-briefing" class="px-4 py-2.5 rounded-xl text-xs bg-cyan-600 hover:bg-cyan-500">About This Self-Study Prototype</button><button id="btn-switch-back-warroom" class="px-4 py-2.5 rounded-xl text-xs bg-slate-800 border border-slate-700">Return to Program Evaluator</button></div></div>
+    </section>
+    <section id="conceptual-model" class="glass-card rounded-2xl p-6 sm:p-8 space-y-6 border border-cyan-500/30">
+      <div><p class="text-xs uppercase tracking-wider text-cyan-300">Illustrative Conceptual Model (Synthetic Trade-offs)</p><h2 class="text-xl sm:text-2xl font-bold mt-2">Token Pruning &amp; Latency Simulator</h2><p class="text-sm text-slate-300 mt-3">All latency, PSNR, memory, throughput, chart, and grid outputs are synthetic values from hand-authored formulas. No model inference, dataset evaluation, image processing, or hardware measurement runs here. These are not live lab benchmarks.</p></div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Controls Column (5 cols) -->
-        <div class="lg:col-span-5 bg-slate-900/90 rounded-2xl p-5 border border-slate-800 space-y-5">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-400 pb-2 border-b border-slate-800">
-            Experimental Parameters
-          </div>
-
-          <!-- Slider 1: Token Sparsity Ratio -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-xs font-semibold">
-              <span class="text-slate-300">Token Sparsification Ratio</span>
-              <span id="sim-sparsity-val" class="font-mono text-cyan-400">65% Pruned</span>
-            </div>
-            <input id="sim-slider-sparsity" type="range" min="0" max="85" value="65" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400">
-            <div class="flex justify-between text-[10px] text-slate-500">
-              <span>0% (Dense Full Attention)</span>
-              <span>85% (Aggressive Sparsity)</span>
-            </div>
-          </div>
-
-          <!-- Slider 2: Temporal Window (Frames) -->
-          <div class="space-y-1.5">
-            <div class="flex justify-between text-xs font-semibold">
-              <span class="text-slate-300">Temporal Window Horizon</span>
-              <span id="sim-window-val" class="font-mono text-indigo-400">64 Frames</span>
-            </div>
-            <input id="sim-slider-window" type="range" min="16" max="128" step="16" value="64" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-400">
-            <div class="flex justify-between text-[10px] text-slate-500">
-              <span>16 Frames (Sub-second)</span>
-              <span>128 Frames (Deep Memory)</span>
-            </div>
-          </div>
-
-          <!-- Radio: Precision / Quantization -->
-          <div class="space-y-1.5">
-            <label class="text-xs font-semibold text-slate-300">KV-Cache Quantization & Format</label>
-            <div class="grid grid-cols-3 gap-2" id="sim-quant-group">
-              <button data-quant="fp16" class="sim-quant-btn py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-800 text-slate-400 hover:text-white border border-slate-700">FP16</button>
-              <button data-quant="int8" class="sim-quant-btn py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyan-950 text-cyan-300 border border-cyan-800">INT8 (Smooth)</button>
-              <button data-quant="int4" class="sim-quant-btn py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-800 text-slate-400 hover:text-white border border-slate-700">FP4 Micro</button>
-            </div>
-          </div>
-
-          <!-- Live Attention Map Preview Canvas -->
-          <div class="space-y-2 pt-2 border-t border-slate-800">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-semibold text-slate-300">Spatial Patch Attention Map</span>
-              <span class="text-[10px] font-mono text-slate-400">16x16 Latent Grid</span>
-            </div>
-            <div class="bg-black/60 p-2.5 rounded-xl border border-slate-800 flex justify-center">
-              <canvas id="canvas-attention-grid" width="220" height="140" class="rounded bg-[#04060A]"></canvas>
-            </div>
-            <p class="text-[10px] text-slate-400 text-center">Cyan patches = Retained Salient Tokens; Dark = Pruned Background</p>
-          </div>
+        <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-5 border border-slate-800 space-y-5">
+          <h3 class="text-xs uppercase tracking-wider text-slate-400 font-bold">Hypothetical scenario controls</h3>
+          <div class="space-y-2"><div class="flex justify-between gap-3 text-xs"><label for="sim-slider-sparsity">Token pruning ratio</label><output id="sim-sparsity-val" for="sim-slider-sparsity" class="font-mono text-cyan-300">65% pruned</output></div><input id="sim-slider-sparsity" type="range" min="0" max="85" value="65" class="w-full accent-cyan-400"><div class="flex justify-between text-[10px] text-slate-400"><span>0% (dense)</span><span>85% pruned</span></div></div>
+          <div class="space-y-2"><div class="flex justify-between gap-3 text-xs"><label for="sim-slider-window">Hypothetical temporal window</label><output id="sim-window-val" for="sim-slider-window" class="font-mono text-indigo-300">64 frames</output></div><input id="sim-slider-window" type="range" min="16" max="128" step="16" value="64" class="w-full accent-indigo-400"></div>
+          <fieldset class="space-y-2"><legend class="text-xs mb-2">Hypothetical precision setting</legend><div id="sim-quant-group" class="grid grid-cols-3 gap-2"><button data-quant="fp16" class="sim-quant-btn py-2 rounded-lg text-xs bg-slate-800 text-slate-400 border border-slate-700">FP16</button><button data-quant="int8" class="sim-quant-btn py-2 rounded-lg text-xs bg-cyan-950 text-cyan-300 border border-cyan-800">INT8</button><button data-quant="fp4" class="sim-quant-btn py-2 rounded-lg text-xs bg-slate-800 text-slate-400 border border-slate-700">FP4</button></div></fieldset>
+          <div class="space-y-2"><p class="text-xs font-semibold">Synthetic token diagram · 16×10 grid</p><div class="rounded-xl bg-black/40 p-3 flex justify-center"><canvas id="canvas-attention-grid" width="220" height="140" role="img" aria-label="Synthetic token retention pattern, not a measured attention map"></canvas></div><p class="text-[11px] text-slate-400">Cyan marks illustrative retained tokens. This pattern is drawn in the browser and is not extracted from a model.</p></div>
         </div>
-
-        <!-- Live Metrics & Chart Column (7 cols) -->
-        <div class="lg:col-span-7 space-y-5 flex flex-col justify-between">
-          <!-- Metric Cards Grid -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-              <div class="text-[10px] text-slate-400 font-medium">Inference Latency</div>
-              <div id="metric-latency" class="text-xl font-bold font-mono text-cyan-400 mt-0.5">14.2 ms</div>
-              <div id="metric-latency-delta" class="text-[10px] text-emerald-400">4.1x Real-Time</div>
-            </div>
-            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-              <div class="text-[10px] text-slate-400 font-medium">Reconstruction PSNR</div>
-              <div id="metric-psnr" class="text-xl font-bold font-mono text-indigo-400 mt-0.5">38.4 dB</div>
-              <div class="text-[10px] text-slate-400">Perceptual Loss: 0.021</div>
-            </div>
-            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-              <div class="text-[10px] text-slate-400 font-medium">KV-Cache Footprint</div>
-              <div id="metric-memory" class="text-xl font-bold font-mono text-amber-400 mt-0.5">2.1 GB</div>
-              <div id="metric-mem-saved" class="text-[10px] text-emerald-400">-76% VRAM</div>
-            </div>
-            <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
-              <div class="text-[10px] text-slate-400 font-medium">Effective Throughput</div>
-              <div id="metric-throughput" class="text-xl font-bold font-mono text-fuchsia-400 mt-0.5">70.4 FPS</div>
-              <div class="text-[10px] text-cyan-400">Broadcast Ready</div>
-            </div>
+        <div class="lg:col-span-7 space-y-5">
+          <div class="grid grid-cols-2 gap-3">
+<div class="bg-slate-900 p-4 rounded-xl border border-slate-800"><p class="text-xs text-slate-400">Synthetic latency</p><div id="metric-latency" class="text-2xl font-mono font-bold text-cyan-300 mt-1">— ms</div><p id="metric-latency-delta" class="text-[11px] text-slate-400 mt-1">Synthetic comparison</p></div>
+<div class="bg-slate-900 p-4 rounded-xl border border-slate-800"><p class="text-xs text-slate-400">Synthetic PSNR</p><div id="metric-psnr" class="text-2xl font-mono font-bold text-cyan-300 mt-1">— dB</div><p class="text-[11px] text-slate-400 mt-1">Formula output; not image quality measured on data</p></div>
+<div class="bg-slate-900 p-4 rounded-xl border border-slate-800"><p class="text-xs text-slate-400">Synthetic memory</p><div id="metric-memory" class="text-2xl font-mono font-bold text-cyan-300 mt-1">— GB</div><p id="metric-mem-saved" class="text-[11px] text-slate-400 mt-1">Synthetic comparison</p></div>
+<div class="bg-slate-900 p-4 rounded-xl border border-slate-800"><p class="text-xs text-slate-400">Synthetic throughput</p><div id="metric-throughput" class="text-2xl font-mono font-bold text-cyan-300 mt-1">— FPS</div><p class="text-[11px] text-slate-400 mt-1">Formula output; not production performance</p></div>
           </div>
-
-          <!-- Dual Axis Chart (Latency vs Fidelity) -->
-          <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-slate-200">Pareto Frontier: Latency (ms) vs. Video Quality (PSNR dB)</span>
-              <span class="text-[10px] font-mono text-cyan-400">Optimal Operating Point</span>
-            </div>
-            <div class="relative h-60">
-              <canvas id="chart-sim-pareto"></canvas>
-            </div>
-          </div>
+          <div class="bg-slate-900 p-4 rounded-xl border border-slate-800"><h3 class="text-xs font-bold text-slate-200">Synthetic trade-off curves · current window and precision</h3><p class="text-[11px] text-slate-400 mt-1">Generated from the same formulas as the cards; no experimentally established optimum.</p><div class="relative h-60 mt-3"><canvas id="chart-sim-pareto" role="img" aria-label="Synthetic latency and PSNR across hypothetical pruning ratios"></canvas></div></div>
         </div>
-
       </div>
+      <details class="bg-slate-900 rounded-xl p-4 border border-slate-800 text-xs text-slate-300"><summary class="font-semibold text-cyan-300 cursor-pointer">Model assumptions and limits</summary><p class="mt-3">The model assigns made-up baseline constants and precision multipliers, then changes them with pruning and window size. PSNR is a synthetic penalty curve; throughput is derived from synthetic latency. These choices demonstrate interactions, not validated relationships or predictions for any architecture.</p><p class="mt-2">A real evaluation would need a specified model, data, hardware, reproducible runs, and measured task quality. None is supplied by this prototype.</p></details>
     </section>
-
-    <!-- SECTION 2: TARGET LAB SYNERGY & 12-MONTH RESEARCH AGENDA -->
-    <section class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-800 space-y-6">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-        <div>
-          <h2 class="text-xl font-bold text-white flex items-center gap-2">
-            <i data-lucide="git-merge" class="w-5 h-5 text-indigo-400"></i>
-            Target Lab Synergy & Proposed 12-Month Research Deliverables
-          </h2>
-          <p class="text-xs text-slate-400">Immediate, self-directed research execution mapped to MIT and Stanford faculty milestones.</p>
-        </div>
-        <span class="text-xs font-mono px-2.5 py-1 rounded bg-indigo-950/80 text-indigo-300 border border-indigo-800">Zero-Handholding Track</span>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Quarter 1 & 2 -->
-        <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-3">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-cyan-400 font-mono">MONTHS 1 – 4</span>
-            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">FOUNDATION</span>
-          </div>
-          <h3 class="font-bold text-white text-sm">Streaming Codec Benchmarks on Torralba Vision Datasets</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Implement subquadratic continuous-time tokenizers on high-framerate multimodal benchmarks. Benchmark latency gains against vanilla Video-LLaVA and Sora-style spatiotemporal patch embeddings.
-          </p>
-          <div class="text-[11px] font-mono text-slate-400 pt-2 border-t border-slate-800">
-            Target Output: Workshop Paper at CVPR / NeurIPS.
-          </div>
-        </div>
-
-        <!-- Quarter 3 -->
-        <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-3">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-indigo-400 font-mono">MONTHS 5 – 8</span>
-            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">SCALING</span>
-          </div>
-          <h3 class="font-bold text-white text-sm">Asynchronous KV-Cache Pruning with Liquid State-Space Nets</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Collaborate with Daniela Rus / Liquid AI frameworks to design state-space recurrent memory for infinite-horizon video streaming, removing GPU memory bounds entirely.
-          </p>
-          <div class="text-[11px] font-mono text-slate-400 pt-2 border-t border-slate-800">
-            Target Output: Full Conference Paper at ICLR.
-          </div>
-        </div>
-
-        <!-- Quarter 4 -->
-        <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-3">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-fuchsia-400 font-mono">MONTHS 9 – 12</span>
-            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px]">DEPLOYMENT</span>
-          </div>
-          <h3 class="font-bold text-white text-sm">Open-Source Distributed Streaming Model Release</h3>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Release an end-to-end open-source pipeline linking camera/sensor RTSP ingestion directly to real-time generative world simulation at 60 FPS on consumer hardware.
-          </p>
-          <div class="text-[11px] font-mono text-slate-400 pt-2 border-t border-slate-800">
-            Target Output: Open-Source GitHub Repository & arXiv Preprint.
-          </div>
-        </div>
-      </div>
+    <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+      <div><p class="text-xs uppercase tracking-wider text-indigo-300">Self-study technical concept notes</p><h2 class="text-xl font-bold mt-2">Questions to investigate, not preprints or research results</h2></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5"><article class="rounded-xl p-5 bg-slate-900 border border-slate-800"><h3 class="font-bold text-cyan-300">Token selection &amp; information loss</h3><p class="text-sm text-slate-300 mt-2">What information might be lost when a system retains fewer tokens? How would you evaluate whether a smaller representation still serves a specific user task?</p><p class="text-xs text-slate-400 mt-3">Learning exercise: define a task, baseline, and failure cases before proposing a pruning strategy. This page contains no implementation or experiment establishing a gain.</p></article><article class="rounded-xl p-5 bg-slate-900 border border-slate-800"><h3 class="font-bold text-indigo-300">Precision, memory &amp; evaluation</h3><p class="text-sm text-slate-300 mt-2">How would you investigate changes in memory use, responsiveness, and task quality at different numerical precisions? Which constraints belong to the model, hardware, or surrounding workflow?</p><p class="text-xs text-slate-400 mt-3">Learning exercise: write an evaluation plan and identify the evidence needed. The sandbox's coefficients are illustrative, not findings.</p></article></div>
     </section>
-
-    <!-- SECTION 3: PROPOSED PUBLICATIONS & WHITE PAPERS -->
-    <section class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-800 space-y-6">
-      <div class="pb-3 border-b border-slate-800">
-        <h2 class="text-xl font-bold text-white flex items-center gap-2">
-          <i data-lucide="book-open" class="w-5 h-5 text-cyan-400"></i>
-          Target Research Proposals & Working Preprints
-        </h2>
-        <p class="text-xs text-slate-400">Formal technical proposals prepared for faculty discussion.</p>
-      </div>
-
-      <div class="space-y-4">
-        <!-- Proposal 1 -->
-        <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 transition-all space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-bold text-white text-base">
-              1. StreamingWorld: Zero-Latency Autoregressive Video Diffusion via Asynchronous KV-Cache Pruning
-            </h3>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-cyan-950 text-cyan-300 border border-cyan-800">
-              PROPOSED THESIS PRE-PRINT
-            </span>
-          </div>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            <strong>Abstract:</strong> Autoregressive video generation models suffer from $O(N^2)$ attention scaling as context length increases across temporal frames. We present an asynchronous token-pruning formulation that leverages high-throughput broadcast transport protocols (MPEG-TS/SRT) to dynamically discard redundant spatial-temporal latents. Experiments demonstrate a 4.2x speedup on 1080p video streams with less than 0.3 dB loss in reconstruction PSNR.
-          </p>
-          <div class="flex items-center gap-4 text-[11px] text-slate-400 pt-1 font-mono">
-            <span>Primary Focus: Scalable Foundation Models</span>
-            <span>Synergy: Stanford CRFM (Liang) / MIT CSAIL (Torralba)</span>
-          </div>
-        </div>
-
-        <!-- Proposal 2 -->
-        <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-indigo-500/40 transition-all space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="font-bold text-white text-base">
-              2. Neural Codecs as Discrete Semantic Tokenizers for Real-Time Robot World Models
-            </h3>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-950 text-indigo-300 border border-indigo-800">
-              SYSTEMS ARCHITECTURE PAPER
-            </span>
-          </div>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            <strong>Abstract:</strong> Robotic perception requires sub-50ms world modeling to guarantee physical safety. By reframing broadcast hardware codecs (H.265/AV1) into discrete vector-quantized neural latents, we construct a compact world state representation that reduces bandwidth requirements by 88% while preserving fine physical interaction boundaries.
-          </p>
-          <div class="flex items-center gap-4 text-[11px] text-slate-400 pt-1 font-mono">
-            <span>Primary Focus: Embodied AI & Robotics</span>
-            <span>Synergy: UC Berkeley BAIR (Abbeel) / MIT CSAIL (Rus)</span>
-          </div>
-        </div>
-      </div>
+    <section class="glass-card rounded-2xl p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col sm:flex-row gap-5 items-start"><figure class="shrink-0 w-28"><img src="assets/watermarked_img_12881645077841999404.jpg" width="1024" height="1024" alt="Concept illustration of a person with a digital network overlay" class="w-28 h-28 rounded-xl object-cover border border-slate-700"><figcaption class="text-[10px] text-slate-400 mt-2">Concept artwork, not a profile photo.</figcaption></figure><div><p class="text-xs uppercase tracking-wider text-cyan-300">Employment direction</p><h2 class="text-xl sm:text-2xl font-bold mt-2">Enterprise AI Solutions Value Proposition</h2><p class="text-sm text-slate-300 mt-3">Connect enterprise and systems context to useful AI solutions: understand the workflow, explain the trade-offs, and help turn a promising demonstration into an evaluation people can trust.</p><p class="text-xs text-slate-400 mt-2">This is a positioning framework to substantiate with your own work, not a claim of completed projects or guaranteed business results.</p></div></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4"><article class="bg-slate-900 p-4 rounded-xl border border-slate-800"><h3 class="font-bold text-sm">Understand the problem</h3><p class="text-xs text-slate-300 mt-2">Describe the customer workflow, its constraints, and where AI might be useful. Ground the story in actual examples.</p></article><article class="bg-slate-900 p-4 rounded-xl border border-slate-800"><h3 class="font-bold text-sm">Translate &amp; evaluate</h3><p class="text-xs text-slate-300 mt-2">Explain technical choices clearly, propose a bounded pilot, and separate assumptions from measured outcomes.</p></article><article class="bg-slate-900 p-4 rounded-xl border border-slate-800"><h3 class="font-bold text-sm">Support adoption</h3><p class="text-xs text-slate-300 mt-2">Plan integration, user feedback, handoffs, and iteration so learning can compound across real enterprise use cases.</p></article></div>
+      <blockquote class="border-l-2 border-cyan-500 pl-4 text-sm text-slate-300">“I built this self-study prototype while exploring graduate programs. I decided not to pursue a program and instead focus on employment at a leading AI solutions vendor, where I want to compound enterprise/systems leverage, move quickly from learning to application, and work close to evolving AI capabilities.”</blockquote>
     </section>
-
-    <!-- SECTION 4: STRATEGIC ENDORSEMENTS & RECOMMENDATION MATRIX -->
-    <section class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-800 space-y-6">
-      <div class="pb-3 border-b border-slate-800">
-        <h2 class="text-xl font-bold text-white flex items-center gap-2">
-          <i data-lucide="users" class="w-5 h-5 text-amber-400"></i>
-          Strategic Recommendation Architecture
-        </h2>
-        <p class="text-xs text-slate-400">Three distinct letters covering research novelty, systems scale, and executive execution.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-2">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-cyan-950 flex items-center justify-center text-cyan-400 font-bold text-xs">LoR 1</div>
-            <div>
-              <div class="text-xs font-bold text-white">Academic CS / Math Professor</div>
-              <div class="text-[10px] text-slate-400">Foundational Rigor</div>
-            </div>
-          </div>
-          <p class="text-xs text-slate-300 mt-2">
-            Validates algorithmic proficiency, mathematical modeling of optimization functions, and capacity for rigorous peer-reviewed scholarship.
-          </p>
-        </div>
-
-        <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-2">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-indigo-950 flex items-center justify-center text-indigo-400 font-bold text-xs">LoR 2</div>
-            <div>
-              <div class="text-xs font-bold text-white">VP of Engineering (Media Tech)</div>
-              <div class="text-[10px] text-slate-400">Petabyte Systems Scale</div>
-            </div>
-          </div>
-          <p class="text-xs text-slate-300 mt-2">
-            Attests to rare ability to design and operate petabyte-scale distributed streaming architectures under rigid 99.999% uptime constraints.
-          </p>
-        </div>
-
-        <div class="bg-slate-900/80 p-5 rounded-2xl border border-slate-800 space-y-2">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-amber-950 flex items-center justify-center text-amber-400 font-bold text-xs">LoR 3</div>
-            <div>
-              <div class="text-xs font-bold text-white">AI Research Lab Collaborator</div>
-              <div class="text-[10px] text-slate-400">Execution Speed & Taste</div>
-            </div>
-          </div>
-          <p class="text-xs text-slate-300 mt-2">
-            Confirms independent research execution, speed of prototyping in PyTorch/CUDA, and keen research taste for high-impact problems.
-          </p>
-        </div>
-      </div>
-    </section>
-
   </main>
-
-  <!-- ===================================== -->
-  <!-- MODALS & OVERLAYS                    -->
-  <!-- ===================================== -->
-
-  <!-- Modal: Schedule Briefing / Contact -->
-  <div id="modal-schedule" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="glass-card max-w-lg w-full rounded-2xl p-6 border border-cyan-500/40 space-y-5 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <i data-lucide="calendar" class="w-4 h-4 text-cyan-400"></i>
-          Connect with Candidate (Seamus Kelleher)
-        </h3>
-        <button id="btn-close-schedule-modal" class="text-slate-400 hover:text-white p-1 rounded-lg">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="space-y-3 text-xs text-slate-300">
-        <p>
-          Thank you for reviewing this research dossier. If you are a faculty member, admissions committee member, or lab lead at MIT, Stanford, Berkeley, or an allied AI research institution, I would be delighted to share our pre-print report or discuss potential alignment.
-        </p>
-
-        <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-2 font-mono">
-          <div class="flex justify-between">
-            <span class="text-slate-400">Direct Email:</span>
-            <span class="text-cyan-300 font-semibold">skelleher.ai.research@gmail.com</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Location:</span>
-            <span class="text-slate-200">Brooklyn, NY (Available for MIT / Stanford campus visits)</span>
-          </div>
-          <div class="flex justify-between">
-            <span class="text-slate-400">Application Cycle:</span>
-            <span class="text-slate-200">Fall 2027 / 2028 Academic Year</span>
-          </div>
-        </div>
-
-        <div class="space-y-1.5 pt-2">
-          <label class="text-xs font-semibold text-slate-300">Leave a Note or Lab Research Invitation:</label>
-          <textarea id="modal-note-input" rows="3" placeholder="e.g., Interested in your StreamingWorld architecture; let's chat next Tuesday..." class="w-full bg-slate-900 text-slate-200 p-2.5 rounded-lg border border-slate-700 text-xs outline-none focus:border-cyan-500"></textarea>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-end gap-2 pt-2">
-        <button id="btn-modal-cancel" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-white bg-slate-800">
-          Close
-        </button>
-        <button id="btn-modal-send" class="px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-cyan-600 hover:bg-cyan-500 transition-all flex items-center gap-1.5">
-          <i data-lucide="send" class="w-3.5 h-3.5"></i>
-          <span>Send Notification</span>
-        </button>
-      </div>
-    </div>
+  <div id="modal-schedule" role="dialog" aria-modal="true" aria-labelledby="about-title" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="glass-card max-w-lg w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5 border border-cyan-800"><div class="flex justify-between items-start gap-3"><h2 id="about-title" class="font-bold">About This Self-Study Prototype</h2><button id="btn-close-schedule-modal" aria-label="Close About" class="px-2 text-slate-400 hover:text-white">✕</button></div><p class="text-sm text-slate-300">Built while evaluating graduate programs versus industry. The conclusion is to pursue employment at a leading AI solutions vendor for velocity, compounding enterprise/systems leverage, and frontier access. The conceptual model uses synthetic trade-offs; it is not live research.</p><p class="text-xs text-slate-400">This is a browser-only local scratchpad. Notes remain in this open page until refresh or closure. Nothing is submitted, emailed, or sent to an AI model. External libraries and fonts load over the network.</p><div class="space-y-2"><label for="modal-note-input" class="text-xs font-semibold">Private notes for this session</label><textarea id="modal-note-input" rows="4" placeholder="What should I investigate next?" class="w-full rounded-xl p-3 text-sm bg-slate-900 border border-slate-700"></textarea></div><div class="flex justify-end gap-2"><button id="btn-modal-cancel" class="px-3 py-2 text-xs rounded-lg bg-slate-800">Close</button><button id="btn-modal-send" class="px-3 py-2 text-xs rounded-lg bg-cyan-600">Keep note &amp; close</button></div></div>
   </div>
-
-  <!-- Modal: Export Dossier -->
-  <div id="modal-export" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="glass-card max-w-md w-full rounded-2xl p-6 border border-slate-800 space-y-5 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <i data-lucide="download" class="w-4 h-4 text-cyan-400"></i>
-          Export Application Dossier
-        </h3>
-        <button id="btn-close-export-modal" class="text-slate-400 hover:text-white p-1 rounded-lg">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <p class="text-xs text-slate-300">
-        Download your structured research proposal, statement of purpose, and institutional alignment matrix.
-      </p>
-
-      <div class="space-y-2.5">
-        <button id="btn-dl-sop-md" class="w-full p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/50 flex items-center justify-between text-xs transition-all">
-          <div class="flex items-center gap-2.5">
-            <i data-lucide="file-text" class="w-4 h-4 text-cyan-400"></i>
-            <span class="font-semibold text-slate-200">Statement of Purpose (.md)</span>
-          </div>
-          <span class="text-slate-400 font-mono">Markdown</span>
-        </button>
-
-        <button id="btn-dl-dossier-summary" class="w-full p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-indigo-500/50 flex items-center justify-between text-xs transition-all">
-          <div class="flex items-center gap-2.5">
-            <i data-lucide="award" class="w-4 h-4 text-indigo-400"></i>
-            <span class="font-semibold text-slate-200">Complete Research Dossier Summary</span>
-          </div>
-          <span class="text-slate-400 font-mono">Text Dossier</span>
-        </button>
-
-        <button id="btn-print-dossier" class="w-full p-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-fuchsia-500/50 flex items-center justify-between text-xs transition-all">
-          <div class="flex items-center gap-2.5">
-            <i data-lucide="printer" class="w-4 h-4 text-fuchsia-400"></i>
-            <span class="font-semibold text-slate-200">Print / Save as PDF</span>
-          </div>
-          <span class="text-slate-400 font-mono">Browser Print</span>
-        </button>
-      </div>
-    </div>
+  <div id="modal-export" role="dialog" aria-modal="true" aria-labelledby="export-title" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="glass-card max-w-md w-full rounded-2xl p-6 space-y-4"><div class="flex justify-between gap-3"><h2 id="export-title" class="font-bold">Export your evaluation</h2><button id="btn-close-export-modal" aria-label="Close export" class="px-2 text-slate-400">✕</button></div><p class="text-xs text-slate-400">Save the current drafts to your device. Exports retain the prototype and synthetic-model context.</p><button id="btn-dl-sop-md" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Current decision brief (.md)</button><button id="btn-dl-dossier-summary" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Current evaluation summary (.txt)</button><button id="btn-print-dossier" class="w-full p-3 rounded-xl text-sm bg-slate-900 border border-slate-700 text-left">Print Sandbox &amp; Verdict / save PDF</button></div>
   </div>
-
-  <!-- Modal: Admissions Guide / Playbook -->
-  <div id="modal-guide" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
-    <div class="glass-card max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 border border-slate-800 space-y-5 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
-        <h3 class="text-base font-bold text-white flex items-center gap-2">
-          <i data-lucide="book-marked" class="w-5 h-5 text-indigo-400"></i>
-          The MIT & Stanford AI Admissions Playbook
-        </h3>
-        <button id="btn-close-guide-modal" class="text-slate-400 hover:text-white p-1 rounded-lg">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="space-y-4 text-xs text-slate-300 leading-relaxed">
-        <div class="bg-cyan-950/30 p-3.5 rounded-xl border border-cyan-800/40">
-          <h4 class="font-bold text-cyan-300 text-sm mb-1">Rule 1: Never Apply as a "Generalist"</h4>
-          <p>
-            AdComs at MIT and Stanford do not admit "good students" to learn AI. PIs admit specific individuals who can accelerate their current grant-funded research pipelines. Your application must present a hyper-specific research hypothesis.
-          </p>
-        </div>
-
-        <div class="bg-indigo-950/30 p-3.5 rounded-xl border border-indigo-800/40">
-          <h4 class="font-bold text-indigo-300 text-sm mb-1">Rule 2: Show, Don't Tell (The Working Artifact)</h4>
-          <p>
-            99% of applicants write long essays about their passion for AI. When you include an interactive, working research simulator (like our Multimodal Token Pruning Sandbox), faculty can immediately see that you build, benchmark, and understand systems reality.
-          </p>
-        </div>
-
-        <div class="bg-amber-950/30 p-3.5 rounded-xl border border-amber-800/40">
-          <h4 class="font-bold text-amber-300 text-sm mb-1">Rule 3: Frame Industry Experience as an Unfair Advantage</h4>
-          <p>
-            Standard academic applicants have never seen a petabyte of video traffic or dealt with real-world streaming latency. Positioning your enterprise media infrastructure background as the missing systems foundation for world models turns an unconventional background into your greatest asset.
-          </p>
-        </div>
-      </div>
-
-      <div class="flex justify-end pt-2">
-        <button id="btn-guide-got-it" class="px-4 py-2 rounded-lg text-xs font-semibold bg-cyan-600 hover:bg-cyan-500 text-white">
-          Understood, Let's Execute
-        </button>
-      </div>
-    </div>
+  <div id="modal-guide" role="dialog" aria-modal="true" aria-labelledby="guide-title" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="glass-card max-w-xl w-full max-h-[85vh] overflow-y-auto rounded-2xl p-6 space-y-5"><div class="flex justify-between gap-3"><h2 id="guide-title" class="font-bold">Use the evaluator for your own decision</h2><button id="btn-close-guide-modal" aria-label="Close guide" class="px-2 text-slate-400">✕</button></div><ol class="list-decimal pl-5 space-y-3 text-sm text-slate-300"><li>Set your priorities and compare paths. The sliders describe preferences; they do not score admission or hiring prospects.</li><li>Use the industry rationale as an example conclusion. Replace placeholders in the brief and outreach draft with your own evidence and reasoning.</li><li>Explore the conceptual model as a learning exercise. Every output is synthetic and no real model or dataset is evaluated.</li><li>Download your current notes before refreshing. Drafts and scratchpad notes stay only in this open page.</li></ol><button id="btn-guide-got-it" class="px-4 py-2 rounded-lg text-xs bg-cyan-600">Start evaluating</button></div>
   </div>
-
-  <!-- Footer -->
-  <footer class="border-t border-slate-900 bg-[#04060A] py-6 px-4 text-center text-xs text-slate-500">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <span class="font-bold text-slate-400">SYNAPSE AI</span>
-        <span>·</span>
-        <span>Elite Admissions Strategy & Interactive Faculty Dossier</span>
-      </div>
-      <div>
-        Engineered for MIT CSAIL, Stanford SAIL/HAI, CMU SCS, UC Berkeley BAIR
-      </div>
-    </div>
-  </footer>
-
-  <!-- ===================================== -->
-  <!-- JAVASCRIPT APPLICATION LOGIC          -->
-  <!-- ===================================== -->
+  <footer class="border-t border-slate-800 py-6 px-4 text-center text-xs text-slate-400"><p>SYNAPSE AI · AI Grad Program vs. Industry Path Evaluator</p><p class="mt-2">A self-study prototype built by Seamus Kelleher while exploring graduate programs. Current direction: employment at a leading AI solutions vendor.</p></footer>
   <script>
-    // Initialize Lucide Icons
+    // All drafts and notes live only in this page session. No messages or model requests are sent.
+    const byId = id => document.getElementById(id);
+    const priorityKeys = ['thesis', 'systems', 'multimodal', 'faculty', 'leadership'];
+    const priorityLabels = ['Learning velocity', 'Enterprise / systems leverage', 'Applied AI depth', 'Frontier access', 'Research depth'];
+    const prototypeContext = 'Self-study prototype built while evaluating graduate programs versus industry. The project conclusion is to NOT pursue a graduate program and instead pursue employment at a leading AI solutions vendor for velocity, compounding enterprise/systems leverage, and frontier access. This is a personal decision framework, not a universal ranking or a promise about any employer.';
+    const modelContext = 'Illustrative Conceptual Model (Synthetic Trade-offs). All simulator values come from invented browser formulas. No model inference, dataset evaluation, hardware measurement, or live lab benchmarking occurs.';
+
     function updateIcons() {
-      if (window.lucide) {
-        window.lucide.createIcons();
-      }
+      if (window.lucide) window.lucide.createIcons();
     }
 
-    // Toast Notification System
     function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      toast.className = 'pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl text-xs font-semibold shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 ' + 
-        (type === 'success' ? 'bg-cyan-950 text-cyan-200 border border-cyan-700' : 
-         type === 'warning' ? 'bg-amber-950 text-amber-200 border border-amber-700' : 
-         'bg-slate-900 text-slate-200 border border-slate-700');
-      
-      const icon = type === 'success' ? 'check-circle' : 'info';
-      toast.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 text-cyan-400"></i><span>${message}</span>`;
-      container.appendChild(toast);
-      updateIcons();
-
-      requestAnimationFrame(() => {
-        toast.classList.remove('translate-y-2', 'opacity-0');
-      });
-
-      setTimeout(() => {
-        toast.classList.add('translate-y-2', 'opacity-0');
-        setTimeout(() => toast.remove(), 300);
-      }, 3500);
+      toast.className = 'pointer-events-auto px-4 py-3 rounded-xl text-xs font-semibold shadow-2xl ' +
+        (type === 'warning' ? 'bg-amber-950 text-amber-200 border border-amber-700' : 'bg-cyan-950 text-cyan-200 border border-cyan-700');
+      toast.setAttribute('role', 'status');
+      toast.textContent = message;
+      byId('toast-container').replaceChildren(toast);
+      setTimeout(() => toast.remove(), 4500);
     }
 
-    // Predefined SOP Section Content Templates
-    const sopTemplates = {
-      hook: `The central barrier to scaling next-generation generative world models is not model depth, but the physics of data transport and latency. While foundational architectures like Sora and Video-LLaVA have demonstrated impressive zero-shot synthesis, their reliance on dense quadratic spatial-temporal token sequences creates an untenable compute and latency bottleneck when deployed on continuous real-time streams. As video comprises over 82% of all internet traffic, autonomous perception systems cannot afford 500-millisecond autoregressive generation cycles. My research objective is to bridge large-scale distributed streaming pipelines with subquadratic foundation model architectures, designing continuous-time neural video tokenizers that achieve real-time (sub-30ms) perception and generation without sacrificing perceptual fidelity.`,
-      
-      provenance: `My technical foundation is grounded in architecting enterprise-scale video workflows, distributed streaming protocols, and high-throughput media SaaS pipelines. In managing systems responsible for continuous multi-gigabit video ingestion, I have developed deep intuition for latency bounds, hardware-accelerated transcoding (HEVC/AV1), and network buffer management under strict 99.999% uptime constraints. While conventional computer science candidates approach multimodal models purely through the lens of static PyTorch scripts on CIFAR benchmarks, my background provides a concrete understanding of distributed data movement and hardware bottlenecks at petabyte scale. This systems-first perspective directly informs my approach to foundation model efficiency, where tokenization and KV-cache management must reflect physical memory bandwidth limits.`,
-      
-      research: `At MIT CSAIL / Stanford SAIL, I propose investigating "StreamingWorld": an autoregressive multimodal architecture featuring dynamic, latency-bounded token sparsification. Traditional vision transformers assign equal computational budget to static background pixels and high-velocity foreground dynamics. I propose formulating spatial-temporal token retention as a continuous temporal manifold optimization problem, discarding up to 70% of redundant latents via asynchronous KV-cache pruning. Preliminary simulations on high-frame-rate sequences demonstrate a 4.1x inference speedup with under 0.4 dB degradation in reconstruction PSNR. In the first year, I plan to extend this methodology to continuous-time state-space models (Mamba/S4), eliminating quadratic attention constraints entirely for infinite-horizon video streams.`,
-      
-      pi: `I am specifically seeking to join the research groups of Prof. Antonio Torralba and Prof. Phillip Isola at MIT CSAIL (or Prof. Percy Liang and Prof. Christopher Ré at Stanford). Prof. Torralba’s pioneering work on continuous visual representations and spatial-temporal world models provides the exact theoretical scaffolding required for continuous tokenization. Furthermore, Prof. Christopher Ré’s research in subquadratic architectures (FlashAttention and Mamba) aligns directly with my goal of engineering hardware-efficient neural codecs. In your laboratory, I will take full ownership of the distributed video inference testbed, requiring zero onboarding overhead to conduct multi-node training experiments.`,
-      
-      vision: `Looking ahead, real-time multimodal intelligence will serve as the cognitive foundation for autonomous physical agents, robotics, and synthetic media provenance. By merging high-throughput distributed media engineering with frontier deep learning theory, my ultimate ambition is to lead an advanced AI research laboratory that delivers open, efficient, and deployable world foundation models capable of continuous perception in high-stakes physical environments.`
-    };
+    async function copyText(text, successMessage) {
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(text);
+      } catch (_) {
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('aria-label', 'Text to copy');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        const previousFocus = document.activeElement;
+        helper.select();
+        let copied = false;
+        try { copied = document.execCommand('copy'); } catch (_) { copied = false; }
+        helper.remove();
+        if (previousFocus) previousFocus.focus();
+        if (!copied) {
+          showToast('Copy was blocked. Select the draft and copy it manually.', 'warning');
+          return;
+        }
+      }
+      showToast(successMessage, 'success');
+    }
 
+    function downloadText(text, filename, mime) {
+      const url = URL.createObjectURL(new Blob([text], { type: mime + ';charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Download prepared from your current page-session draft.', 'success');
+    }
+
+    const sopTemplates = {
+      hook: `Name: [Your Name]\n\nI am evaluating graduate programs against employment in the AI industry. My current decision: [your decision and why].\n\nThe starting conclusion explored by this self-study prototype is to NOT pursue a graduate program and instead seek employment at a leading AI solutions vendor. Its priorities are velocity, compounding enterprise/systems leverage, and frontier access. I will test that reasoning against my own goals and constraints.`,
+      provenance: `My relevant enterprise and systems experience: [describe only work you have actually done].\n\nEvidence I can share: [project, responsibility, outcome, and a verifiable link where appropriate].\n\nHow that experience might transfer to an AI solutions role: [customer problem, workflow, integration, or adoption challenge].\n\nGaps I still need to address: [skills or experience to develop].`,
+      research: `Self-study questions I want to understand: [technical concepts and practical use cases].\n\nA small learning project: [scope, input, and intended output].\n\nEvidence of progress: [what I can actually build, explain, or evaluate].\n\nThe token-pruning sandbox in this prototype is an Illustrative Conceptual Model (Synthetic Trade-offs). Its numbers are invented formula outputs, not measured research results, production benchmarks, or evidence of my capabilities.`,
+      pi: `Path I am evaluating: [program or industry role].\n\nQuestions about velocity: How quickly could I build, learn from feedback, and take responsibility?\n\nQuestions about leverage: How would my existing enterprise/systems experience compound in this setting?\n\nQuestions about frontier access: What tools, technical colleagues, and customer problems would I actually work with?\n\nQuestions about trade-offs: What are the time commitments, costs, role requirements, and limits on that access?\n\nEvidence still needed: [specific conversations, role details, or program information].`,
+      vision: `My decision: [Your Name]'s next step is [chosen path].\n\nWhy this path fits: [reasons supported by your priorities and evidence].\n\nNext action: [one concrete step].\n\nWhat would change my mind: [new evidence or changed constraints].\n\nThe builder's conclusion is to pursue employment at a leading AI solutions vendor instead of a graduate program. My own decision can differ; this tool records a reflection rather than calculating a guaranteed outcome.`
+    };
+    const sectionTitles = {
+      hook: '1. Decision & priorities',
+      provenance: '2. Enterprise / systems evidence',
+      research: '3. Self-study concept notes',
+      pi: '4. Path questions & trade-offs',
+      vision: '5. Verdict & next action'
+    };
+    const decisionDrafts = { ...sopTemplates };
     let activeSopSec = 'hook';
 
-    // School Selection Data
     const schoolTargetData = {
-      mit: {
-        name: "MIT CSAIL & EECS",
-        pi: "Prof. Antonio Torralba",
-        email: "torralba@csail.mit.edu",
-        subject: "Research Inquiry: Continuous-Time Video Tokenization for World Models [Torralba Lab]",
-        angle: "Continuous-Time Video Tokenization: Merging Broadcast Transport Streams with Liquid Neural Networks for Sub-Millisecond Perception."
-      },
-      stanford: {
-        name: "Stanford SAIL & HAI",
-        pi: "Prof. Percy Liang",
-        email: "pliang@cs.stanford.edu",
-        subject: "Research Inquiry: Subquadratic KV-Cache Pruning for Streaming World Models [CRFM / SAIL]",
-        angle: "Subquadratic Multimodal Streaming: Eliminating Quadratic KV-Cache Expansion via Structured Streaming Codecs."
-      },
-      berkeley: {
-        name: "UC Berkeley (BAIR)",
-        pi: "Prof. Pieter Abbeel",
-        email: "pabbeel@cs.berkeley.edu",
-        subject: "Research Inquiry: Distributed Edge Perception for Autonomous Physical Agents [BAIR]",
-        angle: "Distributed Edge Perception for Autonomous Physical Agents via High-Throughput Neural Transcoding."
-      },
-      cmu: {
-        name: "Carnegie Mellon (SCS/LTI)",
-        pi: "Prof. Ruslan Salakhutdinov",
-        email: "rsalakhu@cs.cmu.edu",
-        subject: "Research Inquiry: Hierarchical Multimodal Memory over Million-Token Video Horizons [LTI]",
-        angle: "Hierarchical Multimodal Memory for Video Reasoning over Million-Token Streaming Horizons."
-      },
-      oxford: {
-        name: "Oxford & Cambridge AI",
-        pi: "Prof. Michael Bronstein",
-        email: "m.bronstein@ox.ac.uk",
-        subject: "Research Inquiry: Geometric Invariance in Continuous Video Manifolds [Oxford CS]",
-        angle: "Geometric Invariance in Continuous Video Manifolds: Non-Euclidean Neural Video Processing."
-      },
-      mila: {
-        name: "Mila - Quebec AI Institute",
-        pi: "Prof. Yoshua Bengio",
-        email: "yoshua.bengio@mila.quebec",
-        subject: "Research Inquiry: Causal Induction in Temporal Video Streams [Mila]",
-        angle: "Causal Induction in Temporal Video Streams: Disentangling Motion Physics from Sensory Noise."
-      }
+      researchProgram: { name: 'Research graduate program', short: 'Research program' },
+      appliedProgram: { name: 'Applied AI graduate program', short: 'Applied program' },
+      aiVendor: { name: 'AI solutions vendor', short: 'AI vendor' },
+      independentStudy: { name: 'Self-directed study', short: 'Self-study' },
+      workAndLearning: { name: 'Employer-supported learning', short: 'Work + learning' },
+      industryResearch: { name: 'Industry research role', short: 'Industry research' }
     };
+    let activeSchoolKey = 'aiVendor';
+    let selectedValueFocus = '';
+    let radarAuditChart;
+    let paretoChart;
 
-    let activeSchoolKey = 'mit';
+    function getPriorities() {
+      return priorityKeys.map(key => Number(byId('slider-' + key).value));
+    }
 
-    // Global Charts
-    let radarAuditChart = null;
-    let paretoChart = null;
-
-    // Initialize Radar Chart
     function initRadarChart() {
-      const ctx = document.getElementById('chart-radar-audit').getContext('2d');
-      const dataValues = [
-        parseInt(document.getElementById('slider-thesis').value),
-        parseInt(document.getElementById('slider-systems').value),
-        parseInt(document.getElementById('slider-multimodal').value),
-        parseInt(document.getElementById('slider-faculty').value),
-        parseInt(document.getElementById('slider-leadership').value)
-      ];
-
-      radarAuditChart = new Chart(ctx, {
+      if (!window.Chart) return;
+      radarAuditChart = new Chart(byId('chart-radar-audit').getContext('2d'), {
         type: 'radar',
         data: {
-          labels: [
-            '1. Novel Thesis',
-            '2. Systems Moat',
-            '3. Neural Video',
-            '4. PI Synergy',
-            '5. Thought Leadership'
-          ],
-          datasets: [
-            {
-              label: 'Your Current Profile',
-              data: dataValues,
-              backgroundColor: 'rgba(6, 182, 212, 0.25)',
-              borderColor: '#06b6d4',
-              pointBackgroundColor: '#22d3ee',
-              pointBorderColor: '#fff',
-              pointHoverBackgroundColor: '#fff',
-              pointHoverBorderColor: '#06b6d4',
-              borderWidth: 2
-            },
-            {
-              label: 'MIT/Stanford Median Admitted',
-              data: [82, 70, 85, 75, 72],
-              backgroundColor: 'rgba(99, 102, 241, 0.1)',
-              borderColor: 'rgba(99, 102, 241, 0.6)',
-              pointBackgroundColor: '#818cf8',
-              borderWidth: 1.5,
-              borderDash: [4, 4]
-            }
-          ]
+          labels: [['Learning', 'velocity'], ['Enterprise /', 'systems leverage'], ['Applied AI', 'depth'], ['Frontier', 'access'], ['Research', 'depth']],
+          datasets: [{ label: 'Your self-rated priorities (0–100)', data: getPriorities(), backgroundColor: 'rgba(6,182,212,0.2)', borderColor: '#22d3ee', pointBackgroundColor: '#22d3ee', borderWidth: 2 }]
         },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            r: {
-              angleLines: { color: 'rgba(255, 255, 255, 0.08)' },
-              grid: { color: 'rgba(255, 255, 255, 0.08)' },
-              pointLabels: {
-                color: '#94a3b8',
-                font: { size: 10, family: 'Inter', weight: 600 }
-              },
-              ticks: {
-                display: false,
-                min: 30,
-                max: 100,
-                stepSize: 20
-              }
-            }
-          },
-          plugins: {
-            legend: {
-              labels: {
-                color: '#cbd5e1',
-                font: { size: 11, family: 'Inter' },
-                boxWidth: 12
-              }
-            }
-          }
+          responsive: true, maintainAspectRatio: false, animation: false,
+          scales: { r: { min: 0, max: 100, grid: { color: 'rgba(255,255,255,0.08)' }, angleLines: { color: 'rgba(255,255,255,0.08)' }, pointLabels: { color: '#cbd5e1', font: { size: 10 } }, ticks: { display: false } } },
+          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } }
         }
       });
     }
 
-    // Update Radar Chart & Composite Scores
     function updateAuditScores() {
-      const thesis = parseInt(document.getElementById('slider-thesis').value);
-      const systems = parseInt(document.getElementById('slider-systems').value);
-      const multimodal = parseInt(document.getElementById('slider-multimodal').value);
-      const faculty = parseInt(document.getElementById('slider-faculty').value);
-      const leadership = parseInt(document.getElementById('slider-leadership').value);
-
-      document.getElementById('score-thesis-val').innerText = `${thesis} / 100`;
-      document.getElementById('score-systems-val').innerText = `${systems} / 100`;
-      document.getElementById('score-multimodal-val').innerText = `${multimodal} / 100`;
-      document.getElementById('score-faculty-val').innerText = `${faculty} / 100`;
-      document.getElementById('score-leadership-val').innerText = `${leadership} / 100`;
-
+      const values = getPriorities();
+      priorityKeys.forEach((key, index) => { byId('score-' + key + '-val').textContent = values[index] + ' / 100'; });
+      byId('stat-composite-score').textContent = (values.reduce((total, value) => total + value, 0) / values.length).toFixed(1);
+      byId('adcom-tier-badge').textContent = 'Self-rated priorities';
       if (radarAuditChart) {
-        radarAuditChart.data.datasets[0].data = [thesis, systems, multimodal, faculty, leadership];
+        radarAuditChart.data.datasets[0].data = values;
         radarAuditChart.update();
       }
-
-      const composite = ((thesis * 0.25) + (systems * 0.25) + (multimodal * 0.2) + (faculty * 0.15) + (leadership * 0.15)).toFixed(1);
-      document.getElementById('stat-composite-score').innerText = composite;
-
-      const badge = document.getElementById('adcom-tier-badge');
-      if (composite >= 90) {
-        badge.innerText = 'Top 0.8% Tier';
-        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
-      } else if (composite >= 80) {
-        badge.innerText = 'Top 5% Tier';
-        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40';
-      } else {
-        badge.innerText = 'Competitive Tier';
-        badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40';
-      }
     }
 
-    // Initialize Simulator Pareto Chart
+    // Invented, deterministic teaching formulas. These are not calibrated to any model or hardware.
+    function syntheticMetrics(sparsity, frames, precision) {
+      const multiplier = precision === 'fp16' ? 1 : precision === 'int8' ? 0.52 : 0.28;
+      const latency = Math.max(5.2, 58 * (1 - sparsity / 100 * 0.78) * Math.sqrt(frames / 64) * multiplier * 0.95);
+      const psnr = Math.max(28, 41.5 - sparsity * 0.065 - (precision === 'int8' ? 0.3 : precision === 'fp4' ? 1.8 : 0));
+      const memory = Math.max(0.6, 8.8 * (1 - sparsity / 100 * 0.72) * multiplier * frames / 64);
+      return { latency, psnr, memory, fps: 1000 / latency };
+    }
+
     function initParetoChart() {
-      const ctx = document.getElementById('chart-sim-pareto').getContext('2d');
-      paretoChart = new Chart(ctx, {
+      if (!window.Chart) return;
+      paretoChart = new Chart(byId('chart-sim-pareto').getContext('2d'), {
         type: 'line',
-        data: {
-          labels: ['0% (Dense)', '20%', '40%', '60%', '65%', '75%', '85% (Aggressive)'],
-          datasets: [
-            {
-              label: 'Latency (ms) [Lower is Better]',
-              data: [58.4, 44.1, 29.8, 16.5, 14.2, 11.8, 8.5],
-              borderColor: '#06b6d4',
-              backgroundColor: 'rgba(6, 182, 212, 0.1)',
-              yAxisID: 'y',
-              tension: 0.3,
-              pointRadius: 4,
-              pointBackgroundColor: '#22d3ee'
-            },
-            {
-              label: 'Video Fidelity (PSNR dB) [Higher is Better]',
-              data: [41.2, 40.8, 39.9, 38.7, 38.4, 35.8, 30.2],
-              borderColor: '#818cf8',
-              backgroundColor: 'transparent',
-              yAxisID: 'y1',
-              tension: 0.3,
-              borderDash: [4, 4],
-              pointRadius: 4,
-              pointBackgroundColor: '#818cf8'
-            }
-          ]
-        },
+        data: { labels: [], datasets: [
+          { label: 'Synthetic latency (ms)', data: [], borderColor: '#22d3ee', backgroundColor: 'rgba(6,182,212,0.1)', yAxisID: 'y', tension: 0.2, pointRadius: 3 },
+          { label: 'Synthetic PSNR (dB)', data: [], borderColor: '#a5b4fc', backgroundColor: 'transparent', yAxisID: 'y1', borderDash: [4,4], tension: 0.2, pointRadius: 3 }
+        ] },
         options: {
-          responsive: true,
-          maintainAspectRatio: false,
+          responsive: true, maintainAspectRatio: false, animation: false,
           scales: {
-            x: {
-              grid: { color: 'rgba(255, 255, 255, 0.05)' },
-              ticks: { color: '#94a3b8', font: { size: 10 } }
-            },
-            y: {
-              type: 'linear',
-              position: 'left',
-              grid: { color: 'rgba(255, 255, 255, 0.05)' },
-              ticks: { color: '#06b6d4', font: { size: 10 } },
-              title: { display: true, text: 'Latency (ms)', color: '#06b6d4', font: { size: 10 } }
-            },
-            y1: {
-              type: 'linear',
-              position: 'right',
-              grid: { drawOnChartArea: false },
-              ticks: { color: '#818cf8', font: { size: 10 } },
-              title: { display: true, text: 'PSNR (dB)', color: '#818cf8', font: { size: 10 } }
-            }
+            x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', font: { size: 10 } }, title: { display: true, text: 'Synthetic pruning setting', color: '#94a3b8' } },
+            y: { type: 'linear', position: 'left', grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#22d3ee', font: { size: 10 } }, title: { display: true, text: 'Synthetic latency (ms)', color: '#22d3ee' } },
+            y1: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, ticks: { color: '#a5b4fc', font: { size: 10 } }, title: { display: true, text: 'Synthetic PSNR (dB)', color: '#a5b4fc' } }
           },
-          plugins: {
-            legend: {
-              labels: { color: '#cbd5e1', font: { size: 10, family: 'Inter' } }
-            }
-          }
+          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 }, boxWidth: 12 } } }
         }
       });
     }
 
-    // Live Attention Map Canvas Drawing
-    function drawAttentionGrid(sparsityRatio) {
-      const canvas = document.getElementById('canvas-attention-grid');
-      if (!canvas) return;
+    function drawAttentionGrid(sparsity) {
+      const canvas = byId('canvas-attention-grid');
       const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-      const cols = 16;
-      const rows = 10;
-      const cellW = w / cols;
-      const cellH = h / rows;
-
-      ctx.clearRect(0, 0, w, h);
-
-      // Seeded pattern with salient center object (simulating video frame focal subject)
-      const pruneThreshold = sparsityRatio / 100;
-
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          // Distance from center (salience map)
-          const dx = (c - cols / 2) / (cols / 2);
-          const dy = (r - rows / 2) / (rows / 2);
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          
-          // Foreground salience score (center is highest)
-          let salience = Math.max(0, 1 - dist * 0.9);
-          // add subtle motion noise
-          salience += ((c * 3 + r * 7) % 10) * 0.03;
-
-          const isPruned = salience < pruneThreshold;
-
-          if (isPruned) {
-            // Pruned background patch
-            ctx.fillStyle = '#080c14';
-            ctx.fillRect(c * cellW, r * cellH, cellW - 1, cellH - 1);
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.03)';
-            ctx.strokeRect(c * cellW, r * cellH, cellW - 1, cellH - 1);
-          } else {
-            // Retained salient patch
-            const intensity = Math.min(1, (salience - pruneThreshold) * 2 + 0.4);
-            ctx.fillStyle = `rgba(6, 182, 212, ${intensity * 0.85})`;
-            ctx.fillRect(c * cellW, r * cellH, cellW - 1, cellH - 1);
-            ctx.strokeStyle = 'rgba(34, 211, 238, 0.4)';
-            ctx.strokeRect(c * cellW, r * cellH, cellW - 1, cellH - 1);
-          }
+      if (!ctx) return;
+      const cols = 16, rows = 10, cells = [];
+      for (let row = 0; row < rows; row++) {
+        for (let col = 0; col < cols; col++) {
+          const distance = Math.hypot((col - 7.5) / 8, (row - 4.5) / 5);
+          cells.push({ row, col, salience: Math.max(0, 1 - distance * 0.9) + ((col * 3 + row * 7) % 10) * 0.03 });
         }
+      }
+      // A fixed illustrative pattern, not attention extracted from video or a neural network.
+      cells.sort((a, b) => a.salience - b.salience);
+      const pruneCount = Math.round(cells.length * sparsity / 100);
+      const cellW = canvas.width / cols, cellH = canvas.height / rows;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      cells.forEach((cell, index) => {
+        ctx.fillStyle = index < pruneCount ? '#080c14' : `rgba(6,182,212,${Math.min(0.95, 0.3 + cell.salience * 0.6)})`;
+        ctx.fillRect(cell.col * cellW, cell.row * cellH, cellW - 1, cellH - 1);
+      });
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', `Synthetic 16 by 10 token grid: ${pruneCount} of 160 illustrative patches pruned. No image is processed.`);
+    }
+
+    function updateSimulator() {
+      const sparsity = Number(byId('sim-slider-sparsity').value);
+      const frames = Number(byId('sim-slider-window').value);
+      const chosen = document.querySelector('.sim-quant-btn[aria-pressed="true"]') || document.querySelector('.sim-quant-btn.bg-cyan-950');
+      const precision = chosen ? chosen.dataset.quant : 'int8';
+      const result = syntheticMetrics(sparsity, frames, precision);
+      const baseline = syntheticMetrics(0, frames, precision);
+      byId('sim-sparsity-val').textContent = sparsity + '% synthetic pruning';
+      byId('sim-window-val').textContent = frames + ' hypothetical frames';
+      byId('metric-latency').textContent = result.latency.toFixed(1) + ' ms';
+      byId('metric-throughput').textContent = result.fps.toFixed(1) + ' FPS';
+      byId('metric-psnr').textContent = result.psnr.toFixed(1) + ' dB';
+      byId('metric-memory').textContent = result.memory.toFixed(1) + ' GB';
+      byId('metric-latency-delta').textContent = (baseline.latency / result.latency).toFixed(1) + '× synthetic ratio';
+      byId('metric-mem-saved').textContent = Math.round((1 - result.memory / baseline.memory) * 100) + '% synthetic reduction';
+      drawAttentionGrid(sparsity);
+      if (paretoChart) {
+        const samples = [...new Set([0, 20, 40, 60, 65, 75, 85, sparsity])].sort((a, b) => a - b);
+        paretoChart.data.labels = samples.map(value => value + '%');
+        paretoChart.data.datasets[0].data = samples.map(value => Number(syntheticMetrics(value, frames, precision).latency.toFixed(1)));
+        paretoChart.data.datasets[1].data = samples.map(value => Number(syntheticMetrics(value, frames, precision).psnr.toFixed(1)));
+        paretoChart.update();
       }
     }
 
-    // Update Simulator Outputs
-    function updateSimulator() {
-      const sparsity = parseInt(document.getElementById('sim-slider-sparsity').value);
-      const windowFrames = parseInt(document.getElementById('sim-slider-window').value);
-      const quantBtn = document.querySelector('.sim-quant-btn.bg-cyan-950');
-      const quant = quantBtn ? quantBtn.getAttribute('data-quant') : 'int8';
-
-      document.getElementById('sim-sparsity-val').innerText = `${sparsity}% Pruned`;
-      document.getElementById('sim-window-val').innerText = `${windowFrames} Frames`;
-
-      // Calculate dynamic metrics
-      const precisionMultiplier = quant === 'fp16' ? 1.0 : (quant === 'int8' ? 0.52 : 0.28);
-      const baseLatency = 58.0;
-      const sparsityFactor = 1 - (sparsity / 100) * 0.78;
-      const windowFactor = Math.sqrt(windowFrames / 64);
-      
-      const computedLatency = Math.max(5.2, (baseLatency * sparsityFactor * windowFactor * precisionMultiplier * 0.95)).toFixed(1);
-      const computedFps = (1000 / computedLatency).toFixed(1);
-      
-      // PSNR degradation curve
-      let computedPsnr = 41.5 - (sparsity * 0.065);
-      if (quant === 'int8') computedPsnr -= 0.3;
-      if (quant === 'fp4') computedPsnr -= 1.8;
-      computedPsnr = Math.max(28.0, computedPsnr).toFixed(1);
-
-      // Memory footprint in GB
-      const baseMem = 8.8;
-      const computedMem = Math.max(0.6, (baseMem * (1 - (sparsity / 100) * 0.72) * precisionMultiplier * (windowFrames / 64))).toFixed(1);
-      const memSavedPercent = Math.round((1 - (computedMem / baseMem)) * 100);
-
-      document.getElementById('metric-latency').innerText = `${computedLatency} ms`;
-      document.getElementById('metric-throughput').innerText = `${computedFps} FPS`;
-      document.getElementById('metric-psnr').innerText = `${computedPsnr} dB`;
-      document.getElementById('metric-memory').innerText = `${computedMem} GB`;
-      document.getElementById('metric-mem-saved').innerText = `-${memSavedPercent}% VRAM`;
-      
-      const speedup = (baseLatency / computedLatency).toFixed(1);
-      document.getElementById('metric-latency-delta').innerText = `${speedup}x Speedup`;
-
-      drawAttentionGrid(sparsity);
-    }
-
-    // Set Active School Target
-    function setActiveSchool(key) {
+    function setActiveSchool(key, announce = true) {
       if (!schoolTargetData[key]) return;
       activeSchoolKey = key;
-      const s = schoolTargetData[key];
-
-      // Update school cards visual selection
       document.querySelectorAll('.school-card').forEach(card => {
-        if (card.getAttribute('data-school-id') === key) {
-          card.classList.add('border-cyan-500/80', 'glow-cyan');
-          card.classList.remove('border-slate-800');
-        } else {
-          card.classList.remove('border-cyan-500/80', 'glow-cyan');
-          card.classList.add('border-slate-800');
-        }
+        const selected = card.dataset.schoolId === key;
+        card.classList.toggle('border-cyan-500/80', selected);
+        card.classList.toggle('glow-cyan', selected);
+        const button = card.querySelector('.select-school-btn');
+        if (button) button.setAttribute('aria-pressed', String(selected));
       });
-
-      // Update Cold Email fields
-      document.getElementById('email-subject-line').innerText = s.subject;
-      document.getElementById('email-to-line').innerText = s.email;
-
-      // Update select dropdown
-      const sel = document.getElementById('select-pi-email');
-      if (sel) {
-        sel.value = key === 'mit' ? 'torralba' : (key === 'stanford' ? 'liang' : 'torralba');
-      }
-
-      showToast(`Active Target Set: ${s.name}`, 'success');
+      byId('stat-pi-match').textContent = schoolTargetData[key].short;
+      if (announce) showToast('Path selected for reflection: ' + schoolTargetData[key].name);
     }
 
-    // Attach Event Handlers
     document.addEventListener('DOMContentLoaded', () => {
       updateIcons();
       initRadarChart();
       initParetoChart();
+      updateAuditScores();
+      setActiveSchool(activeSchoolKey, false);
+      document.querySelectorAll('.sim-quant-btn').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.quant === 'int8')));
       updateSimulator();
+      if (!window.Chart) showToast('Charts could not load. The draft tools, controls, and synthetic metric cards still work.', 'warning');
 
-      // Top Mode Switcher (War Room vs Dossier)
-      const btnWarroom = document.getElementById('btn-mode-warroom');
-      const btnDossier = document.getElementById('btn-mode-dossier');
-      const viewWarroom = document.getElementById('view-warroom');
-      const viewDossier = document.getElementById('view-dossier');
-
-      function switchMode(mode) {
-        if (mode === 'warroom') {
-          viewWarroom.classList.remove('hidden');
-          viewDossier.classList.add('hidden');
-          btnWarroom.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/20';
-          btnDossier.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition-all';
-        } else {
-          viewWarroom.classList.add('hidden');
-          viewDossier.classList.remove('hidden');
-          btnDossier.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/20';
-          btnWarroom.className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition-all';
+      function switchMode(mode, scroll = true) {
+        const evaluator = mode === 'warroom';
+        byId('view-warroom').classList.toggle('hidden', !evaluator);
+        byId('view-dossier').classList.toggle('hidden', evaluator);
+        ['btn-mode-warroom', 'btn-mode-dossier'].forEach((id, index) => {
+          const active = index === 0 ? evaluator : !evaluator;
+          byId(id).className = 'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all ' + (active ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/20' : 'text-slate-400 hover:text-slate-200');
+          byId(id).setAttribute('aria-pressed', String(active));
+        });
+        if (!evaluator) {
+          if (paretoChart) paretoChart.resize();
           updateSimulator();
-        }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        updateIcons();
+        } else if (radarAuditChart) radarAuditChart.resize();
+        if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
       }
-
-      btnWarroom.addEventListener('click', () => switchMode('warroom'));
-      btnDossier.addEventListener('click', () => switchMode('dossier'));
-      document.getElementById('btn-quick-toggle-dossier').addEventListener('click', () => switchMode('dossier'));
-      document.getElementById('btn-switch-back-warroom').addEventListener('click', () => switchMode('warroom'));
-      document.getElementById('btn-quick-run-sim').addEventListener('click', () => {
-        switchMode('dossier');
-        const simSec = document.querySelector('.glow-cyan');
-        if (simSec) simSec.scrollIntoView({ behavior: 'smooth' });
+      byId('btn-mode-warroom').addEventListener('click', () => switchMode('warroom'));
+      byId('btn-mode-dossier').addEventListener('click', () => switchMode('dossier'));
+      byId('btn-quick-toggle-dossier').addEventListener('click', () => switchMode('dossier'));
+      byId('btn-switch-back-warroom').addEventListener('click', () => switchMode('warroom'));
+      byId('btn-quick-run-sim').addEventListener('click', () => {
+        switchMode('dossier', false);
+        byId('sim-slider-sparsity').closest('section').scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
+      switchMode('warroom', false);
 
-      // War Room Sub-tab Navigation
-      const tabButtons = document.querySelectorAll('.warroom-tab-btn');
-      const tabContents = document.querySelectorAll('.warroom-tab-content');
-
-      tabButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const targetTabId = btn.getAttribute('data-tab');
-          
-          tabButtons.forEach(b => {
-            b.className = 'warroom-tab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition-all whitespace-nowrap';
+      document.querySelectorAll('.warroom-tab-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          document.querySelectorAll('.warroom-tab-btn').forEach(other => {
+            const active = other === button;
+            other.className = 'warroom-tab-btn flex items-center gap-2 px-3 py-2 rounded-lg transition-all whitespace-nowrap ' + (active ? 'text-cyan-400 bg-cyan-950/40 border border-cyan-800/50' : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50');
+            other.setAttribute('aria-pressed', String(active));
           });
-          btn.className = 'warroom-tab-btn flex items-center gap-2 px-3 py-2 rounded-lg text-cyan-400 bg-cyan-950/40 border border-cyan-800/50 whitespace-nowrap';
-
-          tabContents.forEach(content => {
-            if (content.id === targetTabId) {
-              content.classList.remove('hidden');
-            } else {
-              content.classList.add('hidden');
-            }
-          });
-          updateIcons();
+          document.querySelectorAll('.warroom-tab-content').forEach(panel => panel.classList.toggle('hidden', panel.id !== button.dataset.tab));
+          if (button.dataset.tab === 'tab-readiness' && radarAuditChart) radarAuditChart.resize();
         });
       });
-
-      // Audit Sliders
-      ['slider-thesis', 'slider-systems', 'slider-multimodal', 'slider-faculty', 'slider-leadership'].forEach(id => {
-        document.getElementById(id).addEventListener('input', updateAuditScores);
-      });
-
-      document.getElementById('btn-reset-audit').addEventListener('click', () => {
-        document.getElementById('slider-thesis').value = 88;
-        document.getElementById('slider-systems').value = 96;
-        document.getElementById('slider-multimodal').value = 84;
-        document.getElementById('slider-faculty').value = 92;
-        document.getElementById('slider-leadership').value = 94;
+      priorityKeys.forEach(key => byId('slider-' + key).addEventListener('input', updateAuditScores));
+      byId('btn-reset-audit').addEventListener('click', () => {
+        priorityKeys.forEach(key => { byId('slider-' + key).value = 50; });
         updateAuditScores();
-        showToast('Audit reset to High-Impact Systems Wedge profile', 'info');
+        showToast('Priorities reset to a neutral 50 / 100.');
       });
 
-      // School Filtering
-      document.querySelectorAll('.school-filter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const filter = btn.getAttribute('data-filter');
-          document.querySelectorAll('.school-filter-btn').forEach(b => {
-            b.className = 'school-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-400 hover:text-white bg-slate-900 border border-slate-800';
+      document.querySelectorAll('.school-filter-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          document.querySelectorAll('.school-filter-btn').forEach(other => {
+            const active = other === button;
+            other.className = 'school-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold border ' + (active ? 'bg-cyan-950 text-cyan-300 border-cyan-800' : 'text-slate-400 hover:text-white bg-slate-900 border-slate-800');
+            other.setAttribute('aria-pressed', String(active));
           });
-          btn.className = 'school-filter-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-cyan-950 text-cyan-300 border border-cyan-800';
-
-          document.querySelectorAll('.school-card').forEach(card => {
-            if (filter === 'all' || card.getAttribute('data-geo') === filter) {
-              card.classList.remove('hidden');
-            } else {
-              card.classList.add('hidden');
-            }
-          });
+          document.querySelectorAll('.school-card').forEach(card => card.classList.toggle('hidden', button.dataset.filter !== 'all' && card.dataset.geo !== button.dataset.filter));
         });
       });
-
-      // School Card Selection
-      document.querySelectorAll('.select-school-btn').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const schoolKey = btn.getAttribute('data-school');
-          setActiveSchool(schoolKey);
-        });
-      });
-      document.querySelectorAll('.school-card').forEach(card => {
-        card.addEventListener('click', () => {
-          const schoolKey = card.getAttribute('data-school-id');
-          setActiveSchool(schoolKey);
-        });
-      });
-
-      // Wedge Selection
+      document.querySelectorAll('.select-school-btn').forEach(button => button.addEventListener('click', event => {
+        event.stopPropagation(); setActiveSchool(button.dataset.school);
+      }));
+      document.querySelectorAll('.school-card').forEach(card => card.addEventListener('click', () => setActiveSchool(card.dataset.schoolId)));
       document.querySelectorAll('.wedge-card').forEach(card => {
-        card.addEventListener('click', () => {
-          document.querySelectorAll('.wedge-card').forEach(c => {
-            c.className = 'wedge-card p-4 rounded-xl border border-slate-800 bg-slate-900/60 cursor-pointer transition-all hover:border-slate-700';
+        const select = () => {
+          document.querySelectorAll('.wedge-card').forEach(other => {
+            const active = other === card;
+            other.className = 'wedge-card text-left p-4 rounded-xl border cursor-pointer transition-all ' + (active ? 'border-cyan-500/50 bg-cyan-950/30' : 'border-slate-800 bg-slate-900/60 hover:border-slate-700');
+            other.setAttribute('aria-pressed', String(active));
           });
-          card.className = 'wedge-card p-4 rounded-xl border border-cyan-500/50 bg-cyan-950/30 cursor-pointer transition-all';
-          const wedgeName = card.querySelector('h4').innerText;
-          showToast(`Active Wedge Selected: ${wedgeName}`, 'success');
-        });
-      });
-
-      // SOP Studio Section Switching
-      const sopTextarea = document.getElementById('sop-editor-textarea');
-      sopTextarea.value = sopTemplates.hook;
-
-      function updateSopWordCount() {
-        const text = sopTextarea.value.trim();
-        const words = text ? text.split(/\s+/).length : 0;
-        document.getElementById('sop-word-count').innerText = `${words} words`;
-      }
-      sopTextarea.addEventListener('input', updateSopWordCount);
-      updateSopWordCount();
-
-      document.querySelectorAll('.sop-sec-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const sec = btn.getAttribute('data-sec');
-          activeSopSec = sec;
-
-          document.querySelectorAll('.sop-sec-btn').forEach(b => {
-            b.className = 'sop-sec-btn px-2.5 py-1 rounded font-semibold text-slate-400 hover:text-white';
-          });
-          btn.className = 'sop-sec-btn px-2.5 py-1 rounded font-semibold bg-cyan-950 text-cyan-300 border border-cyan-800';
-
-          const titles = {
-            hook: "Section 1: The Intellectual Hook (No Childhood Clichés)",
-            provenance: "Section 2: Technical & Systems Provenance (Scale & Moat)",
-            research: "Section 3: Proposed Research Agenda & Methodology",
-            pi: "Section 4: Target PI & Laboratory Integration Plan",
-            vision: "Section 5: Long-Term Vision & Societal Impact"
-          };
-          document.getElementById('sop-section-title').innerText = titles[sec];
-          sopTextarea.value = sopTemplates[sec] || '';
-          updateSopWordCount();
-        });
-      });
-
-      document.getElementById('btn-load-sop-template').addEventListener('click', () => {
-        sopTextarea.value = sopTemplates[activeSopSec];
-        updateSopWordCount();
-        showToast('Restored High-Impact SOP Section draft', 'info');
-      });
-
-      document.getElementById('btn-copy-sop').addEventListener('click', () => {
-        navigator.clipboard.writeText(sopTextarea.value).then(() => {
-          showToast('SOP Section copied to clipboard!', 'success');
-        }).catch(() => {
-          // Fallback
-          sopTextarea.select();
-          document.execCommand('copy');
-          showToast('SOP Section copied to clipboard!', 'success');
-        });
-      });
-
-      document.getElementById('btn-export-sop-markdown').addEventListener('click', () => {
-        const fullSop = `# STATEMENT OF PURPOSE: ADVANCED ARTIFICIAL INTELLIGENCE
-` +
-          `Applicant: Seamus Kelleher | Target: MIT CSAIL / Stanford SAIL
-
-` +
-          `## 1. Research Motivation & Intellectual Hook
-${sopTemplates.hook}
-
-` +
-          `## 2. Technical & Distributed Systems Provenance
-${sopTemplates.provenance}
-
-` +
-          `## 3. Proposed Research Agenda: Subquadratic Streaming World Models
-${sopTemplates.research}
-
-` +
-          `## 4. Laboratory Integration & Target PI Alignment
-${sopTemplates.pi}
-
-` +
-          `## 5. Long-Term Thought Leadership Vision
-${sopTemplates.vision}
-`;
-
-        const blob = new Blob([fullSop], { type: 'text/markdown' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'Seamus_Kelleher_AI_Statement_of_Purpose.md';
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Downloaded full SOP as Markdown (.md)', 'success');
-      });
-
-      // Cold Email PI Switcher
-      document.getElementById('select-pi-email').addEventListener('change', (e) => {
-        const val = e.target.value;
-        const piMap = {
-          torralba: { name: "Prof. Antonio Torralba", email: "torralba@csail.mit.edu", lab: "Torralba Lab", school: "mit" },
-          liang: { name: "Prof. Percy Liang", email: "pliang@cs.stanford.edu", lab: "CRFM / SAIL", school: "stanford" },
-          isola: { name: "Prof. Phillip Isola", email: "phillipi@mit.edu", lab: "Isola Lab", school: "mit" },
-          re: { name: "Prof. Christopher Ré", email: "chrismre@cs.stanford.edu", lab: "Hazy Research", school: "stanford" },
-          rus: { name: "Prof. Daniela Rus", email: "rus@csail.mit.edu", lab: "Distributed Robotics / Liquid AI", school: "mit" }
+          selectedValueFocus = card.querySelector('h4').textContent.trim();
+          showToast('Value proposition focus: ' + selectedValueFocus);
         };
-        const target = piMap[val];
-        if (target) {
-          document.getElementById('email-to-line').innerText = target.email;
-          document.getElementById('email-subject-line').innerText = `Research Inquiry: Subquadratic KV-Cache Pruning for Streaming World Models [${target.lab}]`;
-          showToast(`Updated cold email for ${target.name}`, 'info');
+        card.setAttribute('role', 'button'); card.tabIndex = 0;
+        card.addEventListener('click', select);
+        card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(); } });
+      });
+
+      const editor = byId('sop-editor-textarea');
+      editor.value = decisionDrafts[activeSopSec];
+      function saveCurrentSection() { decisionDrafts[activeSopSec] = editor.value; }
+      function updateWordCount() {
+        const words = editor.value.trim();
+        byId('sop-word-count').textContent = (words ? words.split(/\s+/).length : 0) + ' words';
+      }
+      function updateSectionTitle() { byId('sop-section-title').textContent = sectionTitles[activeSopSec]; }
+      editor.addEventListener('input', () => { saveCurrentSection(); updateWordCount(); });
+      updateWordCount(); updateSectionTitle();
+      document.querySelectorAll('.sop-sec-btn').forEach(button => button.addEventListener('click', () => {
+        saveCurrentSection();
+        activeSopSec = button.dataset.sec;
+        editor.value = decisionDrafts[activeSopSec];
+        document.querySelectorAll('.sop-sec-btn').forEach(other => {
+          const active = other === button;
+          other.className = 'sop-sec-btn px-2.5 py-1 rounded font-semibold whitespace-nowrap ' + (active ? 'bg-cyan-950 text-cyan-300 border border-cyan-800' : 'text-slate-400 hover:text-white');
+          other.setAttribute('aria-pressed', String(active));
+        });
+        updateSectionTitle(); updateWordCount();
+      }));
+      byId('btn-load-sop-template').addEventListener('click', () => {
+        if (editor.value !== sopTemplates[activeSopSec] && !window.confirm('Replace this section with its starting prompts? Your edits to this section will be removed.')) return;
+        editor.value = sopTemplates[activeSopSec]; saveCurrentSection(); updateWordCount();
+        showToast('Starting prompts restored for this section.');
+      });
+      byId('btn-copy-sop').addEventListener('click', () => copyText(editor.value, 'Current decision-brief section copied.'));
+
+      const recipientTypes = { hiring: 'Hiring team', solutions: 'Solutions or implementation leader', success: 'Customer success team', product: 'Technical product team', program: 'Program information contact' };
+      const outreachDrafts = {};
+      let activeRecipient = byId('select-pi-email').value || 'hiring';
+      const emailEditor = byId('email-body-text');
+      function outreachTemplate(key) {
+        if (key === 'program') return `Hello [Program information contact],\n\nI am [Your Name], and I am comparing graduate study with employment in the AI industry. My current direction is [your decision and reasons]. I would like to understand whether [Program] addresses [specific learning goal or gap].\n\nCould you share information about [curriculum, supervision, project access, time commitment, or another concrete question]? I am gathering information rather than presenting this message as an application.\n\nI used a self-study prototype to organize the comparison. Its conceptual sandbox uses synthetic trade-offs, not measured research results.\n\nThank you,\n[Your Name]`;
+        return `Hello [${recipientTypes[key]} / Company],\n\nI am [Your Name], and I am exploring employment at a leading AI solutions vendor. My relevant background is [your actual experience and a verifiable example]. I am interested in how that experience could help your team solve [specific enterprise problem].\n\nWhile evaluating graduate programs versus industry, I used a self-study prototype to reflect on velocity, compounding enterprise/systems leverage, and frontier access. My current decision is [your conclusion and reasons]. The prototype's sandbox is an Illustrative Conceptual Model (Synthetic Trade-offs), not measured research or live lab benchmarks.\n\nCould we discuss [a specific role or question about your team's work]? Here is evidence of my relevant work: [verified portfolio or project link].\n\nThank you,\n[Your Name]`;
+      }
+      function showOutreach() {
+        byId('email-to-line').textContent = activeRecipient === 'program' ? '[Program information contact]' : '[' + recipientTypes[activeRecipient] + ' / Company]';
+        byId('email-subject-line').textContent = activeRecipient === 'program' ? 'Questions about [Program] for a study-versus-industry comparison' : 'Exploring enterprise AI opportunities with [Company]';
+        emailEditor.value = outreachDrafts[activeRecipient] ?? outreachTemplate(activeRecipient);
+      }
+      emailEditor.addEventListener('input', () => { outreachDrafts[activeRecipient] = emailEditor.value; });
+      byId('select-pi-email').addEventListener('change', event => {
+        outreachDrafts[activeRecipient] = emailEditor.value;
+        activeRecipient = event.target.value;
+        showOutreach();
+      });
+      showOutreach();
+      byId('btn-copy-email').addEventListener('click', () => copyText('Subject: ' + byId('email-subject-line').textContent + '\n\n' + emailEditor.value, 'Outreach draft copied. Nothing was sent.'));
+
+      byId('sim-slider-sparsity').addEventListener('input', updateSimulator);
+      byId('sim-slider-window').addEventListener('input', updateSimulator);
+      document.querySelectorAll('.sim-quant-btn').forEach(button => button.addEventListener('click', () => {
+        document.querySelectorAll('.sim-quant-btn').forEach(other => {
+          const active = other === button;
+          other.className = 'sim-quant-btn py-1.5 rounded-lg text-xs font-mono font-semibold border ' + (active ? 'bg-cyan-950 text-cyan-300 border-cyan-800' : 'bg-slate-800 text-slate-400 hover:text-white border-slate-700');
+          other.setAttribute('aria-pressed', String(active));
+        });
+        updateSimulator();
+      }));
+
+      const milestones = [...document.querySelectorAll('#milestones-checklist input[type="checkbox"]')];
+      function updateRoadmapProgress() {
+        const completed = milestones.filter(box => box.checked).length;
+        const percent = milestones.length ? Math.round(completed / milestones.length * 100) : 0;
+        byId('roadmap-progress-bar').style.width = percent + '%';
+        byId('roadmap-progress-text').textContent = percent + '%';
+      }
+      milestones.forEach(box => box.addEventListener('change', updateRoadmapProgress));
+      updateRoadmapProgress();
+
+      let activeModal = null;
+      let modalTrigger = null;
+      function openModal(id) {
+        if (activeModal) closeModal();
+        modalTrigger = document.activeElement;
+        activeModal = byId(id);
+        activeModal.setAttribute('role', 'dialog');
+        activeModal.setAttribute('aria-modal', 'true');
+        const title = activeModal.querySelector('h2, h3');
+        title.id = id + '-title'; activeModal.setAttribute('aria-labelledby', title.id);
+        activeModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        activeModal.querySelector('button, textarea').focus();
+      }
+      function closeModal() {
+        if (!activeModal) return;
+        activeModal.classList.add('hidden');
+        activeModal = null;
+        document.body.style.overflow = '';
+        if (modalTrigger) modalTrigger.focus();
+      }
+      [['btn-schedule-briefing', 'modal-schedule'], ['btn-open-export', 'modal-export'], ['btn-open-guide', 'modal-guide']].forEach(([button, modal]) => byId(button).addEventListener('click', () => openModal(modal)));
+      ['btn-close-schedule-modal', 'btn-modal-cancel', 'btn-close-export-modal', 'btn-close-guide-modal', 'btn-guide-got-it'].forEach(id => byId(id).addEventListener('click', closeModal));
+      byId('btn-modal-send').addEventListener('click', () => { closeModal(); showToast('Note kept in this page session only. Refreshing clears it; nothing was sent.'); });
+      ['modal-schedule', 'modal-export', 'modal-guide'].forEach(id => byId(id).addEventListener('click', event => { if (event.target === byId(id)) closeModal(); }));
+      document.addEventListener('keydown', event => {
+        if (!activeModal) return;
+        if (event.key === 'Escape') { event.preventDefault(); closeModal(); return; }
+        if (event.key === 'Tab') {
+          const targets = [...activeModal.querySelectorAll('button, textarea, input, select, a[href]')].filter(element => !element.disabled);
+          const first = targets[0], last = targets[targets.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
         }
       });
 
-      document.getElementById('btn-copy-email').addEventListener('click', () => {
-        const text = document.getElementById('email-body-text').innerText;
-        navigator.clipboard.writeText(text).then(() => {
-          showToast('Faculty cold email copied to clipboard!', 'success');
-        }).catch(() => {
-          showToast('Faculty cold email copied!', 'success');
-        });
-      });
-
-      // Simulator Controls
-      document.getElementById('sim-slider-sparsity').addEventListener('input', updateSimulator);
-      document.getElementById('sim-slider-window').addEventListener('input', updateSimulator);
-      
-      document.querySelectorAll('.sim-quant-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.sim-quant-btn').forEach(b => {
-            b.className = 'sim-quant-btn py-1.5 rounded-lg text-xs font-mono font-semibold bg-slate-800 text-slate-400 hover:text-white border border-slate-700';
-          });
-          btn.className = 'sim-quant-btn py-1.5 rounded-lg text-xs font-mono font-semibold bg-cyan-950 text-cyan-300 border border-cyan-800';
-          updateSimulator();
-        });
-      });
-
-      // Roadmap Checkboxes & Progress
-      const checkboxes = document.querySelectorAll('#milestones-checklist input[type="checkbox"]');
-      function updateRoadmapProgress() {
-        let checkedCount = 0;
-        checkboxes.forEach(cb => { if (cb.checked) checkedCount++; });
-        const pct = Math.round((checkedCount / checkboxes.length) * 100);
-        document.getElementById('roadmap-progress-bar').style.width = `${pct}%`;
-        document.getElementById('roadmap-progress-text').innerText = `${pct}%`;
+      function buildDecisionBrief() {
+        saveCurrentSection();
+        const priorities = getPriorities().map((value, index) => '- ' + priorityLabels[index] + ': ' + value + ' / 100 (self-rated priority)').join('\n');
+        const sections = Object.entries(sectionTitles).map(([key, title]) => '## ' + title + '\n\n' + decisionDrafts[key]).join('\n\n');
+        return '# AI Grad Program vs. Industry Path Evaluator\n\n' + prototypeContext + '\n\n## Context\n\n' + modelContext + '\n\n## Current reflection\n\nPath selected: ' + schoolTargetData[activeSchoolKey].name + '\nValue proposition focus: ' + (selectedValueFocus || '[not selected]') + '\n\n' + priorities + '\n\n' + sections + '\n\n## Local scratchpad\n\n' + (byId('modal-note-input').value || '[No note entered]') + '\n';
       }
-      checkboxes.forEach(cb => cb.addEventListener('change', updateRoadmapProgress));
-
-      // Modals Logic
-      const modalSchedule = document.getElementById('modal-schedule');
-      const modalExport = document.getElementById('modal-export');
-      const modalGuide = document.getElementById('modal-guide');
-
-      document.getElementById('btn-schedule-briefing').addEventListener('click', () => {
-        modalSchedule.classList.remove('hidden');
+      function exportBrief() { downloadText(buildDecisionBrief(), 'AI_Path_Decision_Brief.md', 'text/markdown'); }
+      byId('btn-export-sop-markdown').addEventListener('click', exportBrief);
+      byId('btn-dl-sop-md').addEventListener('click', exportBrief);
+      byId('btn-dl-dossier-summary').addEventListener('click', () => {
+        const checklist = milestones.map(box => (box.checked ? '[x] ' : '[ ] ') + document.querySelector('label[for="' + box.id + '"]').textContent.trim()).join('\n');
+        downloadText(buildDecisionBrief() + '\n## Next-action checklist\n\n' + checklist + '\n\n## Current outreach draft (not sent)\n\n' + emailEditor.value + '\n', 'AI_Path_Evaluation_Notes.txt', 'text/plain');
       });
-      document.getElementById('btn-close-schedule-modal').addEventListener('click', () => {
-        modalSchedule.classList.add('hidden');
-      });
-      document.getElementById('btn-modal-cancel').addEventListener('click', () => {
-        modalSchedule.classList.add('hidden');
-      });
-      document.getElementById('btn-modal-send').addEventListener('click', () => {
-        modalSchedule.classList.add('hidden');
-        showToast('Invitation dispatched to candidate notification queue!', 'success');
-      });
-
-      document.getElementById('btn-open-export').addEventListener('click', () => {
-        modalExport.classList.remove('hidden');
-      });
-      document.getElementById('btn-close-export-modal').addEventListener('click', () => {
-        modalExport.classList.add('hidden');
-      });
-
-      document.getElementById('btn-open-guide').addEventListener('click', () => {
-        modalGuide.classList.remove('hidden');
-      });
-      document.getElementById('btn-close-guide-modal').addEventListener('click', () => {
-        modalGuide.classList.add('hidden');
-      });
-      document.getElementById('btn-guide-got-it').addEventListener('click', () => {
-        modalGuide.classList.add('hidden');
-      });
-
-      document.getElementById('btn-dl-sop-md').addEventListener('click', () => {
-        document.getElementById('btn-export-sop-markdown').click();
-      });
-
-      document.getElementById('btn-dl-dossier-summary').addEventListener('click', () => {
-        const text = `SYNAPSE AI - EXECUTIVE ADMISSIONS DOSSIER
-` +
-          `Candidate: Seamus Kelleher | Focus: Subquadratic Multimodal World Models
-` +
-          `Target Institutions: MIT CSAIL, Stanford SAIL, UC Berkeley BAIR, CMU SCS
-
-` +
-          `THESIS SUMMARY:
-${sopTemplates.hook}
-
-` +
-          `SYSTEMS PROVENANCE:
-${sopTemplates.provenance}
-
-` +
-          `PROPOSED LAB DELIVERABLES:
-` +
-          `- Month 1-4: Continuous-Time Video Tokenizer Benchmark
-` +
-          `- Month 5-8: Asynchronous KV-Cache Pruning with Liquid State-Space Nets
-` +
-          `- Month 9-12: Open-Source Streaming World Model Release (60 FPS on Consumer GPU)
-`;
-        
-        const blob = new Blob([text], { type: 'text/plain' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'Seamus_Kelleher_Research_Dossier_Executive_Summary.txt';
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('Downloaded Research Dossier Executive Summary', 'success');
-      });
-
-      document.getElementById('btn-print-dossier').addEventListener('click', () => {
-        modalExport.classList.add('hidden');
-        switchMode('dossier');
+      byId('btn-print-dossier').addEventListener('click', () => {
+        closeModal(); switchMode('dossier', false);
         setTimeout(() => window.print(), 300);
       });
-
     });
   </script>
+
 </body>
 </html>

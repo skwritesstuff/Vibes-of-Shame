@@ -1,87 +1,40 @@
-# SYNAPSE AI: Elite AI Admissions Strategy & Interactive Platform
-**Engineered for Admission to MIT CSAIL, Stanford SAIL/HAI, UC Berkeley BAIR, and CMU SCS**
+# SYNAPSE AI — AI Grad Program vs. Industry Path Evaluator
 
----
+A self-study prototype built while evaluating graduate programs against an industry path. It provides a general framework for reflecting on those options and an illustrative sandbox for exploring technical concepts.
 
-## 1. Executive Summary & Objective
+**Live app:** [https://skwritesstuff.github.io/ai-expertise/](https://skwritesstuff.github.io/ai-expertise/)
 
-**SYNAPSE AI** is a dual-engine interactive web application designed to achieve one primary goal: **securing admission to world-leading AI research programs (MIT, Stanford, UC Berkeley, CMU)** by positioning your background into a high-conviction, scientifically rigorous thesis that faculty and admissions committees cannot ignore.
+## Origin and conclusion
 
-Most applicants with exceptional GPAs and test scores get rejected because their applications are indistinguishable: generalist computer science graduates citing standard PyTorch projects. This platform equips you with the **"Systems Infrastructure Wedge"**—translating large-scale enterprise video transport, high-throughput distributed pipelines, and streaming systems into the missing architectural foundation for next-generation **Multimodal Video World Models**.
+I built SYNAPSE AI as a self-study prototype while evaluating graduate programs against an industry path. My conclusion was **not to pursue a graduate program** and instead pursue employment at a leading AI solutions vendor.
 
----
+That decision reflects my priorities: velocity, compounding enterprise and systems leverage, and access to frontier AI work. These are criteria I want to evaluate in a role, not guarantees about any vendor or position.
 
-## 2. Platform Architecture & Core Modes
+— Seamus Kelleher
 
-The application operates in two synchronized modes:
+This is a personal conclusion, not a universal recommendation against graduate study. Visitors can use the tool to examine their own goals and circumstances.
 
-### Mode A: Candidate Strategy War Room (Your Internal Command Center)
-1. **Profile & Readiness Radar**:
-   - Evaluates your application across 5 foundational pillars: *Research Contribution & Novel Thesis*, *Systems & Distributed Infrastructure Moat*, *Applied Multimodal / Neural Video Depth*, *Faculty Alignment & PI Synergy*, and *Thought Leadership*.
-   - Live Chart.js dynamic radar chart comparing your profile against median admitted MIT/Stanford PhD/MS profiles.
-   - Dynamic composite scoring that calculates AdCom tiering and highlights your asymmetric competitive advantages.
+## Two modes
 
-2. **Elite Institution & Faculty Alignment Matrix**:
-   - Curated faculty database spanning MIT CSAIL (Antonio Torralba, Phillip Isola, Daniela Rus), Stanford SAIL/HAI (Percy Liang, Fei-Fei Li, Christopher Ré), UC Berkeley BAIR (Pieter Abbeel, Sergey Levine), and CMU (Ruslan Salakhutdinov, Graham Neubig).
-   - Provides concrete "Angles of Attack" for each lab, matching specific research bottlenecks to your systems background.
+- **Program Evaluator:** reflect on program fit, compare graduate study with an industry path, and organize editable notes and drafts. Templates use neutral placeholders such as `[Your Name]`; they are starting points for your own evidence, not claims about the builder's credentials or application plans.
+- **Sandbox & Verdict:** explore the token pruning and latency simulator, read self-study technical concept notes, and consider the Enterprise AI Solutions Value Proposition alongside the builder's employment decision.
 
-3. **The "Unfair Advantage" Positioning Engine**:
-   - Step-by-step translation of enterprise media and streaming workflows into foundation model systems innovation.
-   - Four distinct application wedges: *Systems-for-AI Infrastructure*, *Neural Codec Tokenizers*, *Edge World Models*, and *Synthetic Media Provenance*.
+Both modes introduce the project as a self-study prototype and state the builder's conclusion upfront. The technical concept notes are learning material, not published preprints or evidence of completed research. The value proposition describes a direction to develop and substantiate, not verified career accomplishments.
 
-4. **Statement of Purpose (SOP) & Proposal Studio**:
-   - Structured 5-section drafting environment adhering to MIT CSAIL and Stanford CS evaluative criteria.
-   - Real-time AdCom rubric grading (*Technical Density*, *Faculty Specificity*, *Novelty of Proposed Experiments*, *Cliché Risk*).
-   - Instant export to clean formatted Markdown (`.md`) or text.
+## Illustrative Conceptual Model (Synthetic Trade-offs)
 
-5. **Faculty Cold-Email Architect**:
-   - Battle-tested 3-paragraph outreach generator with high response heuristics for top PIs.
-   - Bypasses generic inquiries by presenting a specific research hypothesis and linking directly to your interactive research artifact.
+The retained token pruning and latency simulator uses browser calculations and synthetic trade-offs. Its latency, throughput, memory, and quality values are illustrative outputs, not live lab benchmarks, measured hardware results, or validated performance predictions.
 
-6. **Master Admissions Roadmap & Milestones**:
-   - Multi-phase tracker covering hypothesis development, technical artifact deployment, PI relationship building, recommendation packet orchestration, and final submission.
+No AI model runs, no dataset is evaluated, and no model API is called. Use the sandbox to explore how the conceptual assumptions relate to one another, not to substantiate a research or product performance claim.
 
----
+## Run locally
 
-### Mode B: Faculty Dossier & Pitch View (Your Public Technical Artifact)
-When switched to Dossier Mode (or shared with professors and admissions committees), the app renders a high-impact, peer-reviewed-style digital research portfolio:
+Open [`index.html`](index.html) in a modern web browser. No installation or build step is required. GitHub Pages serves the site from the repository's `main` branch at `/`.
 
-1. **Interactive Research Artifact (Multimodal Token Pruning Simulator)**:
-   - Live research demonstration simulating real-time token sparsification on video world models.
-   - Interactive parameters: *Token Sparsification Ratio*, *Temporal Window Size*, *KV-Cache Quantization* (FP16, INT8, FP4).
-   - Real-time performance calculations: Inference Latency (ms), Throughput (FPS), Video Quality (PSNR dB), and VRAM footprint.
-   - Dynamic 16x16 attention map canvas visually demonstrating spatial-temporal token retention.
-   - Dual-axis Pareto frontier chart showing optimal operating points.
+The page loads Tailwind CSS, Chart.js, Lucide icons, and Google Fonts from external services, so internet access is needed for those dependencies. The page's interactive calculations and editing controls run in the browser.
 
-2. **Target Research Preprints & White Papers**:
-   - Formal abstracts and methodology descriptions for two flagship proposals:
-     - *StreamingWorld: Zero-Latency Autoregressive Video Diffusion via Asynchronous KV-Cache Pruning*
-     - *Neural Codecs as Discrete Semantic Tokenizers for Real-Time Robot World Models*
+## Browser-only scratchpad
 
-3. **12-Month Laboratory Integration Roadmap**:
-   - Concrete 3-phase execution timeline demonstrating immediate, self-directed research contributions in the host lab.
+The About modal explains the local scratchpad behavior. Drafts and notes remain in the current page session; refreshing or closing the page resets them. Copy or download your work before leaving if you want to keep it. Downloads include the current edited draft.
 
-4. **Strategic Recommendation Architecture**:
-   - Tripartite reference matrix orchestrating academic rigor, production systems scale, and execution speed.
-
-5. **Direct Research Discussion Scheduler**:
-   - Built-in scheduling and inquiry interface for faculty reviewers.
-
----
-
-## 3. How to Deploy & Leverage This Tool
-
-Live app: [https://skwritesstuff.github.io/Vibes-of-Shame/](https://skwritesstuff.github.io/Vibes-of-Shame/)
-
-1. **Local Exploration & Strategy Tuning**:
-   - Open `index.html` in any modern web browser.
-   - Adjust the Readiness Sliders in the War Room to identify any remaining profile gaps.
-   - Select your target institution (e.g., MIT CSAIL or Stanford) to customize your SOP prompts and cold outreach text.
-
-2. **Faculty Cold Outreach**:
-   - In Tab 5 (*Faculty Cold-Email Architect*), select your target professor.
-   - Copy the customized cold email and hyperlink this deployed interactive app as your proof of execution.
-
-3. **Formal Application Submissions**:
-   - Export your completed Statement of Purpose via the SOP Studio.
-   - Include the URL of your interactive dossier in the header of your CV and Statement of Purpose as an interactive portfolio link.
+The app has no account system, application backend, email delivery, or model calls. It does not send outreach or submit applications. Copy and download actions produce local outputs for you to review and share yourself.
