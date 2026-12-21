@@ -396,6 +396,9 @@ function updateCosts() {
   const hcp = costs.mode === 'hcp';
   byId('stanford-fulltime-controls').classList.toggle('hidden', hcp);
   byId('industry-comp-value').textContent = usd(costs.comp) + ' / year';
+  document.querySelectorAll('[data-comp]').forEach(button => {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.comp) === costs.comp));
+  });
   byId('stanford-rate-note').textContent = hcp ? 'Stanford Online currently quotes approximately $75,000 inclusive of fees: $1,622/unit × 45 units plus fees. Source checked December 20, 2026; this is an estimate, not a fixed bill.' : `${costs.year}–${String(Number(costs.year) + 1).slice(-2)} engineering tuition: ${usd(costs.rate)}/quarter at ${costs.band === 'standard' ? '11–18' : '8–10'} units. Rates held constant in this scenario.`;
   byId('stanford-cost-label').textContent = hcp ? 'Approx. HCP tuition + fees; keep working' : 'Tuition + 2 years foregone comp';
   byId('stanford-opportunity-cost').textContent = hcp || valid ? (hcp ? '≈ ' : '') + usd(costs.stanfordTotal) : 'Enter 3–6 quarters';

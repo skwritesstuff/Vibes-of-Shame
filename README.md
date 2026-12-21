@@ -114,9 +114,18 @@ The next-step checklist calls for analyzing 20 postings, speaking with 3 practit
 
 ## Real Tuition & Foregone-Comp Math
 
-Tab 2 leads with **Stanford MS CS** (full-time or HCP) and an **MIT EECS funded-doctoral reference**. Georgia Tech OMSCS is an expandable, lower-cost alternative, closed by default. The **Example annual comp (adjust to yours)** slider ranges from **$80,000 to $500,000** in **$5,000 steps**, with a **$325,000 example default**. Quick-set buttons for **$180k**, **$250k**, **$325k**, and **$425k** update the slider, displayed value, and cost scenarios immediately. Moving the slider updates Stanford full-time and MIT costs together; HCP and OMSCS retain $0 assumed foregone compensation while working. Program examples do not change the six-path fit ranking. The ranked postgraduate paths remain master’s-level; MIT provides a separate cost reference. MIT EECS does not admit external applicants to a terminal master’s.
+Tab 2 leads with **Stanford MS CS** (full-time or HCP) and an **MIT EECS funded-doctoral reference**. Georgia Tech OMSCS is an expandable, lower-cost alternative, closed by default. The **Example annual comp (adjust to yours)** slider ranges from **$80,000 to $500,000** in **$5,000 steps**, with **Senior / Enterprise · $325k** selected by default. Career-stage buttons update the slider, displayed value, selected chip, and all cost scenarios immediately. Moving the slider selects a chip only when the amount exactly matches a preset; otherwise all chips clear. Numeric shared links restore the same state. Moving the slider updates Stanford full-time and MIT costs together; HCP and OMSCS retain $0 assumed foregone compensation while working. Program examples do not change the six-path fit ranking. The ranked postgraduate paths remain master’s-level; MIT provides a separate cost reference. MIT EECS does not admit external applicants to a terminal master’s.
 
-The helper identifies the default as a **published enterprise AI OTE benchmark — adjust to your target role**. It uses the midpoint of [LangChain’s published enterprise AE range of $300,000–$350,000 OTE](https://jobs.ashbyhq.com/langchain/2e05a8c8-a9d8-4627-a651-6700923b2a70), checked December 21, 2026, as a role-specific example, not a market average. OTE includes base salary and target variable compensation; actual earnings are not guaranteed. The calculator assumes unchanged annual earnings over each scenario.
+The helper reads: **Default: Senior / Enterprise ($325k/yr benchmark) — pick a career tier or drag to your target comp**. The expandable source notes link these U.S. AI/tech sales OTE examples, checked December 21, 2026:
+
+| Planning tier | Experience guide | Preset | Published pay example |
+| --- | --- | --- | --- |
+| Early Career | 0–3 yrs | $140,000 | Upper end of [AssemblyAI BDR, $100k–$140k OTE](https://job-boards.greenhouse.io/assemblyai/jobs/4765275005). |
+| Mid-Career | 4–7 yrs | $220,000 | [LangChain Commercial AE, $220k OTE](https://jobs.ashbyhq.com/langchain/01b42b2d-538f-4d5f-b9f1-2de1197bc0cb). |
+| Senior / Enterprise | 8–12 yrs | $325,000 | Midpoint of [LangChain Enterprise AE, $300k–$350k OTE](https://jobs.ashbyhq.com/langchain/2e05a8c8-a9d8-4627-a651-6700923b2a70). |
+| Principal / Director | 12+ yrs | $450,000 | Upper end of [Anthropic Strategic AE, Tech, $380k–$450k OTE](https://job-boards.greenhouse.io/anthropic/jobs/5138549008). |
+
+These labels and experience bands are adjustable planning guides, not employer requirements, market averages, or a forecast of pay progression. Published roles use different titles, requirements, locations, and pay mixes. No tier is inferred from a visitor’s age or profile. OTE includes base salary and target variable compensation, excludes equity, and is not guaranteed. The calculator assumes unchanged annual earnings over each scenario.
 
 | Program | Published inputs and scenario | Calculation |
 | --- | --- | --- |

@@ -154,14 +154,24 @@
           <div class="flex flex-wrap justify-between gap-2"><label for="industry-comp" class="font-semibold text-sm">Example annual comp (adjust to yours)</label><output id="industry-comp-value" for="industry-comp" class="font-mono font-bold text-cyan-300">$325,000 / year</output></div>
           <input id="industry-comp" type="range" min="80000" max="500000" step="5000" value="325000" class="w-full accent-cyan-400" aria-describedby="industry-comp-help industry-comp-benchmark">
           <div class="flex justify-between text-xs text-slate-400"><span>$80,000</span><span>$500,000</span></div>
-          <p id="industry-comp-help" class="text-xs text-slate-300">Default: $325k/yr (published enterprise AI OTE benchmark — adjust to your target role)</p>
-          <div class="flex flex-wrap gap-2" role="group" aria-label="Example compensation presets">
-            <button type="button" data-comp="180000" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-cyan-300 hover:bg-slate-700" aria-label="Set example annual comp to $180,000">$180k</button>
-            <button type="button" data-comp="250000" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-cyan-300 hover:bg-slate-700" aria-label="Set example annual comp to $250,000">$250k</button>
-            <button type="button" data-comp="325000" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-cyan-300 hover:bg-slate-700" aria-label="Set example annual comp to $325,000">$325k</button>
-            <button type="button" data-comp="425000" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-cyan-300 hover:bg-slate-700" aria-label="Set example annual comp to $425,000">$425k</button>
+          <p id="industry-comp-help" class="text-xs text-slate-300">Default: Senior / Enterprise ($325k/yr benchmark) — pick a career tier or drag to your target comp</p>
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Career-stage compensation presets">
+            <button type="button" data-comp="140000" class="comp-preset" aria-pressed="false"><span class="comp-preset-label">Early Career · $140k</span><span class="comp-preset-years">0–3 yrs</span></button>
+            <button type="button" data-comp="220000" class="comp-preset" aria-pressed="false"><span class="comp-preset-label">Mid-Career · $220k</span><span class="comp-preset-years">4–7 yrs</span></button>
+            <button type="button" data-comp="325000" class="comp-preset" aria-pressed="true"><span class="comp-preset-label">Senior / Enterprise · $325k</span><span class="comp-preset-years">8–12 yrs</span></button>
+            <button type="button" data-comp="450000" class="comp-preset" aria-pressed="false"><span class="comp-preset-label">Principal / Director · $450k</span><span class="comp-preset-years">12+ yrs</span></button>
           </div>
-          <p id="industry-comp-benchmark" class="text-xs text-slate-400">Example benchmark: the midpoint of <a href="https://jobs.ashbyhq.com/langchain/2e05a8c8-a9d8-4627-a651-6700923b2a70" target="_blank" rel="noopener noreferrer" class="source-link">LangChain’s published enterprise AE range of $300k–$350k OTE ↗</a>, not a market average. OTE includes base salary and target variable pay; earnings are not guaranteed. This scenario holds annual earnings constant. Working-study options assume you retain this income in full.</p>
+          <p id="industry-comp-benchmark" class="text-xs text-slate-400">Illustrative U.S. AI/tech sales OTE tiers; experience bands are guides, not employer requirements or market averages. OTE includes base and target variable pay, excludes equity, and is not guaranteed. Scenarios hold annual earnings constant; working-study options retain this income in full.</p>
+          <details id="compensation-sources" class="text-xs text-slate-300">
+            <summary class="cursor-pointer font-semibold text-cyan-300">Published pay examples behind these tiers</summary>
+            <ul class="list-disc pl-5 mt-3 space-y-2">
+              <li><strong>Early Career · $140k:</strong> upper end of <a href="https://job-boards.greenhouse.io/assemblyai/jobs/4765275005" target="_blank" rel="noopener noreferrer" class="source-link">AssemblyAI’s BDR range, $100k–$140k OTE ↗</a>.</li>
+              <li><strong>Mid-Career · $220k:</strong> <a href="https://jobs.ashbyhq.com/langchain/01b42b2d-538f-4d5f-b9f1-2de1197bc0cb" target="_blank" rel="noopener noreferrer" class="source-link">LangChain Commercial AE, $220k OTE ↗</a>.</li>
+              <li><strong>Senior / Enterprise · $325k:</strong> midpoint of <a href="https://jobs.ashbyhq.com/langchain/2e05a8c8-a9d8-4627-a651-6700923b2a70" target="_blank" rel="noopener noreferrer" class="source-link">LangChain’s Enterprise AE range, $300k–$350k OTE ↗</a>.</li>
+              <li><strong>Principal / Director · $450k:</strong> upper end of <a href="https://job-boards.greenhouse.io/anthropic/jobs/5138549008" target="_blank" rel="noopener noreferrer" class="source-link">Anthropic’s Strategic AE, Tech range, $380k–$450k OTE ↗</a>.</li>
+            </ul>
+            <p class="mt-3 text-slate-400">Examples checked December 21, 2026. Job titles, required experience, location, and pay mix differ; these are adjustable planning tiers, not a forecast of pay progression.</p>
+          </details>
         </div>
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
           <article id="stanford-comparison" class="bg-slate-900 border border-cyan-800 rounded-xl p-5 space-y-4">

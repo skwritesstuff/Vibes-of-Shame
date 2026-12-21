@@ -89,16 +89,23 @@ test('ranking, cost math, age horizon and mobile controls remain functional', as
   await expect(page.locator('#industry-comp')).toHaveAttribute('min', '80000');
   await expect(page.locator('#industry-comp')).toHaveAttribute('max', '500000');
   await expect(page.locator('#industry-comp')).toHaveAttribute('step', '5000');
-  await expect(page.locator('#industry-comp-help')).toHaveText('Default: $325k/yr (published enterprise AI OTE benchmark — adjust to your target role)');
+  await expect(page.locator('#industry-comp-help')).toHaveText('Default: Senior / Enterprise ($325k/yr benchmark) — pick a career tier or drag to your target comp');
+  await expect(page.locator('[data-comp]')).toHaveCount(4);
+  await expect(page.locator('[data-comp][aria-pressed="true"]')).toHaveCount(1);
+  await expect(page.locator('[data-comp="325000"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('[data-comp="325000"]')).toHaveCSS('background-color', 'rgb(103, 232, 249)');
+  await expect(page.locator('#compensation-sources')).not.toHaveAttribute('open');
   await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$785,372'); await expect(page.locator('#mit-opportunity-cost')).toHaveText('$1,343,300–$1,368,870');
   for (const [comp, stanford, mit] of [
-    ['180000', '$495,372', '$618,300–$643,870'],
-    ['250000', '$635,372', '$968,300–$993,870'],
+    ['140000', '$415,372', '$418,300–$443,870'],
+    ['220000', '$575,372', '$818,300–$843,870'],
     ['325000', '$785,372', '$1,343,300–$1,368,870'],
-    ['425000', '$985,372', '$1,843,300–$1,868,870']
+    ['450000', '$1,035,372', '$1,968,300–$1,993,870']
   ]) {
     await page.locator(`[data-comp="${comp}"]`).click();
     await expect(page.locator('#industry-comp')).toHaveValue(comp);
+    await expect(page.locator('[data-comp][aria-pressed="true"]')).toHaveCount(1);
+    await expect(page.locator(`[data-comp="${comp}"]`)).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#industry-comp-value')).toHaveText(Number(comp).toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }) + ' / year');
     await expect(page.locator('#stanford-opportunity-cost')).toHaveText(stanford);
     await expect(page.locator('#mit-opportunity-cost')).toHaveText(mit);
@@ -110,13 +117,19 @@ test('ranking, cost math, age horizon and mobile controls remain functional', as
   }
   await expect(page.locator('#lower-cost-comparison')).not.toHaveAttribute('open');
   await page.locator('#industry-comp').fill('500000'); await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$1,135,372'); await expect(page.locator('#mit-opportunity-cost')).toHaveText('$2,218,300–$2,243,870');
+  await expect(page.locator('[data-comp][aria-pressed="true"]')).toHaveCount(0);
   expect(await page.evaluate(() => currentShareUrl().hash)).toContain('comp=500000');
   await page.locator('[data-comp="325000"]').click();
   await page.locator('#industry-comp').focus(); await page.keyboard.press('ArrowRight');
   await expect(page.locator('#industry-comp')).toHaveValue('330000');
+  await expect(page.locator('[data-comp][aria-pressed="true"]')).toHaveCount(0);
   await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$795,372');
   await expect(page.locator('#mit-opportunity-cost')).toHaveText('$1,368,300–$1,393,870');
   expect(await page.evaluate(() => currentShareUrl().hash)).toContain('comp=330000');
+  await page.locator('#industry-comp').fill('220000');
+  await expect(page.locator('[data-comp][aria-pressed="true"]')).toHaveCount(1);
+  await expect(page.locator('[data-comp="220000"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$575,372');
   await page.locator('[data-comp="325000"]').click();
   await page.locator('#stanford-quarters').fill('5'); await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$762,810');
   await page.locator('#stanford-year').selectOption('2026'); await page.locator('#stanford-quarters').fill('6');
@@ -136,6 +149,8 @@ test('ranking, cost math, age horizon and mobile controls remain functional', as
   await page.locator('#stanford-quarters').fill('0'); await expect(page.locator('#stanford-opportunity-cost')).toHaveText('Enter 3–6 quarters');
   await page.locator('#stanford-mode').selectOption('hcp'); await expect(page.locator('#stanford-opportunity-cost')).toHaveText('≈ $75,000');
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.locator('#compensation-sources > summary').click();
+  await expect(page.locator('#compensation-sources a')).toHaveCount(4);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   for (const tab of ['tab-narrative', 'tab-sop', 'tab-outreach', 'tab-roadmap']) { await page.locator(`[data-tab="${tab}"]`).click(); await expect(page.locator('#' + tab)).toBeVisible(); }
   await page.locator('#m1').check(); await expect(page.locator('#roadmap-progress-text')).not.toHaveText('0%');
@@ -195,6 +210,13 @@ test('public summary excludes private fields while local export retains visitor 
 test('numeric links clamp inputs and never hydrate private fields', async ({ page }) => {
   await page.goto('./#velocity=-99&leverage=999&applied=60&frontier=70&research=100&experience=99&comp=999999&profile-name=PRIVATE');
   await expect(page.locator('#slider-thesis')).toHaveValue('0'); await expect(page.locator('#slider-systems')).toHaveValue('100'); await expect(page.locator('#experience-influence')).toHaveValue('50'); await expect(page.locator('#industry-comp')).toHaveValue('500000'); await expect(page.locator('#profile-name')).toHaveValue('');
+  await expect(page.locator('[data-comp][aria-pressed="true"]')).toHaveCount(0);
+  await page.goto('./#comp=450000');
+  await expect(page.locator('[data-comp][aria-pressed="true"]')).toHaveCount(1);
+  await expect(page.locator('[data-comp="450000"]')).toHaveAttribute('aria-pressed', 'true');
+  await page.evaluate(() => { location.hash = 'comp=330000'; });
+  await expect(page.locator('#industry-comp')).toHaveValue('330000');
+  await expect(page.locator('[data-comp][aria-pressed="true"]')).toHaveCount(0);
   for (const key of ['thesis', 'systems', 'multimodal', 'faculty', 'leadership']) await page.locator('#slider-' + key).fill('0');
   expect(await page.evaluate(() => buildResultSummary())).toContain('Unranked');
   expect(await page.evaluate(() => buildResultSummary())).not.toMatch(/NaN|Infinity/);
