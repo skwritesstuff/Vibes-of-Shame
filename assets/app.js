@@ -464,6 +464,12 @@ document.addEventListener('DOMContentLoaded', () => {
   updateAuditScores();
   updateCosts();
   ['industry-comp', 'stanford-mode', 'stanford-year', 'stanford-band', 'stanford-quarters', 'omscs-residency', 'omscs-pace'].forEach(id => byId(id).addEventListener('input', updateCosts));
+  document.querySelectorAll('[data-comp]').forEach(button => {
+    button.addEventListener('click', () => {
+      byId('industry-comp').value = button.dataset.comp;
+      updateCosts();
+    });
+  });
   setActiveSchool(activeSchoolKey, false);
   if (!window.Chart) showToast('The priority chart could not load. Rankings, cost math, and draft tools still work.', 'warning');
 
@@ -696,7 +702,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const matrixText = Object.entries(pathScoreMatrix).map(([key, scores]) => schoolTargetData[key].name + ': ' + scores.join(' / ')).join('\n');
     const costs = currentCosts();
     const costText = [
-      'Industry annual comp assumption: ' + byId('industry-comp-value').textContent,
+      'Example annual comp assumption: ' + byId('industry-comp-value').textContent,
       'Stanford MS CS (' + byId('stanford-mode').selectedOptions[0].textContent + '): ' + byId('stanford-opportunity-cost').textContent,
       byId('stanford-rate-note').textContent,
       byId('stanford-cost-formula').textContent,

@@ -11,7 +11,7 @@ assert.ok(start >= 0 && end > start);
 const model = vm.runInNewContext(html.slice(start, end) + '\n({ calculateCosts, costReferenceRanges })');
 const costs = (comp = 180000, mode = 'fulltime', year = '2025', band = 'standard', quarters = 6, rate = 227, pace = 6) => model.calculateCosts(comp, mode, year, band, quarters, rate, pace);
 
-test('Stanford published-rate reference and default scenario at $180k', () => {
+test('Stanford published-rate reference scenario at $180k', () => {
   const result = costs();
   assert.equal(result.stanfordTuitionLow, 112810);
   assert.equal(result.stanfordTuitionHigh, 139434);
