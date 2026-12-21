@@ -85,17 +85,17 @@ test('ranking, cost math, age horizon and mobile controls remain functional', as
   await page.locator('#btn-postgraduate-priorities').click(); await expect(page.locator('#hero-verdict-title')).toContainText('Research-oriented master’s');
   const ranking = await page.evaluate(() => rankPaths(getPriorities()));
   await page.locator('[data-tab="tab-schools"]').click();
-  await expect(page.getByLabel('Example annual comp (adjust to yours)', { exact: true })).toHaveValue('350000');
+  await expect(page.getByLabel('Example annual comp (adjust to yours)', { exact: true })).toHaveValue('325000');
   await expect(page.locator('#industry-comp')).toHaveAttribute('min', '80000');
   await expect(page.locator('#industry-comp')).toHaveAttribute('max', '500000');
   await expect(page.locator('#industry-comp')).toHaveAttribute('step', '5000');
-  await expect(page.locator('#industry-comp-help')).toHaveText('Default: $350k/yr (published enterprise AI OTE benchmark — adjust to your target role)');
-  await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$835,372'); await expect(page.locator('#mit-opportunity-cost')).toHaveText('$1,468,300–$1,493,870');
+  await expect(page.locator('#industry-comp-help')).toHaveText('Default: $325k/yr (published enterprise AI OTE benchmark — adjust to your target role)');
+  await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$785,372'); await expect(page.locator('#mit-opportunity-cost')).toHaveText('$1,343,300–$1,368,870');
   for (const [comp, stanford, mit] of [
     ['180000', '$495,372', '$618,300–$643,870'],
     ['250000', '$635,372', '$968,300–$993,870'],
-    ['350000', '$835,372', '$1,468,300–$1,493,870'],
-    ['450000', '$1,035,372', '$1,968,300–$1,993,870']
+    ['325000', '$785,372', '$1,343,300–$1,368,870'],
+    ['425000', '$985,372', '$1,843,300–$1,868,870']
   ]) {
     await page.locator(`[data-comp="${comp}"]`).click();
     await expect(page.locator('#industry-comp')).toHaveValue(comp);
@@ -111,17 +111,17 @@ test('ranking, cost math, age horizon and mobile controls remain functional', as
   await expect(page.locator('#lower-cost-comparison')).not.toHaveAttribute('open');
   await page.locator('#industry-comp').fill('500000'); await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$1,135,372'); await expect(page.locator('#mit-opportunity-cost')).toHaveText('$2,218,300–$2,243,870');
   expect(await page.evaluate(() => currentShareUrl().hash)).toContain('comp=500000');
-  await page.locator('[data-comp="350000"]').click();
+  await page.locator('[data-comp="325000"]').click();
   await page.locator('#industry-comp').focus(); await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#industry-comp')).toHaveValue('355000');
-  await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$845,372');
-  await expect(page.locator('#mit-opportunity-cost')).toHaveText('$1,493,300–$1,518,870');
-  expect(await page.evaluate(() => currentShareUrl().hash)).toContain('comp=355000');
-  await page.locator('[data-comp="350000"]').click();
-  await page.locator('#stanford-quarters').fill('5'); await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$812,810');
+  await expect(page.locator('#industry-comp')).toHaveValue('330000');
+  await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$795,372');
+  await expect(page.locator('#mit-opportunity-cost')).toHaveText('$1,368,300–$1,393,870');
+  expect(await page.evaluate(() => currentShareUrl().hash)).toContain('comp=330000');
+  await page.locator('[data-comp="325000"]').click();
+  await page.locator('#stanford-quarters').fill('5'); await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$762,810');
   await page.locator('#stanford-year').selectOption('2026'); await page.locator('#stanford-quarters').fill('6');
-  await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$839,434');
-  await expect(page.locator('#stanford-reference-range')).toContainText('$812,810–$839,434');
+  await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$789,434');
+  await expect(page.locator('#stanford-reference-range')).toContainText('$762,810–$789,434');
   await page.locator('#stanford-year').selectOption('2025');
   await page.locator('#lower-cost-comparison > summary').click();
   for (const [rate, pace, total] of [['227', '3', '$8,930'], ['227', '6', '$9,465'], ['236', '3', '$9,200'], ['236', '6', '$9,735'], ['248', '3', '$9,560'], ['248', '6', '$10,095']]) {
@@ -130,7 +130,7 @@ test('ranking, cost math, age horizon and mobile controls remain functional', as
     await expect(page.locator('#omscs-cost-formula')).toContainText('$0 foregone comp');
   }
   await page.locator('#time-horizon > summary').click(); await page.locator('#planning-age').fill('40'); await page.locator('#planning-end-age').fill('65');
-  expect(await page.evaluate(() => currentPlanningHorizon().rows[0].annualUplift)).toBe(835372 / 23);
+  expect(await page.evaluate(() => currentPlanningHorizon().rows[0].annualUplift)).toBe(785372 / 23);
   expect(await page.evaluate(() => rankPaths(getPriorities()))).toEqual(ranking);
   await page.locator('#planning-end-age').fill('39'); await expect(page.locator('#planning-results')).toBeHidden();
   await page.locator('#stanford-quarters').fill('0'); await expect(page.locator('#stanford-opportunity-cost')).toHaveText('Enter 3–6 quarters');
