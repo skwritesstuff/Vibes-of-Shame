@@ -151,15 +151,17 @@
       <section id="cost-calculator" class="glass-card rounded-2xl p-5 sm:p-6 space-y-5" aria-labelledby="cost-title">
         <div><p class="text-xs uppercase tracking-widest text-cyan-300">Published rates + explicit scenario assumptions</p><h2 id="cost-title" class="text-xl sm:text-2xl font-bold mt-2">Real Tuition &amp; Foregone-Comp Math</h2><p class="text-sm text-slate-300 mt-2">Start with Stanford’s master’s options and an MIT funded-doctoral reference, then explore a lower-cost online alternative. Compare each with continuing to work at your assumed compensation. Program examples do not change the six-path fit ranking.</p><p id="cost-caveat" class="text-xs text-slate-400 mt-3">All totals are gross, undiscounted pre-tax scenarios. They exclude taxes, raises, living costs, and post-degree compensation lift.</p></div>
         <div class="bg-slate-900 rounded-xl p-4 space-y-3 border border-slate-700">
-          <div class="flex flex-wrap justify-between gap-2"><label for="industry-comp" class="font-semibold text-sm">Example annual comp (adjust to yours)</label><output id="industry-comp-value" for="industry-comp" class="font-mono font-bold text-cyan-300">$200,000 / year</output></div>
-          <input id="industry-comp" type="range" min="80000" max="500000" step="10000" value="200000" class="w-full accent-cyan-400">
+          <div class="flex flex-wrap justify-between gap-2"><label for="industry-comp" class="font-semibold text-sm">Example annual comp (adjust to yours)</label><output id="industry-comp-value" for="industry-comp" class="font-mono font-bold text-cyan-300">$350,000 / year</output></div>
+          <input id="industry-comp" type="range" min="80000" max="500000" step="5000" value="350000" class="w-full accent-cyan-400" aria-describedby="industry-comp-help industry-comp-benchmark">
           <div class="flex justify-between text-xs text-slate-400"><span>$80,000</span><span>$500,000</span></div>
+          <p id="industry-comp-help" class="text-xs text-slate-300">Default: $350k/yr (published enterprise AI OTE benchmark — adjust to your target role)</p>
           <div class="flex flex-wrap gap-2" role="group" aria-label="Example compensation presets">
-            <button type="button" data-comp="150000" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-cyan-300 hover:bg-slate-700" aria-label="Set example annual comp to $150,000">$150k</button>
+            <button type="button" data-comp="180000" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-cyan-300 hover:bg-slate-700" aria-label="Set example annual comp to $180,000">$180k</button>
             <button type="button" data-comp="250000" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-cyan-300 hover:bg-slate-700" aria-label="Set example annual comp to $250,000">$250k</button>
             <button type="button" data-comp="350000" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-cyan-300 hover:bg-slate-700" aria-label="Set example annual comp to $350,000">$350k</button>
+            <button type="button" data-comp="450000" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800 text-cyan-300 hover:bg-slate-700" aria-label="Set example annual comp to $450,000">$450k</button>
           </div>
-          <p class="text-xs text-slate-400">An illustrative assumption, not the author’s salary or a job offer. Kept constant over each scenario. Working-study options assume you retain this income in full.</p>
+          <p id="industry-comp-benchmark" class="text-xs text-slate-400">Example benchmark: the upper end of <a href="https://jobs.ashbyhq.com/langchain/2e05a8c8-a9d8-4627-a651-6700923b2a70" target="_blank" rel="noopener noreferrer" class="source-link">LangChain’s published enterprise AE range of $300k–$350k OTE ↗</a>, not a market average. OTE includes base salary and target variable pay; earnings are not guaranteed. This scenario holds annual earnings constant. Working-study options assume you retain this income in full.</p>
         </div>
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
           <article id="stanford-comparison" class="bg-slate-900 border border-cyan-800 rounded-xl p-5 space-y-4">

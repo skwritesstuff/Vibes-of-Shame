@@ -12,7 +12,7 @@ test('share links include only the seven numeric controls', () => {
   assert.equal(url.origin, 'https://example.test');
   assert.equal(url.pathname, '/renamed-project/index.html');
   assert.equal(url.search, ''); assert.equal(url.username, ''); assert.equal(url.password, '');
-  assert.equal(url.hash, '#velocity=80&leverage=90&applied=75&frontier=85&research=15&experience=35&comp=210000');
+  assert.equal(url.hash, '#velocity=80&leverage=90&applied=75&frontier=85&research=15&experience=35&comp=205000');
   assert.ok(!url.href.includes('PRIVATE'));
   assert.equal(Object.keys(share.parse(url.hash)).length, 7);
 });
@@ -27,7 +27,7 @@ test('numeric bounds are clamped and values align to slider steps', () => {
 test('decimal compensation and experience round within bounds', () => {
   const values = share.parse('#experience=12&comp=173000');
   assert.equal(values['experience-influence'], 10);
-  assert.equal(values['industry-comp'], 170000);
+  assert.equal(values['industry-comp'], 175000);
 });
 
 test('invalid, duplicated and unknown fields cannot hydrate anything', () => {

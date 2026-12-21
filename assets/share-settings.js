@@ -7,7 +7,7 @@ const ShareSettings = (() => {
     { key: 'frontier', id: 'slider-faculty', min: 0, max: 100, step: 1 },
     { key: 'research', id: 'slider-leadership', min: 0, max: 100, step: 1 },
     { key: 'experience', id: 'experience-influence', min: 0, max: 50, step: 5 },
-    { key: 'comp', id: 'industry-comp', min: 80000, max: 500000, step: 10000 }
+    { key: 'comp', id: 'industry-comp', min: 80000, max: 500000, step: 5000 }
   ];
   function normalize(raw, field) {
     if (typeof raw !== 'string' || !/^-?\d+(?:\.\d+)?$/.test(raw)) return null;
