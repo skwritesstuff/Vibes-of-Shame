@@ -320,12 +320,12 @@ function initRadarChart() {
     type: 'radar',
     data: {
       labels: [['Learning', 'velocity'], ['Enterprise /', 'systems leverage'], ['Applied AI', 'depth'], ['Frontier', 'access'], ['Research', 'depth']],
-      datasets: [{ label: 'Your self-rated priorities (0–100)', data: getPriorities(), backgroundColor: 'rgba(6,182,212,0.2)', borderColor: '#22d3ee', pointBackgroundColor: '#22d3ee', borderWidth: 2 }]
+      datasets: [{ label: 'Your self-rated priorities (0–100)', data: getPriorities(), backgroundColor: 'rgba(130,210,196,0.2)', borderColor: '#82D2C4', pointBackgroundColor: '#82D2C4', borderWidth: 2 }]
     },
     options: {
       responsive: true, maintainAspectRatio: false, animation: false,
-      scales: { r: { min: 0, max: 100, grid: { color: 'rgba(255,255,255,0.08)' }, angleLines: { color: 'rgba(255,255,255,0.08)' }, pointLabels: { color: '#cbd5e1', font: { size: 10 } }, ticks: { display: false } } },
-      plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 10 } } } }
+      scales: { r: { min: 0, max: 100, grid: { color: 'rgba(255,255,255,0.08)' }, angleLines: { color: 'rgba(255,255,255,0.08)' }, pointLabels: { color: '#C3D9D1', font: { size: 10 } }, ticks: { display: false } } },
+      plugins: { legend: { labels: { color: '#C3D9D1', font: { size: 10 } } } }
     }
   });
 }

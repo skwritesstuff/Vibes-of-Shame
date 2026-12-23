@@ -2,15 +2,15 @@
 
 ## Part of AI Path Toolkit
 
-Three free, browser-only tools for career decisions, graduate applications and AI experimentation. [Explore all three repositories on GitHub](https://github.com/topics/ai-path-toolkit).
+Three free, browser-only tools for career decisions, enterprise AI cost planning and AI experimentation. [Explore all three repositories on GitHub](https://github.com/topics/ai-path-toolkit).
 
 | Purpose | Tool | What it helps with |
 | --- | --- | --- |
 | **Decide** | [School or Work](https://skwritesstuff.github.io/school-or-work/) · [Source](https://github.com/skwritesstuff/school-or-work) | Compare postgraduate study and industry using priorities, experience and opportunity-cost math. |
-| **Plan** | [AI Grad Planner](https://skwritesstuff.github.io/ai-grad-planner/) · [Source](https://github.com/skwritesstuff/ai-grad-planner) | Research programs and faculty, draft application materials, and organize next steps. |
+| **Forecast** | [Enterprise AI Consumption Forecaster](https://skwritesstuff.github.io/enterprise-ai-consumption-forecaster/) · [Source](https://github.com/skwritesstuff/enterprise-ai-consumption-forecaster) | Model annual commit drawdown, usage-spike overage and mid-term restructures for enterprise AI deals. |
 | **Explore** | [Token Pruning Sandbox](https://skwritesstuff.github.io/token-pruning-sandbox/) · [Source](https://github.com/skwritesstuff/token-pruning-sandbox) | Explore synthetic AI performance trade-offs; no live benchmarks or model inference. |
 
-Each app highlights its current place in the toolkit and links to both siblings. Sibling links open in new tabs to keep current drafts open; no profile text, notes or settings are transferred between tools. Each repository retains its own release and application logic. The common GitHub topic is [`ai-path-toolkit`](https://github.com/topics/ai-path-toolkit).
+Each app links to both siblings. School or Work and Token Pruning Sandbox share a toolkit bar that highlights the current app and opens siblings in new tabs to keep current drafts open; the forecaster links to both from its footer; no profile text, notes or settings are transferred between tools. Each repository retains its own release and application logic. The common GitHub topic is [`ai-path-toolkit`](https://github.com/topics/ai-path-toolkit).
 
 **Interactive Grad School vs. Industry Decision Tool**
 
@@ -98,7 +98,7 @@ No age or planning horizon, profile fields, PDF text, assessed ratings or eviden
 
 ## Social previews and result summaries
 
-The static [preview card](./assets/og-preview.png) is a 1200×630 PNG with dark slate/cyan styling and the requested browser-only/no-login badge. OpenGraph and Twitter Card metadata reference its canonical public URL. The [asset notes](./assets/og-preview-notes.md) record the image-generation prompt.
+The static [preview card](./assets/og-preview.png) is a 1200×630 PNG in the Evergreen brand style, with the browser-only/no-login line. OpenGraph and Twitter Card metadata reference its canonical public URL. The [asset notes](./assets/og-preview-notes.md) record the image-generation prompt.
 
 **Copy result summary** copies three lines: the top two **priority-only** paths and scores; Stanford full-time/HCP, an MIT funded-doctoral reference, and the lower-cost OMSCS scenario at the current compensation slider; and a numeric-settings link. It uses fixed default assumptions (Stanford 2025–26, six standard quarters; HCP estimate; MIT five-year stipend range with its provisional upper rate; OMSCS Fall 2026 resident rate at six credits per term). Other cost-form selections are not encoded in the link, so the summary labels its costs as defaults and includes the gross/pre-tax, funding, and excluded-cost caveats.
 
@@ -166,7 +166,7 @@ Only whole ages from 0–120 are accepted, with an endpoint later than current a
 The footer opens two separate tools in new tabs:
 
 - [Standalone Token Pruning Sandbox](https://skwritesstuff.github.io/token-pruning-sandbox/) explores synthetic video-AI latency, memory and quality trade-offs. It is not a live benchmark and has no effect on evaluator scores or costs.
-- [AI Grad Admissions Planner](https://skwritesstuff.github.io/ai-grad-planner/) provides the six-step application workflow once you decide to explore graduate study.
+- [Enterprise AI Consumption Forecaster](https://skwritesstuff.github.io/enterprise-ai-consumption-forecaster/) models annual commit drawdown, usage spikes and mid-term restructures for enterprise AI deals. It has no effect on evaluator scores or costs.
 
 The embedded technical view, mode toggles and technical-demo print action have been removed. **About & notes** in the header still opens the private session scratchpad. Industry exploration and the Enterprise AI Solutions Value Proposition remain in this evaluator.
 

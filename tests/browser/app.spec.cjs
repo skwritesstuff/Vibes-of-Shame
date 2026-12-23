@@ -67,7 +67,7 @@ test('local assets, fonts, charts, title, DOM references and social preview load
   await expect(page.locator('main')).toHaveCount(1);
   for (const [name, url] of [
     ['Standalone Token Pruning Sandbox →', 'https://skwritesstuff.github.io/token-pruning-sandbox/'],
-    ['Decided on grad school? Open the free AI Grad Admissions Planner →', 'https://skwritesstuff.github.io/ai-grad-planner/']
+    ['Model an enterprise AI commitment →', 'https://skwritesstuff.github.io/enterprise-ai-consumption-forecaster/']
   ]) {
     const link = page.locator('footer').getByRole('link', { name, exact: true });
     await expect(link).toHaveAttribute('href', url);
@@ -93,7 +93,7 @@ test('ranking, cost math, age horizon and mobile controls remain functional', as
   await expect(page.locator('[data-comp]')).toHaveCount(4);
   await expect(page.locator('[data-comp][aria-pressed="true"]')).toHaveCount(1);
   await expect(page.locator('[data-comp="325000"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('[data-comp="325000"]')).toHaveCSS('background-color', 'rgb(103, 232, 249)');
+  await expect(page.locator('[data-comp="325000"]')).toHaveCSS('background-color', 'rgb(130, 210, 196)');
   await expect(page.locator('#compensation-sources')).not.toHaveAttribute('open');
   await expect(page.locator('#stanford-opportunity-cost')).toHaveText('$785,372'); await expect(page.locator('#mit-opportunity-cost')).toHaveText('$1,343,300–$1,368,870');
   for (const [comp, stanford, mit] of [
