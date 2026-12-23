@@ -98,7 +98,7 @@ No age or planning horizon, profile fields, PDF text, assessed ratings or eviden
 
 ## Social previews and result summaries
 
-The static [preview card](./assets/og-preview.png) is a 1200×630 PNG in the Evergreen brand style, with the browser-only/no-login line. OpenGraph and Twitter Card metadata reference its canonical public URL. The [asset notes](./assets/og-preview-notes.md) record the image-generation prompt.
+The static [preview card](./assets/og-preview.png) is a 1200×630 PNG in the Evergreen brand style, showing two roads marked School and Work. OpenGraph and Twitter Card metadata reference its canonical public URL. The [asset notes](./assets/og-preview-notes.md) describe the artwork.
 
 **Copy result summary** copies three lines: the top two **priority-only** paths and scores; Stanford full-time/HCP, an MIT funded-doctoral reference, and the lower-cost OMSCS scenario at the current compensation slider; and a numeric-settings link. It uses fixed default assumptions (Stanford 2025–26, six standard quarters; HCP estimate; MIT five-year stipend range with its provisional upper rate; OMSCS Fall 2026 resident rate at six credits per term). Other cost-form selections are not encoded in the link, so the summary labels its costs as defaults and includes the gross/pre-tax, funding, and excluded-cost caveats.
 
