@@ -320,7 +320,7 @@ function initRadarChart() {
     type: 'radar',
     data: {
       labels: [['Learning', 'velocity'], ['Enterprise /', 'systems leverage'], ['Applied AI', 'depth'], ['Frontier', 'access'], ['Research', 'depth']],
-      datasets: [{ label: 'Your self-rated priorities (0–100)', data: getPriorities(), backgroundColor: 'rgba(130,210,196,0.2)', borderColor: '#82D2C4', pointBackgroundColor: '#82D2C4', borderWidth: 2 }]
+      datasets: [{ label: 'Your self-rated priorities (0–100)', data: getPriorities(), backgroundColor: 'rgba(187,166,245,0.22)', borderColor: '#BBA6F5', pointBackgroundColor: '#BBA6F5', borderWidth: 2 }]
     },
     options: {
       responsive: true, maintainAspectRatio: false, animation: false,
